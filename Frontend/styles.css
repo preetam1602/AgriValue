@@ -502,3 +502,10 @@ label, .card { overflow-wrap: anywhere; }
 .farm-location summary { cursor: pointer; font-size: 13px; color: var(--forest); padding-block: 12px; min-height: 44px; }
 .farm-location summary:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
 .farm-location details[open] .field-row { margin-top: 12px; }
+
+.storage-warning { margin-block: 18px; padding: 18px; border: 1px solid #d7aa47; border-left: 5px solid #b8790b; border-radius: 12px; background: #fff8e8; color: #60420d; }
+.storage-warning h3 { margin: 0 0 10px; font-size: 18px; color: #60420d; }
+.storage-warning p { line-height: 1.6; }
+.storage-warning .session-actions { flex-wrap: wrap; }
+.storage-warning .confirmation { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 0; line-height: 1.6; cursor: pointer; }
+.storage-warning .confirmation input { flex: 0 0 22px; width: 22px; height: 22px; margin-top: 3px; }

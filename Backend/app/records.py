@@ -50,6 +50,12 @@ def output(record, warnings=None):
     return result
 
 
+def harvest_output(db, harvest):
+    farm = db.get(Farm, harvest.farm_id)
+    warnings = ['QUANTITY_EXCEEDS_STORAGE'] if harvest.quantity_qtl > farm.storage_capacity_qtl else []
+    return output(harvest, warnings)
+
+
 def save(db, record, values, user, kind, commit=True):
     for key, value in values.items():
         setattr(record, key, value)
@@ -179,6 +185,8 @@ def harvest_values(body, farm):
         warnings.append('HIGH_QUANTITY_FOR_AREA')
         if not body.confirm_high_quantity:
             fail('HIGH_QUANTITY_CONFIRMATION_REQUIRED')
+    if quantity > farm.storage_capacity_qtl:
+        warnings.append('QUANTITY_EXCEEDS_STORAGE')
     values = body.model_dump(exclude={'confirm_high_quantity'})
     values['quantity_qtl'] = quantity
     return values, warnings
@@ -195,11 +203,13 @@ def create_harvest_record(body: HarvestRecordInput, user=Depends(current_user), 
     else:
         farm = get(db, Farm, body.farm_id)
         authorize(db, user, farm.owner_id, write=True)
-    details = HarvestInput(**body.model_dump(exclude={'farm', 'farm_id'}), farm_id=farm.id or 1)
+    details = HarvestInput(**body.model_dump(exclude={'farm', 'farm_id', 'vehicle_capacity_qtl'}), farm_id=farm.id or 1)
     values, warnings = harvest_values(details, farm)
     try:
         if new_farm:
             save(db, farm, location_values, user, 'farm', commit=False)
+        if body.vehicle_capacity_qtl is not None:
+            save(db, farm, {'vehicle_capacity_qtl': body.vehicle_capacity_qtl}, user, 'farm', commit=False)
         values['farm_id'] = farm.id
         harvest = save(db, Harvest(), values, user, 'harvest', commit=False)
         db.commit()
@@ -220,7 +230,7 @@ def create_harvest(body: HarvestInput, user=Depends(current_user), db=Depends(se
 @router.get('/harvests')
 def list_harvests(user=Depends(current_user), db=Depends(session)):
     farm_ids = visible_farms(db, user).with_only_columns(Farm.id)
-    return [output(h) for h in db.scalars(select(Harvest).where(Harvest.farm_id.in_(farm_ids)).order_by(Harvest.id))]
+    return [harvest_output(db, h) for h in db.scalars(select(Harvest).where(Harvest.farm_id.in_(farm_ids)).order_by(Harvest.id))]
 
 
 def accessible_harvest(db, user, harvest_id, write=False):
@@ -231,7 +241,7 @@ def accessible_harvest(db, user, harvest_id, write=False):
 
 @router.get('/harvests/{harvest_id}')
 def get_harvest(harvest_id: int, user=Depends(current_user), db=Depends(session)):
-    return output(accessible_harvest(db, user, harvest_id))
+    return harvest_output(db, accessible_harvest(db, user, harvest_id))
 
 
 @router.put('/harvests/{harvest_id}')

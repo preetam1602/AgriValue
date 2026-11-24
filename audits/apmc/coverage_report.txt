@@ -1,0 +1,141 @@
+KARNATAKA APMC DATA COVERAGE AUDIT
+====================================
+
+COVERAGE AT A GLANCE
+Source      Karnataka rows  Market labels  Commodities  Variety labels  First date  Last date
+old               603,696            160          150             272 2021-01-01  2025-10-26
+new               104,694            160          138             268 2025-10-27  2026-05-31
+snapshot              574             68           98             155 2026-11-21  2026-11-21
+
+Total CSV rows scanned: 26,519,684.
+Total Karnataka rows: 708,964.
+KEY FINDINGS
+old: missing cells by column: {"origin":292744,"max_price":1278}.
+old: price-order violations: 0; exact duplicate excess rows excluding id: 0; logical-key duplicate excess rows: 0.
+new: missing cells by column: {"year_of_establishment":975,"latitude":439,"longitude":439,"min_price":51,"max_price":51}.
+new: price-order violations: 114; exact duplicate excess rows excluding id: 0; logical-key duplicate excess rows: 0.
+snapshot: missing cells by column: {}.
+snapshot: price-order violations: 0; exact duplicate excess rows excluding id: 0; logical-key duplicate excess rows: 0.
+No supplied Karnataka observations between 2026-06-01 and 2026-11-20 (173 calendar days between sources).
+Observed unit fields take precedence over the codebooks' generic INR/Quintal description.
+Old arrivals_tonnes also contains Nos; new arrivals include Metric Tonnes, Nos and
+Bundle. Prices include per-number/unit and per-bundle observations. Conversion to
+tonnes or quintals requires commodity-specific information and is not attempted.
+Source reporting dates do not overlap in the supplied files.
+Shared market/commodity scope
+is listed below and in overlap_dimensions.csv. The November snapshot is one day only.
+
+Reproduce: python scripts/audit_apmc.py
+Requires Python 3.10+ standard library only. Run from any working directory.
+Optional: --datasets PATH --output PATH (output must be outside Datasets).
+
+SCOPE AND METHOD
+All CSV records are streamed. Row totals and date ranges cover all states; all other
+quality, duplicate, unit and coverage statistics concern Karnataka only.
+Karnataka selection: state label stripped, whitespace collapsed and casefolded.
+Raw category labels and source-specific codes are retained. Counts of labels are
+not counts of reconciled real-world entities. No market-code crosswalk is assumed.
+Daily and monthly files show observed reporting dates, not an expected trading calendar.
+CSV record numbers include the header; quoted multiline records need not equal physical lines.
+Blank and whitespace plus case-insensitive NA, N/A, NaN, NULL, None are missing.
+Zero is retained as a value. NR, Other and FAQ are not treated as missing.
+Date parsing: ISO YYYY-MM-DD for APMC; DD/MM/YYYY for the snapshot. Invalid dates
+are counted and excluded from ranges. Malformed row widths are counted and excluded.
+SHA-256 checks before/after verify input content preservation. No inputs are rewritten.
+Memory: one CSV record plus a 10,000-record insert buffer, date/label counters,
+16 MiB SQLite page cache and disk-backed sorts. No full CSV or Karnataka row set
+is loaded in memory. Temporary SQLite is removed automatically after completion.
+
+CODEBOOK INTERPRETATION
+Both codebooks describe daily market-center data from the Ministry of Agriculture
+& Farmers Welfare / AGMARKNET. Prices are documented as INR / Quintal.
+Old: last updated 2025-10-26, retrieved 2026-01-21; arrivals documented in Tonnes.
+New: last updated 2026-05-31, retrieved 2026-06-02; arrival unit is a separate field.
+Old codebook commodity_name maps to CSV commodity; arrival_quantity maps to
+arrivals_tonnes. The old origin field and new grade field are different concepts.
+Old codebook Unit Type values are literal 0, not evidence of a measurement unit.
+The standalone snapshot has no supplied codebook or unit fields. Its price units
+and provenance cannot be established from the CSV alone. Do not silently assign units.
+Reference PDFs are inventory items only, not transactional price sources. Their
+presence does not establish Karnataka market coverage in the CSVs.
+doc_10300_20261029_11082501.pdf: 7-page MSP brief, Rabi Marketing Season 2027-28.
+eNAM_Directory_20210720.pdf: 188-page e-NAM directory. Only title pages were
+inspected for context; directory markets were not substituted for CSV coverage.
+Full codebook cell contents are saved in codebooks.json.
+
+SOURCE: snapshot
+CSV records all states: 15,476
+Karnataka records: 574
+All-state date range: ['2026-11-21', '2026-11-21']
+Karnataka date range: ['2026-11-21', '2026-11-21']
+Distinct Karnataka reporting days: 1
+Distinct nonmissing raw labels: {"district":26,"market":68,"commodity":98,"variety":155,"detail":7}
+Observed Karnataka units: [{"kind":"arrival_unit","label":"(not supplied)","rows":574},{"kind":"price_unit","label":"(not supplied)","rows":574}]
+Missing Karnataka cells by column (omitted columns have zero): {}
+Quality counts (absent counters mean zero): {"total_rows":15476,"karnataka_rows":574,"complete_price_triplets":574}
+Duplicates: {"exact_including_id":{"groups":0,"excess_rows":0,"rows_in_groups":0},"exact_excluding_id":{"groups":0,"excess_rows":0,"rows_in_groups":0},"logical_key":{"groups":0,"excess_rows":0,"rows_in_groups":0}}
+
+SOURCE: new
+CSV records all states: 3,861,467
+Karnataka records: 104,694
+All-state date range: ['2025-10-27', '2026-05-31']
+Karnataka date range: ['2025-10-27', '2026-05-31']
+Distinct Karnataka reporting days: 217
+Distinct nonmissing raw labels: {"district":31,"market":160,"commodity":138,"variety":268,"detail":7}
+Observed Karnataka units: [{"kind":"arrival_unit","label":"Bundle","rows":83},{"kind":"arrival_unit","label":"Metric Tonnes","rows":103593},{"kind":"arrival_unit","label":"Nos","rows":1018},{"kind":"price_unit","label":"Rs./Bundle","rows":83},{"kind":"price_unit","label":"Rs./Quintal","rows":103593},{"kind":"price_unit","label":"Rs./Unit","rows":1018}]
+Missing Karnataka cells by column (omitted columns have zero): {"year_of_establishment":975,"latitude":439,"longitude":439,"min_price":51,"max_price":51}
+Quality counts (absent counters mean zero): {"total_rows":3861467,"karnataka_rows":104694,"complete_price_triplets":104643,"zero_arrivals":2,"price_order_violations":114}
+Duplicates: {"exact_including_id":{"groups":0,"excess_rows":0,"rows_in_groups":0},"exact_excluding_id":{"groups":0,"excess_rows":0,"rows_in_groups":0},"logical_key":{"groups":0,"excess_rows":0,"rows_in_groups":0}}
+
+SOURCE: old
+CSV records all states: 22,642,741
+Karnataka records: 603,696
+All-state date range: ['2021-01-01', '2025-10-26']
+Karnataka date range: ['2021-01-01', '2025-10-26']
+Distinct Karnataka reporting days: 1,747
+Distinct nonmissing raw labels: {"district":30,"market":160,"commodity":150,"variety":272,"detail":1}
+Observed Karnataka units: [{"kind":"arrival_unit","label":"Nos","rows":6070},{"kind":"arrival_unit","label":"Tonnes","rows":597626},{"kind":"price_unit","label":"Rs/Number","rows":6070},{"kind":"price_unit","label":"Rs/Quintal","rows":597626}]
+Missing Karnataka cells by column (omitted columns have zero): {"origin":292744,"max_price":1278}
+Quality counts (absent counters mean zero): {"total_rows":22642741,"karnataka_rows":603696,"complete_price_triplets":602418,"zero:min_price":1278}
+Duplicates: {"exact_including_id":{"groups":0,"excess_rows":0,"rows_in_groups":0},"exact_excluding_id":{"groups":0,"excess_rows":0,"rows_in_groups":0},"logical_key":{"groups":0,"excess_rows":0,"rows_in_groups":0}}
+
+DUPLICATES AND SOURCE OVERLAP
+Exact duplicates compare original parsed strings across every column; a second
+measure excludes only id. SHA-256 collision risk is negligible but not mathematically zero.
+Logical key = date, district, market, commodity, variety, and source grade/origin.
+Different payloads under a logical key are not automatically errors or deletable records.
+Excess rows = sum(group size - 1); rows in groups includes the first occurrence.
+Overlap candidate key = valid date, district, market, commodity, variety; text is
+casefolded and whitespace collapsed, and a terminal APMC is removed from market.
+Missing key fields are ineligible. No fuzzy spelling/alias reconciliation is performed.
+Grade/origin and units are excluded from the candidate key. Matching numeric price
+triplets count distinct (candidate key, min, max, modal) intersections, with numeric
+formatting normalized. These are potential repeated observations, not proof of
+equivalent grade, origin, units or provenance. Do not sum overlapping source rows.
+Zero exact candidate overlap does not rule out spelling or market-identity aliases.
+
+Date-independent dimension intersections use the same text normalization.
+Markets are district + market label; varieties are commodity + variety label.
+Shared dimensions indicate scope overlap even when reporting dates do not overlap.
+
+{"sources":["snapshot","new"],"shared_reporting_dates":0,"candidate_keys":0,"matching_key_price_triplets":0,"snapshot_rows_on_candidate_keys":0,"new_rows_on_candidate_keys":0,"shared_normalized_dimensions_without_date":{"markets":52,"commodities":98,"commodity_varieties":172}}
+{"sources":["snapshot","old"],"shared_reporting_dates":0,"candidate_keys":0,"matching_key_price_triplets":0,"snapshot_rows_on_candidate_keys":0,"old_rows_on_candidate_keys":0,"shared_normalized_dimensions_without_date":{"markets":44,"commodities":84,"commodity_varieties":138}}
+{"sources":["new","old"],"shared_reporting_dates":0,"candidate_keys":0,"matching_key_price_triplets":0,"new_rows_on_candidate_keys":0,"old_rows_on_candidate_keys":0,"shared_normalized_dimensions_without_date":{"markets":113,"commodities":120,"commodity_varieties":275}}
+
+DELIVERABLES
+summary.json: machine-readable metrics and pairwise overlap.
+*_markets_coverage.csv: full district / market / code inventory with date ranges.
+*_commodities_coverage.csv and *_varieties_coverage.csv: complete observed inventories.
+*_series_coverage.csv: market-commodity-variety ranges and observed reporting days.
+*_daily_coverage.csv and *_monthly_coverage.csv: time coverage.
+*_missing_values.csv: every column including zero missing counts.
+*_duplicate_keys.csv: every repeated logical key and distinct payload count.
+overlap_*.csv: all candidate intersections, with per-source multiplicities.
+overlap_dimensions.csv: full date-independent shared dimension inventories.
+*_labels.csv: original category labels; *_states.csv: all-state row reconciliation.
+manifest.json: relative input paths, sizes and before/after SHA-256.
+codebooks.json: all sheets extracted read-only using ZIP/XML.
+
+SOURCE PRESERVATION
+Inputs verified unchanged: 7 / 7.
+This audit does not modify frontend, backend, dependencies, application behavior, or source data.

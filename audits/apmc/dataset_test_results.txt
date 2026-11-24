@@ -1,0 +1,54 @@
+KARNATAKA MARKET DATASET TEST RESULTS
+====================================
+Scope: local market datasets only. No application tests, live API collection,
+database migration or database import performed in this verification round.
+
+Results
+-------
+PASS: all 7 original dataset files match the original audit SHA-256 hashes.
+PASS: all 8 audit/standardization fixture tests.
+PASS: all 708,964 standardized observations verified against source-row lineage.
+PASS: original numeric values preserved; directory references valid.
+PASS: all 11 declared generated-output hashes match the completed pipeline manifest.
+PASS: canonical price and arrival units match the original unit labels in every row.
+
+Source observations: old 603,696; new 104,694; standalone snapshot 574.
+Source-scoped market IDs: old 291; new 160; snapshot 68. Total 519.
+These are source identities, not 519 confirmed distinct physical markets.
+Directory identity conflicts under the implemented rules: 0.
+Audited duplicate source IDs, payloads, logical keys and conflicting values: 0 groups.
+
+Observed standardized price units
+--------------------------------
+INR/quintal   701,219
+INR/number      6,070
+INR/unit        1,018
+INR/bundle         83
+Unknown           574
+Total         708,964
+
+Open data-quality issues
+------------------------
+2,017 observations fail the defined price checks; 706,947 pass those checks.
+Passing price checks does not validate market identity, freshness or fitness for
+forecasting. Metadata warnings remain visible on additional rows.
+There are 114 price-order violations, 1,329 missing maximum prices, 51 missing
+minimum prices and 1,278 nonpositive minimum prices. Counts overlap; do not sum
+them as distinct bad rows. The 574 snapshot rows have unspecified price units.
+Compatible unit groups must be evaluated separately; no measurement conversion
+or replacement price has been invented.
+No supplied Karnataka observations cover 2026-06-01 through 2026-11-20 (173 days).
+Source ranges: old 2021-01-01 to 2025-10-26; new 2025-10-27 to 2026-05-31;
+snapshot 2026-11-21 only. A complete/current daily feed has not been established.
+Market/commodity crosswalks remain candidates requiring review. Identical names
+and differing source codes alone do not prove identical physical markets.
+
+Repeat the main checks from the repository root
+-----------------------------------------------
+python -B -m unittest discover -s scripts -p "test_*.py"
+python -B scripts/verify_karnataka.py
+
+Detailed quality findings: audits/apmc/coverage_report.txt
+Original hashes: audits/apmc/manifest.json
+Generated artifact hashes and quality counts: processed/karnataka/manifest.json
+Complete market directory: processed/karnataka/market_directory.csv

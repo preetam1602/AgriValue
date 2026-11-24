@@ -70,6 +70,7 @@ class HarvestInput(HarvestDetails):
 
 
 class HarvestRecordInput(HarvestDetails):
+    vehicle_capacity_qtl: Decimal | None = Field(default=None, ge=0, max_digits=16, decimal_places=6)
     farm_id: int | None = Field(default=None, gt=0)
     farm: FarmInput | None = None
 

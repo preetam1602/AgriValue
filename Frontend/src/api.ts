@@ -1,7 +1,7 @@
 export type Language = 'en' | 'kn';
 type Tokens = { access_token: string; refresh_token: string; expires_in: number };
 export type Profile = { id: number; name: string | null; language: Language; role: string; status: string };
-export type Farm = { id: number; district: string; village: string; area_acres: string };
+export type Farm = { id: number; district: string; village: string; area_acres: string; latitude: string; longitude: string; vehicle_capacity_qtl: string; storage_capacity_qtl: string };
 export type Harvest = { id: number; farm_id: number; crop: string; variety: string; grade: string; quantity_qtl: string; harvest_date: string; latest_sale_date: string; warnings: string[] };
 export type ReferenceData = { pilot_districts: string[]; allow_manual_district?: boolean; crops: Record<string, { varieties: string[]; grades: string[]; bag_weight_kg: number | null }>; max_storage_months: number; max_farm_acres: number; date_limits?: { harvest_min: string; harvest_max: string; sale_min: string; sale_max: string } };
 

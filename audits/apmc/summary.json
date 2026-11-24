@@ -1,0 +1,317 @@
+{
+  "sources": [
+    {
+      "source": "snapshot",
+      "columns": [
+        "State",
+        "District",
+        "Market",
+        "Commodity",
+        "Variety",
+        "Grade",
+        "Arrival_Date",
+        "Min_x0020_Price",
+        "Max_x0020_Price",
+        "Modal_x0020_Price"
+      ],
+      "counts": {
+        "total_rows": 15476,
+        "karnataka_rows": 574,
+        "complete_price_triplets": 574
+      },
+      "all_states_date_range": [
+        "2026-11-21",
+        "2026-11-21"
+      ],
+      "karnataka_date_range": [
+        "2026-11-21",
+        "2026-11-21"
+      ],
+      "distinct_reporting_dates": 1,
+      "distinct_nonmissing_labels": {
+        "district": 26,
+        "market": 68,
+        "commodity": 98,
+        "variety": 155,
+        "detail": 7
+      },
+      "units": [
+        {
+          "kind": "arrival_unit",
+          "label": "(not supplied)",
+          "rows": 574
+        },
+        {
+          "kind": "price_unit",
+          "label": "(not supplied)",
+          "rows": 574
+        }
+      ],
+      "duplicates": {
+        "exact_including_id": {
+          "groups": 0,
+          "excess_rows": 0,
+          "rows_in_groups": 0
+        },
+        "exact_excluding_id": {
+          "groups": 0,
+          "excess_rows": 0,
+          "rows_in_groups": 0
+        },
+        "logical_key": {
+          "groups": 0,
+          "excess_rows": 0,
+          "rows_in_groups": 0
+        }
+      },
+      "missing_by_column": {}
+    },
+    {
+      "source": "new",
+      "columns": [
+        "id",
+        "date",
+        "state_name",
+        "state_code",
+        "district_name",
+        "district_code",
+        "market_center_name",
+        "market_center_code",
+        "category",
+        "year_of_establishment",
+        "latitude",
+        "longitude",
+        "commodity_name",
+        "commodity_id",
+        "variety",
+        "grade",
+        "arrival_quantity",
+        "arrival_units",
+        "min_price",
+        "max_price",
+        "modal_price",
+        "price_unit"
+      ],
+      "counts": {
+        "total_rows": 3861467,
+        "karnataka_rows": 104694,
+        "complete_price_triplets": 104643,
+        "zero_arrivals": 2,
+        "price_order_violations": 114
+      },
+      "all_states_date_range": [
+        "2025-10-27",
+        "2026-05-31"
+      ],
+      "karnataka_date_range": [
+        "2025-10-27",
+        "2026-05-31"
+      ],
+      "distinct_reporting_dates": 217,
+      "distinct_nonmissing_labels": {
+        "district": 31,
+        "market": 160,
+        "commodity": 138,
+        "variety": 268,
+        "detail": 7
+      },
+      "units": [
+        {
+          "kind": "arrival_unit",
+          "label": "Bundle",
+          "rows": 83
+        },
+        {
+          "kind": "arrival_unit",
+          "label": "Metric Tonnes",
+          "rows": 103593
+        },
+        {
+          "kind": "arrival_unit",
+          "label": "Nos",
+          "rows": 1018
+        },
+        {
+          "kind": "price_unit",
+          "label": "Rs./Bundle",
+          "rows": 83
+        },
+        {
+          "kind": "price_unit",
+          "label": "Rs./Quintal",
+          "rows": 103593
+        },
+        {
+          "kind": "price_unit",
+          "label": "Rs./Unit",
+          "rows": 1018
+        }
+      ],
+      "duplicates": {
+        "exact_including_id": {
+          "groups": 0,
+          "excess_rows": 0,
+          "rows_in_groups": 0
+        },
+        "exact_excluding_id": {
+          "groups": 0,
+          "excess_rows": 0,
+          "rows_in_groups": 0
+        },
+        "logical_key": {
+          "groups": 0,
+          "excess_rows": 0,
+          "rows_in_groups": 0
+        }
+      },
+      "missing_by_column": {
+        "year_of_establishment": 975,
+        "latitude": 439,
+        "longitude": 439,
+        "min_price": 51,
+        "max_price": 51
+      }
+    },
+    {
+      "source": "old",
+      "columns": [
+        "id",
+        "report_date",
+        "state_name",
+        "state_code",
+        "district_name",
+        "district_code",
+        "market_center",
+        "market_code",
+        "latitude",
+        "longitude",
+        "commodity_type",
+        "commodity",
+        "variety",
+        "origin",
+        "arrivals_tonnes",
+        "arrivals_unit",
+        "min_price",
+        "max_price",
+        "modal_price",
+        "price_unit"
+      ],
+      "counts": {
+        "total_rows": 22642741,
+        "karnataka_rows": 603696,
+        "complete_price_triplets": 602418,
+        "zero:min_price": 1278
+      },
+      "all_states_date_range": [
+        "2021-01-01",
+        "2025-10-26"
+      ],
+      "karnataka_date_range": [
+        "2021-01-01",
+        "2025-10-26"
+      ],
+      "distinct_reporting_dates": 1747,
+      "distinct_nonmissing_labels": {
+        "district": 30,
+        "market": 160,
+        "commodity": 150,
+        "variety": 272,
+        "detail": 1
+      },
+      "units": [
+        {
+          "kind": "arrival_unit",
+          "label": "Nos",
+          "rows": 6070
+        },
+        {
+          "kind": "arrival_unit",
+          "label": "Tonnes",
+          "rows": 597626
+        },
+        {
+          "kind": "price_unit",
+          "label": "Rs/Number",
+          "rows": 6070
+        },
+        {
+          "kind": "price_unit",
+          "label": "Rs/Quintal",
+          "rows": 597626
+        }
+      ],
+      "duplicates": {
+        "exact_including_id": {
+          "groups": 0,
+          "excess_rows": 0,
+          "rows_in_groups": 0
+        },
+        "exact_excluding_id": {
+          "groups": 0,
+          "excess_rows": 0,
+          "rows_in_groups": 0
+        },
+        "logical_key": {
+          "groups": 0,
+          "excess_rows": 0,
+          "rows_in_groups": 0
+        }
+      },
+      "missing_by_column": {
+        "origin": 292744,
+        "max_price": 1278
+      }
+    }
+  ],
+  "overlaps": [
+    {
+      "sources": [
+        "snapshot",
+        "new"
+      ],
+      "shared_reporting_dates": 0,
+      "candidate_keys": 0,
+      "matching_key_price_triplets": 0,
+      "snapshot_rows_on_candidate_keys": 0,
+      "new_rows_on_candidate_keys": 0,
+      "shared_normalized_dimensions_without_date": {
+        "markets": 52,
+        "commodities": 98,
+        "commodity_varieties": 172
+      }
+    },
+    {
+      "sources": [
+        "snapshot",
+        "old"
+      ],
+      "shared_reporting_dates": 0,
+      "candidate_keys": 0,
+      "matching_key_price_triplets": 0,
+      "snapshot_rows_on_candidate_keys": 0,
+      "old_rows_on_candidate_keys": 0,
+      "shared_normalized_dimensions_without_date": {
+        "markets": 44,
+        "commodities": 84,
+        "commodity_varieties": 138
+      }
+    },
+    {
+      "sources": [
+        "new",
+        "old"
+      ],
+      "shared_reporting_dates": 0,
+      "candidate_keys": 0,
+      "matching_key_price_triplets": 0,
+      "new_rows_on_candidate_keys": 0,
+      "old_rows_on_candidate_keys": 0,
+      "shared_normalized_dimensions_without_date": {
+        "markets": 113,
+        "commodities": 120,
+        "commodity_varieties": 275
+      }
+    }
+  ],
+  "elapsed_seconds": 515.64
+}

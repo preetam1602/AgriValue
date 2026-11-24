@@ -42,6 +42,40 @@ uncached requests across workers sharing the database. Separate deployments
 sharing a provider must use a shared rate limiter or their own geocoding service.
 Production proxies should not log location request bodies.
 
+### Storage capacity warning
+
+The harvest form also checks quantity against the new or saved farm's storage
+capacity after converting kg, tonnes or bags to quintals. If quantity exceeds
+capacity, an inline warning shows the excess and requires acknowledgement before
+the form is saved. Editing the farm, crop, quantity, unit or storage capacity
+clears that acknowledgement. Equal quantities do not warn; zero storage warns
+for any positive harvest. Farmers can still record the harvest and plan a sale
+or extra storage. The API returns `QUANTITY_EXCEEDS_STORAGE` on create/update
+and rechecks it on harvest list/detail reads using current farm capacity. The
+API warning does not reject the record. This is a per-harvest check against
+total recorded capacity, not an inventory occupancy calculation.
+
+### Vehicle capacity without a transport provider
+
+The harvest form calculates capacity locally without a transport API or key.
+Farmers can enter a known load in kg/quintals, enter the number of bags per
+trip and each bag's weight, or choose **Arrange transport later**. No vehicle
+model capacities, availability or prices are assumed. Confirm the usable load
+with the vehicle owner; straw can fill a vehicle before reaching its weight limit.
+
+The form converts the entered load to quintals and estimates whole trips for
+the harvest quantity. Calculations run in the browser. Unknown capacity is saved
+as 0 (the existing schema's sentinel) and displayed as unknown; it never implies
+zero trips. Saving still uses the application's normal harvest endpoint.
+`POST /api/v1/harvest-records` accepts optional `vehicle_capacity_qtl`, updating
+the authorized farm in the same transaction as the harvest. The original kg/bag
+inputs are form helpers; the stored value is normalized quintals. No migration
+is needed. Previously saved farm capacities remain editable.
+
+Farm location capture and address lookup continue independently. Coordinates
+are saved with the farm but are not sent to a transport provider. Transport
+quotations and recommendation pricing are not included in this capacity helper.
+
 For local development on PostgreSQL without PostGIS installed, use
 `python -m alembic -x skip_postgis=true upgrade head` instead of the normal
 migration command. This option requires `ENVIRONMENT=development`; the current
@@ -72,7 +106,7 @@ All application routes are under `/api/v1`.
 6. Farmer `POST /me/consents` with `advisor_id` and timezone-aware `expires_at` grants access; `GET /me/consents` lists grants and `DELETE /me/consents/{id}` revokes one. Only owners can grant/revoke consent. Expired or revoked consent immediately removes advisor access on subsequent requests. Entry and update user IDs are recorded.
 7. Sign in as a second farmer or buyer and request the first farmer's farm, harvest or residue: expect `403 FORBIDDEN`. Lists include only accessible records. Admin accounts have read-only record access under the FSD permission table; optional FPO membership access is not implemented in Step 1.
 
-Errors return stable `code` and localized `message` fields. `Accept-Language: kn` selects Kannada; English is the default. Validation errors use HTTP 400 and do not echo submitted values. OpenAPI exposes required input fields. Step 2–6 market data, administrative CRUD, forecasts and recommendation engines are outside this implementation.
+Errors return stable `code` and localized `message` fields. `Accept-Language: kn` selects Kannada; English is the default. Validation errors use HTTP 400 and do not echo submitted values. OpenAPI exposes required input fields. Market browsing APIs, administrative CRUD, forecasts and recommendation engines remain outside this implementation; market-data storage and offline imports are described below.
 
 ## Validation
 
@@ -81,3 +115,95 @@ python -m pytest -q
 ```
 
 Tests apply the actual Alembic migration to isolated SQLite databases with foreign keys enabled, then check registration, encryption, language, token rotation/revocation, ownership, consent expiry/revocation, author attribution, OTP expiry/retry/lockout/replay, pending buyer denial, SMS failures, dates, residue limits and quantity conversion. SQLite tests do not validate PostGIS or PostgreSQL locking; those require a dedicated PostgreSQL/PostGIS test database and credentials. No live SMS delivery is claimed.
+
+## Market-data storage and imports
+
+Migration `0002` adds source-scoped `markets`, `commodities`, `varieties`, immutable
+`price_observations`, `market_import_runs` and per-run `market_import_rows` lineage.
+It adds no demo data and changes no account/harvest tables, endpoints, frontend or
+configured crop choices. Market browsing, admin APIs and recommendations remain
+separate work.
+
+From `Backend`, with the existing environment and database configured:
+
+```powershell
+python -m alembic upgrade head
+python -m app.import_market_data ../processed/karnataka
+```
+
+The existing development-only `-x skip_postgis=true` option still applies when
+bootstrapping PostgreSQL without PostGIS. The importer never creates tables or
+silently migrates a configured database. It uses the installed SQLAlchemy stack;
+no new dependencies are required. `--batch-size` accepts 1–5000 (default 1000).
+The input is a completed version-1 standardization bundle, including its manifest,
+directories, compressed observations and original source rows. Run
+`scripts/standardize_karnataka.py` from the repository root to build a new bundle.
+
+Identical manifest/files produce a `skipped` attempt linked to the first completed
+run; no directories, varieties, observation versions or row links are duplicated.
+All declared output hashes are checked even for skipped attempts. A changed bundle
+gets a new run. Unchanged rows reuse their existing observation versions, with new
+per-run provenance links. Concurrent imports serialize using a PostgreSQL
+transaction advisory lock (or SQLite immediate write transaction); a partial unique
+index also permits only one completed run per bundle fingerprint.
+
+Observation identity is source + market ID + commodity ID + normalized variety +
+date + grade + origin + price unit. Changing prices or other source payload under
+that identity appends a version. Neither file-row positions nor the old source's
+index-like `id` are treated as stable observation identity. Versions hash the
+standardized payload and original columns excluding that index, so a source-file
+reorder or index change alone adds lineage, not a duplicate price version. Raw source
+IDs, file hashes, record numbers and all original columns remain on each run's row.
+Original names, unit labels, coordinates and other source metadata remain in the
+standardized JSON and raw rows. Every completed run also saves its full directory
+snapshot; live directory metadata reflects the last committed supplied snapshot.
+Varieties are scoped to commodities and retain their observed original names.
+
+`app.import_market_data.latest_observations()` returns a SQLAlchemy select for each
+key's latest successful appearance, ordered by completion time with run ID as a
+tie-breaker. It returns all competing versions when the latest run itself contains
+conflicts. Replaying an older, already imported bundle cannot undo a correction.
+A genuinely new source revision reverting a price reuses the earlier version and
+records the revert in its run links. Absence from a later bundle does not delete
+history or imply a source tombstone. Date, unit, variety, grade or identity changes
+create different keys; no unverified cross-key correction link is invented.
+
+The importer independently validates file hashes, original-to-canonical numeric
+equality, date/category mappings, source IDs, lineage and directory references.
+Prices are PostgreSQL `NUMERIC(24,8)`; values outside that exact representation fail
+the import rather than being rounded. Original strings are always retained.
+Per-quintal, per-number, per-unit and per-bundle prices stay separate; arrivals keep
+tonnes, numbers and bundles. No conversions or replacement prices are invented.
+Unknown units are SQL NULL with review flags, including the snapshot's unspecified
+price unit. Nonpositive, missing or misordered source prices remain stored with
+failed price checks; database constraints prohibit unsupported canonical units and
+claimed valid prices with missing/nonpositive/misordered values. A passing price
+check is not an approved market identity, freshness or recommendation eligibility.
+
+Within-run identical payloads share a version but retain each source row and get
+`duplicate_in_run`; conflicting versions under one key get `conflicting_in_run`.
+Run statistics report duplicate excess rows, conflicting keys, units and counts by
+source. Do not aggregate competing rows without reviewing these flags.
+Observed rows must match every source's extraction count and the manifest's source
+and price-check counts; database rows must equal inserted + reused versions. All
+data changes commit together. Failure rolls them back and retains a `failed` run
+with error type and, for validation failures, a short diagnostic. A killed process
+can leave a `running` attempt; its uncommitted data rolls back, and a retry is safe.
+There is no automatic purge or deletion of missing source records.
+
+Tests use real migrations and tiny bundles built by the actual standardization
+pipeline, covering repeated/concurrent imports, corrections/reverts, duplicate and
+conflicting rows, bad units/precision/checksums/lineage/counts, rollback, schema
+constraints and migration upgrade/downgrade. PostgreSQL locking and numeric storage
+still require a PostgreSQL integration environment; SQLite is not equivalent proof.
+
+## Scheduled official price collection
+
+Migration `0003` and `app.collect_market_prices` add a paginated OGD/AGMARKNET
+collector with bounded retries, rate-limit cooldowns, durable daily IST scheduling,
+shared worker leases and collection/import logs. Reporting dates remain separate
+from UTC collection time; failed collections preserve the last successful data.
+Personal API credentials belong in ignored `.env` or service secrets. See
+[MARKET_COLLECTION.txt](MARKET_COLLECTION.txt) for official sources, exact key
+setup, configuration, one-shot/worker commands and the Windows Task Scheduler
+template. No live authenticated fetch or installed scheduler is implied.

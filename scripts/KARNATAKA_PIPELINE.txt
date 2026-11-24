@@ -1,0 +1,185 @@
+KARNATAKA APMC EXTRACTION AND STANDARDISATION
+===========================================
+
+Run from the repository root (Python 3.10+, standard library only):
+  python scripts/standardize_karnataka.py
+
+For another run, use a NEW output directory:
+  python scripts/standardize_karnataka.py --output processed/karnataka-run-2
+
+Verify the pipeline definitions and audit helpers:
+  python -m unittest discover -s scripts -p "test_*.py"
+
+Independently validate all generated observations, lineage and output hashes:
+  python scripts/verify_karnataka.py processed/karnataka
+
+Optional inputs: --datasets PATH --audit PATH --output PATH.
+The default inputs are Datasets and audits/apmc. Every input SHA-256 must match
+the completed audit manifest. If inputs change, rerun scripts/audit_apmc.py
+first with a separate audit output, then pass that directory with --audit.
+The input set must contain exactly the old, new and standalone snapshot CSVs.
+All source files are opened read-only and re-hashed after extraction. A nonempty
+output directory is rejected. Partial failed output has no completed manifest;
+investigate the failure, then choose another output directory. Do not consume
+outputs unless manifest.json and run_report.txt exist and checks succeeded.
+
+Scope and memory
+----------------
+Karnataka is selected using state text, stripped, whitespace-collapsed and
+casefolded. All CSV records are streamed; only Karnataka rows are transformed.
+One row, a 5,000-record buffer and small directory sets are retained in memory.
+SQLite staging, conflict grouping and sorting are disk-backed (16 MiB page cache).
+Provide several GB of free scratch disk. Staging is removed after success or
+normal exception handling. Interrupted runs may leave scratch files in their
+own run directory. The pipeline does not import anything into the application.
+
+Schema reconciliation
+---------------------
+Canonical field       Old CSV              New CSV               Snapshot CSV
+date                  report_date          date                  Arrival_Date
+state                 state_name           state_name            State
+district              district_name        district_name         District
+market name           market_center        market_center_name    Market
+market code           market_code          market_center_code    not supplied
+commodity name        commodity            commodity_name        Commodity
+commodity code        not supplied         commodity_id          not supplied
+variety               variety              variety               Variety
+grade                 not supplied         grade                 Grade
+origin                origin               not supplied          not supplied
+arrival quantity      arrivals_tonnes      arrival_quantity      not supplied
+arrival unit          arrivals_unit        arrival_units         not supplied
+min/max/modal price   *_price              *_price               Min/Max/Modal_x0020_Price
+price unit            price_unit           price_unit            not supplied
+
+The old codebook's commodity_name and arrival_quantity describe the actual CSV
+columns commodity and arrivals_tonnes. Origin is NOT a grade. Missing grade or
+origin from an unsupported source remains blank; no mapping between them exists.
+New-only category/year_of_establishment and old-only commodity_type plus all
+other original fields remain in source_rows.csv.gz. Nothing is dropped from a
+selected source row. The original parsed strings are preserved, including
+whitespace and null tokens; byte-level quoting/newlines remain in the originals.
+
+Canonical date uses YYYY-MM-DD. Old/new require YYYY-MM-DD; snapshot requires
+DD/MM/YYYY. Invalid or missing dates remain blank with a flag; no inferred dates.
+Numeric fields use finite Decimal parsing, with no rounding or price imputation.
+Canonical blanks indicate missing or invalid numbers; *_original distinguishes
+their raw representations. NaN/Infinity are never written as numeric prices.
+Zero and negative values are retained numerically and flagged, never changed.
+Missing tokens follow the audit: whitespace, NA, N/A, NaN, NULL, None, casefolded.
+NR, FAQ and Other remain supplied category values.
+
+Units and measurement rules
+--------------------------
+Original unit labels are always preserved in *_unit_original and source rows.
+Authoritative units come from each CSV row, overriding generic codebook text:
+  Rs/Quintal, Rs./Quintal -> INR/quintal
+  Rs/Number              -> INR/number
+  Rs./Unit               -> INR/unit
+  Rs./Bundle             -> INR/bundle
+  Tonnes, Metric Tonnes  -> tonne
+  Nos                    -> number
+  Bundle                 -> bundle
+Number and unit price denominators are kept DISTINCT. No price or arrival
+quantity is converted between tonnes, quintals, items, units or bundles.
+No bag weights or bundle sizes are invented. Non-quintal prices and old non-tonne
+arrivals receive codebook-disagreement flags. The old arrivals_tonnes column
+does not establish a tonne unit when arrivals_unit says Nos.
+Unknown/missing units stay blank canonically with flags, preserving the original.
+Snapshot price currency/unit and arrival quantities are not inferred from source
+similarity. Snapshot publisher is recorded as not established.
+
+Identity and conflict-resolution rules (version 1)
+-------------------------------------------------
+1. All observations survive. No priority between old/new/snapshot is invented.
+   No averaging, forward filling, interpolation, zero substitution, dropping or
+   automatic price winner selection occurs. Failed checks remain in the output.
+2. observation_id is a SHA-256 identifier over source_id, entire CSV SHA-256 and
+   CSV record number. It is stable on reruns of identical inputs. A changed or
+   reordered source file has new observation IDs. source_record_id is the original
+   id column, or blank when not supplied (snapshot). Record number includes the
+   header and counts parsed CSV records, not physical lines.
+3. Market IDs are scoped to source + state + supplied market code; when code is
+   unavailable, source + state + normalized district/name is used. Commodity IDs
+   use source + supplied commodity code, else source + normalized name. Internal
+   hashed IDs never masquerade as publisher identifiers. Original codes remain
+   strings. No cross-source code equivalence is assumed.
+4. Directories preserve ALL raw name aliases, codes, district labels/codes and
+   coordinate pairs. Code reuse with different normalized names or districts is
+   an identity conflict, flagged on the directory AND every affected observation.
+   No arbitrary name or coordinate is chosen as authoritative. Multiple coordinate
+   pairs are retained as evidence; they are not averaged or geocoded.
+5. Normalized text means casefold + whitespace collapse only. Crosswalk candidates
+   additionally remove a terminal APMC from market names and include district.
+   Commodity candidates use normalized name. No fuzzy spelling, transliteration,
+   district rename or punctuation merge occurs. Candidate tables are review
+   evidence, not approved identity mappings; there is no automatic cross-source
+   market or commodity merge. Directory counts are source identities, not a count
+   of unique real-world markets/commodities.
+6. Repeated nonblank source id within a source flags every participant. Exact
+   payload duplicates compare original columns excluding id within a source.
+   Logical key = source, date (or invalid raw date), market_id, commodity_id,
+   normalized variety, normalized grade, normalized origin, canonical price unit
+   (or raw unknown price unit). Repeated keys flag every participant. Different
+   canonical prices, arrival quantities or arrival units under that key additionally
+   flag conflicting_values. These are review cases; none is automatically discarded.
+7. Across sources, same valid date + district/market matching label + commodity
+   matching label + variety is a potential overlap. Grade/origin/units may differ;
+   all participants get cross_source_candidate_overlap and require review. Missing
+   identity/date is ineligible. Never treat these candidates as proven duplicates.
+   observation_conflicts.csv records group keys and participant counts; join flags
+   back to observations for the original values. Separate unit keys intentionally
+   avoid claiming a price conflict between different measurement denominators.
+8. Bad-width rows cannot be safely attributed or transformed: save their full
+   parsed values and source record number in rejected_records.csv.gz, regardless
+   of state. Unknown/other state records are counted but are outside this extract.
+   Unsupported headers and malformed CSV syntax fail the run instead of guessing.
+
+Quality flags and price_checks_passed
+------------------------------------
+quality_flags is a semicolon-delimited set; quality_issues.csv.gz contains one row
+per observation/flag. Both error and metadata warning flags remain visible.
+price_checks_passed=false for missing identity, invalid/missing date, missing or
+unknown price unit, missing/invalid/nonpositive price, min > modal or modal > max
+(also min > max with missing modal), duplicates, conflicts or candidate overlaps.
+Missing origin, grade, coordinates or establishment year; invalid coordinates;
+missing/invalid/negative/zero arrivals; and codebook unit disagreements are also
+flagged but do not alone fail PRICE checks. Snapshot prices fail unit checks.
+price_checks_passed=true only means the implemented price/identity checks passed.
+It is NOT recommendation eligibility, validated quality, comparable measurement
+units, freshness, approved market identity, a model-ready training set, or approval
+to import a row. Review quality_flags and price units for the intended use.
+Missing fields unsupported by a source remain blank, with source-specific warnings.
+The 173-day audited gap is retained; absent dates produce no fabricated rows.
+
+Output files and joins
+---------------------
+price_observations.csv.gz : standardized observations, raw mapped values, flags.
+source_rows.csv.gz        : every selected original row as a JSON object, joined
+                           by observation_id (one-to-one). All original fields kept.
+market_directory.csv      : source market identities, aliases, coordinates, coverage.
+commodity_directory.csv   : source commodity identities, aliases and coverage.
+*_crosswalk_candidates.csv: proposed lexical links; never authoritative merges.
+quality_issues.csv.gz     : observation_id, source_id, flag, blocks_price_checks.
+observation_conflicts.csv : grouped duplicate/conflict/candidate overlap diagnostics.
+rejected_records.csv.gz   : malformed-width records, including headerless raw values.
+codebooks.json            : read-only extraction of all original codebook sheets.
+manifest.json             : input hashes, source paths/publishers, codebook links,
+                           script version/hash, count reconciliations, output hashes.
+run_report.txt            : totals, directory conflicts, flags, preservation checks.
+
+Join price_observations.market_id to market_directory.id, and commodity_id to
+commodity_directory.id. source_id resolves relative file paths, checksums and
+publisher in manifest.sources. Every observation repeats its input CSV hash.
+Raw files can be read using gzip.open(path, 'rt', encoding='utf-8', newline='')
+and csv.DictReader. JSON-valued directory cells preserve multiple alternatives;
+empty JSON arrays mean not applicable, while raw blank values remain in arrays.
+
+Repeatability and validation
+----------------------------
+Stable IDs, fixed source order, sorted flags/directories and gzip mtime=0 make
+generated data files byte-repeatable for identical inputs and pipeline version.
+Hash the files or compare manifest.outputs across runs to verify that property.
+Manifest paths are relative, so workspace location does not affect record IDs.
+Inputs match the audit before processing, are re-hashed after processing, and
+source totals/Karnataka counts must match the audit. Exported observation counts
+must reconcile. No frontend, backend, dependencies or runtime behaviour changes.

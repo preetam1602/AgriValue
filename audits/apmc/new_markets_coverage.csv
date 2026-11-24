@@ -1,0 +1,161 @@
+district,market,market_code,rows,first_date,last_date,reporting_days
+Bagalkote,Badami Apmc,686,134,2026-03-13,2026-05-25,59
+Bagalkote,Bagalkot Apmc,685,774,2025-11-18,2026-05-30,129
+Bagalkote,Bilagi Apmc,3279,52,2026-01-29,2026-05-26,36
+Bagalkote,Hungund Apmc,687,132,2026-02-24,2026-05-30,64
+Bagalkote,Jamakhandi Apmc,688,80,2026-02-27,2026-05-30,49
+Bagalkote,Mahalingapur Apmc,689,19,2026-03-16,2026-05-26,16
+Ballari,Ballari Apmc,103,475,2026-02-25,2026-05-29,61
+Ballari,Sirguppa Apmc,102,76,2025-11-06,2026-05-25,51
+Belagavi,Athani Apmc,504,161,2026-01-21,2026-05-29,87
+Belagavi,Bailahongal Apmc,692,422,2025-10-27,2026-05-30,165
+Belagavi,Belgaum Apmc,101,423,2025-11-05,2026-05-30,118
+Belagavi,Gokak Apmc,693,331,2025-10-28,2026-05-31,123
+Belagavi,Kudchi Apmc,694,155,2025-10-27,2026-05-30,141
+Belagavi,Nandagada Apmc,695,57,2026-03-12,2026-05-30,47
+Belagavi,Nippani Apmc,696,30,2026-03-17,2026-05-22,20
+Belagavi,Ramdurga Apmc,697,219,2025-10-29,2026-05-31,87
+Belagavi,Sankeshwar Apmc,699,170,2025-10-30,2026-05-30,111
+Belagavi,Soundati Apmc,698,263,2026-03-12,2026-05-29,75
+Bengaluru Rural,Doddaballapur Apmc,489,1597,2025-12-01,2026-05-30,112
+Bengaluru Rural,Hoskote Apmc,3151,560,2025-10-28,2026-05-30,133
+Bengaluru South,Channapatna Apmc,690,903,2025-10-27,2026-05-27,119
+Bengaluru South,Kanakapura Apmc,691,82,2026-01-16,2026-05-26,82
+Bengaluru South,Ramanagara Apmc,745,5734,2025-10-27,2026-05-30,206
+Bengaluru Urban,Bengaluru Apmc,99,2345,2025-10-29,2026-05-30,153
+Bengaluru Urban,"Binny Mill (F&V), Bengaluru Apmc",100,6554,2025-10-27,2026-05-30,146
+Bidar,Aurad Apmc,705,115,2026-02-25,2026-05-30,56
+Bidar,Basava Kalayana Apmc,512,410,2026-02-25,2026-05-30,64
+Bidar,Bhalki Apmc,704,167,2026-02-24,2026-05-30,62
+Bidar,Bidar Apmc,104,320,2026-03-14,2026-05-30,53
+Bidar,Humanabad Apmc,703,84,2026-01-01,2026-04-12,73
+Chamarajanagar,Chamarajanagar Apmc,707,2786,2025-10-27,2026-05-30,176
+Chamarajanagar,Gundlupet Apmc,497,803,2025-10-27,2026-05-30,156
+Chamarajanagar,Kollegal Apmc,498,230,2025-11-29,2026-05-29,83
+Chikkaballapura,Bagepalli Apmc,3044,967,2025-11-06,2026-05-31,153
+Chikkaballapura,Chickkaballapura Apmc,742,2863,2025-10-28,2026-05-31,138
+Chikkaballapura,Chintamani Apmc,743,2353,2025-10-27,2026-05-31,188
+Chikkaballapura,Gauribidanur Apmc,492,2632,2025-10-27,2026-05-31,150
+Chikkamagaluru,Chikkamagaluru Apmc,709,1735,2025-10-27,2026-05-30,143
+Chikkamagaluru,Kadur Apmc,708,691,2025-10-30,2026-05-30,82
+Chikkamagaluru,Koppa Apmc,711,552,2025-11-06,2026-05-31,150
+Chikkamagaluru,Mudigere Apmc,710,138,2025-11-03,2026-05-31,96
+Chikkamagaluru,Tarikere Apmc,503,318,2025-11-13,2026-05-30,71
+Chitradurga,Challakere Apmc,714,233,2026-02-04,2026-05-31,76
+Chitradurga,Chitradurga Apmc,713,901,2025-10-27,2026-05-30,144
+Chitradurga,Hiriyur Apmc,715,271,2025-10-29,2026-05-31,151
+Chitradurga,Holalkere Apmc,3152,350,2025-10-27,2026-05-30,145
+Chitradurga,Hosadurga Apmc,493,106,2025-12-06,2026-05-30,56
+Chitradurga,Rampura Apmc,3756,66,2025-12-12,2026-05-26,51
+Dakshina Kannada,Bantwala Apmc,720,489,2025-11-03,2026-05-30,113
+Dakshina Kannada,Belthangdi Apmc,719,355,2025-10-27,2026-05-30,121
+Dakshina Kannada,Mangaluru Apmc,716,120,2025-10-27,2026-05-27,107
+Dakshina Kannada,Puttur Apmc,717,473,2025-10-27,2026-05-30,153
+Dakshina Kannada,Sulya Apmc,718,382,2025-10-28,2026-05-30,137
+Davanagere,Channagiri Apmc,721,250,2025-10-30,2026-05-30,139
+Davanagere,Davangere Apmc,106,5706,2025-10-31,2026-05-30,144
+Davanagere,Harappana Halli Apmc,484,266,2025-11-15,2026-05-30,119
+Davanagere,Harihara Apmc,348,42,2026-03-13,2026-05-27,36
+Davanagere,Honnali Apmc,485,866,2025-11-05,2026-05-30,165
+Davanagere,Jagalur Apmc,722,52,2025-11-25,2026-05-25,46
+Dharwad,Annigeri Apmc,505,225,2026-01-21,2026-05-31,83
+Dharwad,Dharwar Apmc,107,382,2025-10-27,2026-05-31,115
+Dharwad,Hubballi Apmc,108,2670,2025-10-27,2026-05-30,161
+Dharwad,Kalaghatagi Apmc,507,515,2025-10-27,2026-05-31,185
+Dharwad,Kundagol Apmc,723,67,2025-11-20,2026-05-30,46
+Gadag,Gadag Apmc,725,758,2025-11-06,2026-05-30,75
+Gadag,Laxmeshwar Apmc,724,616,2026-02-25,2026-05-30,70
+Gadag,Mundaragi Apmc,727,240,2026-02-26,2026-05-27,61
+Gadag,Nargunda Apmc,726,261,2026-03-12,2026-05-27,52
+Gadag,Rona Apmc,506,198,2026-02-28,2026-05-29,65
+Hassan,Arakalgud Apmc,3403,193,2026-01-22,2026-05-31,96
+Hassan,Arasikere Apmc,734,477,2025-11-05,2026-05-30,114
+Hassan,Belur Apmc,737,458,2026-01-21,2026-05-31,106
+Hassan,Channarayapatna Apmc,501,614,2025-10-27,2026-05-31,131
+Hassan,Hassan Apmc,735,999,2025-10-27,2026-05-30,113
+Hassan,Holenarsipura Apmc,736,233,2025-11-21,2026-05-31,119
+Hassan,Sakaleshpura Apmc,502,86,2026-03-05,2026-05-30,44
+Haveri,Byadagi Apmc,349,118,2026-03-12,2026-05-29,54
+Haveri,Hanagal Apmc,510,143,2025-11-04,2026-05-30,56
+Haveri,Haveri Apmc,109,390,2025-10-31,2026-05-30,104
+Haveri,Hirekerur Apmc,738,143,2025-11-05,2026-05-31,90
+Haveri,Ranebennur Apmc,110,1249,2025-11-06,2026-05-31,190
+Haveri,Savanur Apmc,508,242,2025-11-15,2026-05-31,147
+Haveri,Shiggoan Apmc,1604,201,2026-03-12,2026-05-29,75
+Kalaburagi,Afzalpur Apmc,3280,106,2025-10-31,2026-05-06,84
+Kalaburagi,Alanda Apmc,3402,9,2026-02-19,2026-04-23,9
+Kalaburagi,Chincholi Apmc,733,92,2026-02-25,2026-05-30,81
+Kalaburagi,Chittapur Apmc,511,133,2026-02-25,2026-05-31,78
+Kalaburagi,Jevargi Apmc,3281,144,2026-02-09,2026-05-30,89
+Kalaburagi,Kalaburagi Apmc,728,3471,2025-10-27,2026-05-30,162
+Kalaburagi,Sedam Apmc,731,144,2026-02-24,2026-05-30,78
+Kodagu,Gonikappal Apmc,741,36,2025-11-11,2026-05-27,34
+Kodagu,Madikeri Apmc,739,144,2025-10-27,2026-05-30,92
+Kodagu,Somvarpet Apmc,740,365,2025-10-28,2026-05-29,118
+Kolar,Bangarpet Apmc,744,3625,2025-10-27,2026-05-30,173
+Kolar,Kolar Apmc,112,1988,2025-10-27,2026-05-31,143
+Kolar,Malur Apmc,490,352,2025-10-27,2026-05-30,150
+Kolar,Mulbagal Apmc,1602,235,2025-11-13,2026-05-31,137
+Kolar,Srinivasapur Apmc,491,113,2025-11-03,2026-05-30,69
+Koppal,Gangavathi Apmc,111,104,2025-10-27,2026-05-30,48
+Koppal,Karatagi Apmc,4669,47,2026-02-23,2026-05-30,27
+Koppal,Koppal Apmc,113,438,2026-02-25,2026-05-29,86
+Koppal,Kustagi Apmc,747,241,2025-10-27,2026-05-31,67
+Koppal,Yalburga Apmc,746,148,2026-03-11,2026-05-29,54
+Mandya,K.R. Pet Apmc,499,743,2025-10-27,2026-05-30,188
+Mandya,Maddur Apmc,749,280,2025-11-03,2026-05-29,106
+Mandya,Malavalli Apmc,3758,192,2025-10-29,2026-05-30,107
+Mandya,Mandya Apmc,748,526,2025-10-27,2026-05-30,139
+Mandya,Nagamangala Apmc,500,199,2026-02-23,2026-05-30,77
+Mandya,Pandavapura Apmc,1603,277,2025-10-27,2026-05-31,135
+Mandya,Srirangapattana Apmc,2030,326,2025-10-27,2026-05-30,140
+Mysuru,Hunsur Apmc,494,431,2025-10-27,2026-05-31,159
+Mysuru,K.R.Nagar Apmc,114,297,2025-10-27,2026-05-24,133
+Mysuru,Mysuru Apmc,115,5477,2025-10-27,2026-05-31,155
+Mysuru,Nanjangud Apmc,750,695,2025-11-05,2026-05-30,110
+Mysuru,Periyapatna Apmc,119,242,2025-10-31,2026-05-30,167
+Mysuru,Santhesargur Apmc,751,51,2025-10-27,2026-05-30,28
+Mysuru,T. Narasipura Apmc,496,738,2025-11-14,2026-05-31,105
+Raichur,Lingasugur Apmc,752,259,2026-02-25,2026-05-30,66
+Raichur,Manvi Apmc,118,154,2026-02-26,2026-05-30,61
+Raichur,Raichur Apmc,116,1237,2025-11-04,2026-05-30,152
+Raichur,Sindhanur Apmc,117,454,2025-12-26,2026-05-30,90
+Shivamogga,Bhadravathi Apmc,755,935,2025-10-28,2026-05-27,149
+Shivamogga,Hosanagara Apmc,3275,22,2026-04-24,2026-05-29,6
+Shivamogga,Sagar Apmc,754,516,2025-10-27,2026-05-27,88
+Shivamogga,Shikaripura Apmc,486,180,2025-11-28,2026-05-30,65
+Shivamogga,Shimoga Apmc,753,4195,2025-10-27,2026-05-31,158
+Shivamogga,Shimoga(Theertahalli) Apmc,3274,457,2025-10-27,2026-05-30,139
+Shivamogga,Sorabha Apmc,3146,356,2025-10-27,2026-05-30,117
+Tumakuru,Gubbi Apmc,757,329,2025-10-27,2026-05-30,93
+Tumakuru,Huliyar Apmc,758,253,2025-10-30,2026-05-30,103
+Tumakuru,Kunigal Apmc,759,48,2026-02-05,2026-05-27,28
+Tumakuru,Madhugiri Apmc,760,67,2026-02-04,2026-05-27,43
+Tumakuru,Pavagada Apmc,487,2,2026-02-19,2026-02-19,1
+Tumakuru,Sira Apmc,761,193,2025-10-28,2026-05-05,34
+Tumakuru,Tiptur Apmc,762,121,2025-10-28,2026-05-30,96
+Tumakuru,Tumakuru Apmc,756,730,2025-10-27,2026-05-30,92
+Tumakuru,Turvekere Apmc,488,409,2025-10-30,2026-05-30,100
+Udupi,Karkala Apmc,495,292,2025-10-28,2026-05-30,89
+Udupi,Kundapura Apmc,810,115,2025-10-29,2026-05-30,98
+Udupi,Udupi Apmc,823,444,2025-10-27,2026-05-30,101
+Uttara Kannada,Haliyala Apmc,769,346,2025-10-27,2026-05-30,149
+Uttara Kannada,Honnavar Apmc,765,99,2025-10-27,2026-05-26,92
+Uttara Kannada,Karwar Apmc,763,20,2025-12-15,2026-05-04,19
+Uttara Kannada,Kumta Apmc,764,636,2025-10-27,2026-05-30,152
+Uttara Kannada,Mundgod Apmc,770,230,2025-10-27,2026-05-31,104
+Uttara Kannada,Siddapur Apmc,766,241,2025-11-21,2026-05-29,35
+Uttara Kannada,Sirsi Apmc,768,1126,2025-10-27,2026-05-29,160
+Uttara Kannada,Yellapur Apmc,767,861,2025-10-27,2026-05-29,119
+Vijayanagara,H.B. Halli Apmc,513,209,2025-12-11,2026-05-31,59
+Vijayanagara,Hoovinahadagali Apmc,702,138,2026-02-20,2026-05-28,56
+Vijayanagara,Hospet Apmc,701,1216,2025-10-27,2026-05-31,121
+Vijayanagara,Kottur Apmc,700,815,2025-12-03,2026-05-30,135
+Vijayanagara,Sandur Apmc,3759,80,2026-02-27,2026-05-18,56
+Vijayapura,Indi Apmc,3277,68,2026-02-04,2026-05-29,38
+Vijayapura,Sindagi Apmc,706,129,2025-10-30,2026-05-26,95
+Vijayapura,Talikot Apmc,509,377,2026-02-25,2026-05-30,69
+Vijayapura,Vijayapura Apmc,105,1776,2025-10-27,2026-05-31,188
+Yadgir,Shahapur Apmc,729,353,2025-11-16,2026-04-15,148
+Yadgir,Shorapur Apmc,730,198,2025-11-10,2026-05-21,106
+Yadgir,Yadgir Apmc,732,281,2026-02-24,2026-05-30,67

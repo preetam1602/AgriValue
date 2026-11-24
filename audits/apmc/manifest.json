@@ -1,0 +1,51 @@
+[
+  {
+    "path": "9ef84268-d588-465a-a308-a864a43d0070 (1).csv",
+    "bytes": 1547519,
+    "sha256_before": "20a59d6a846c7d8f8f4d3bc8707dbcec70bf6d870fd5ab71aa7c7deab3fee090",
+    "sha256_after": "20a59d6a846c7d8f8f4d3bc8707dbcec70bf6d870fd5ab71aa7c7deab3fee090",
+    "unchanged": true
+  },
+  {
+    "path": "APMC_Arrivals_And_Prices__New_Source_download/apmc-arrivals-and-prices-new-source.csv",
+    "bytes": 802731921,
+    "sha256_before": "f8a4372f3c4d532cc0a1a584933b9cfded8f71a6648e4724497976bcbc0025e3",
+    "sha256_after": "f8a4372f3c4d532cc0a1a584933b9cfded8f71a6648e4724497976bcbc0025e3",
+    "unchanged": true
+  },
+  {
+    "path": "APMC_Arrivals_And_Prices__New_Source_download/APMC_Arrivals_And_Prices__New_Source_codebook.xlsx",
+    "bytes": 7496,
+    "sha256_before": "95b335088d28d9722da6034dd720ad30e2dc36a7941ce99c9b33b816874ae9c4",
+    "sha256_after": "95b335088d28d9722da6034dd720ad30e2dc36a7941ce99c9b33b816874ae9c4",
+    "unchanged": true
+  },
+  {
+    "path": "APMC_Arrivals_And_Prices__Old_Data_download/apmc-arrivals-and-prices-old-data.csv",
+    "bytes": 3645190613,
+    "sha256_before": "2f833ccf541c8c157872c8eac631b9d556b6fe4588afd26b2ceef2dd9c262276",
+    "sha256_after": "2f833ccf541c8c157872c8eac631b9d556b6fe4588afd26b2ceef2dd9c262276",
+    "unchanged": true
+  },
+  {
+    "path": "APMC_Arrivals_And_Prices__Old_Data_download/APMC_Arrivals_And_Prices__Old_Data_codebook.xlsx",
+    "bytes": 7767,
+    "sha256_before": "f572e9a645cddfd8574d13449432ac027ab2b05a1887d3c4aaf0e68ff7a56ac7",
+    "sha256_after": "f572e9a645cddfd8574d13449432ac027ab2b05a1887d3c4aaf0e68ff7a56ac7",
+    "unchanged": true
+  },
+  {
+    "path": "doc_10300_20261029_11082501.pdf",
+    "bytes": 3392130,
+    "sha256_before": "44f2f5fa402c34276ae419e3e73248352496e7de0a400a6bf1f4d057eb934872",
+    "sha256_after": "44f2f5fa402c34276ae419e3e73248352496e7de0a400a6bf1f4d057eb934872",
+    "unchanged": true
+  },
+  {
+    "path": "eNAM_Directory_20210720.pdf",
+    "bytes": 11116583,
+    "sha256_before": "10bdc3e2e9619a99a49fdd91aededecc9c727d9cad74182ad71f8238cd304eaa",
+    "sha256_after": "10bdc3e2e9619a99a49fdd91aededecc9c727d9cad74182ad71f8238cd304eaa",
+    "unchanged": true
+  }
+]

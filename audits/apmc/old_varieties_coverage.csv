@@ -1,0 +1,371 @@
+commodity,variety,rows,first_date,last_date,reporting_days
+Alasande Gram,Alasande Gram,3633,2021-01-01,2025-10-24,1270
+Alsandikai,Alsandikai,2461,2021-01-01,2025-10-24,1315
+Antawala,Antawala,79,2021-03-16,2025-08-04,75
+Apple,Apple,2396,2021-01-01,2025-10-24,1258
+Apple,Kasmir/Shimla - II,265,2021-05-03,2025-10-24,264
+Arecanut(Betelnut/Supari),Bette,3012,2021-01-01,2025-10-18,1536
+Arecanut(Betelnut/Supari),Bilegotu,2059,2021-01-01,2025-10-17,1121
+Arecanut(Betelnut/Supari),Chali,311,2021-01-05,2025-10-23,278
+Arecanut(Betelnut/Supari),Chippu,624,2021-01-01,2025-10-06,624
+Arecanut(Betelnut/Supari),Churu,16,2023-10-20,2025-10-09,16
+Arecanut(Betelnut/Supari),Cqca,2510,2021-01-01,2025-10-23,1227
+Arecanut(Betelnut/Supari),EDI,48,2021-01-04,2025-07-26,48
+Arecanut(Betelnut/Supari),Gorabalu,339,2021-01-15,2025-10-23,308
+Arecanut(Betelnut/Supari),Kempugotu,17,2021-02-12,2025-10-03,17
+Arecanut(Betelnut/Supari),New Variety,2205,2021-01-01,2025-10-23,1189
+Arecanut(Betelnut/Supari),Other,928,2021-01-02,2025-10-25,695
+Arecanut(Betelnut/Supari),Pudi,67,2021-03-24,2025-10-14,67
+Arecanut(Betelnut/Supari),Pylone,210,2021-01-13,2025-10-14,180
+Arecanut(Betelnut/Supari),Rashi,1969,2021-01-01,2025-10-21,1085
+Arecanut(Betelnut/Supari),Raw,163,2021-01-26,2025-10-21,160
+Arecanut(Betelnut/Supari),Red,266,2021-01-02,2025-10-15,242
+Arecanut(Betelnut/Supari),Ripe,1037,2021-01-05,2025-10-24,943
+Arecanut(Betelnut/Supari),Saraku,3,2022-08-26,2024-10-18,3
+Arecanut(Betelnut/Supari),Sippegotu,324,2021-01-29,2025-10-26,249
+Arecanut(Betelnut/Supari),api,1112,2021-01-04,2025-10-23,813
+Arhar (Tur/Red Gram)(Whole),777 New Ind,4,2021-07-08,2023-07-10,4
+Arhar (Tur/Red Gram)(Whole),Angur Imp,24,2021-02-03,2025-10-15,23
+Arhar (Tur/Red Gram)(Whole),Arhar (Whole),7185,2021-01-01,2025-10-06,1267
+Arhar (Tur/Red Gram)(Whole),Arhar Dal(Tur),864,2021-01-01,2025-05-08,579
+Arhar (Tur/Red Gram)(Whole),Other,2,2021-02-12,2023-12-02,2
+Arhar (Tur/Red Gram)(Whole),Red,1167,2021-01-02,2025-05-06,836
+Arhar Dal(Tur Dal),Arhar Dal(Tur),3484,2021-01-01,2025-10-24,1355
+Ashgourd,Ashgourd,2144,2021-01-01,2025-10-26,1439
+Avare Dal,Avare (Whole),1261,2021-01-01,2025-10-21,993
+Bajra(Pearl Millet/Cumbu),Hybrid,4401,2021-01-01,2025-10-16,1307
+Bajra(Pearl Millet/Cumbu),Jawari,9,2022-07-11,2025-04-24,9
+Bajra(Pearl Millet/Cumbu),Local,1537,2021-01-01,2025-10-16,1084
+Bajra(Pearl Millet/Cumbu),Other,859,2021-01-01,2025-10-16,816
+Banana,Banana - Ripe,358,2021-10-01,2024-04-15,358
+Banana,Elakki Bale,2023,2021-01-01,2025-10-24,980
+Banana,Medium,774,2021-01-01,2025-10-14,735
+Banana,Nauti Bale,1,2023-06-01,2023-06-01,1
+Banana,Nendra Bale,4,2021-11-10,2022-05-12,4
+Banana,Other,187,2021-01-12,2025-07-31,186
+Banana,Pachha Bale,197,2021-01-19,2025-10-24,197
+Banana - Green,Banana - Green,2028,2021-01-01,2025-10-24,1344
+Barley (Jau),Local,3,2022-03-30,2022-05-20,3
+Beans,Beans (Whole),19663,2021-01-01,2025-10-26,1737
+Beaten Rice,Beaten Rice,1,2022-04-21,2022-04-21,1
+Beetroot,Beetroot,13824,2021-01-01,2025-10-26,1737
+Bengal Gram Dal (Chana Dal),Bengal Gram Dal,3054,2021-01-01,2025-10-24,1332
+Bengal Gram(Gram)(Whole),Average (Whole),8051,2021-01-01,2025-10-26,1403
+Bengal Gram(Gram)(Whole),Jawari/Local,5017,2021-01-01,2025-10-24,1410
+Bengal Gram(Gram)(Whole),Other,260,2021-01-12,2025-10-06,232
+Betal Leaves,Local,840,2021-01-01,2025-10-23,745
+Bhindi(Ladies Finger),Bhindi,9510,2021-01-01,2025-10-26,1702
+Bitter gourd,Bitter Gourd,8190,2021-01-01,2025-10-26,1712
+Black Gram (Urd Beans)(Whole),Black Gram (Whole),4530,2021-01-01,2025-10-19,1213
+Black Gram (Urd Beans)(Whole),Other,17,2021-07-30,2025-06-17,17
+Black Gram Dal (Urd Dal),Black Gram Dal,3072,2021-01-01,2025-10-24,1324
+Black pepper,Malabar,2929,2021-01-01,2025-10-24,1241
+Black pepper,Other,887,2021-01-01,2025-10-25,667
+Borehannu,Borehannu,9,2021-01-02,2021-09-07,9
+Bottle gourd,Bottle Gourd,6244,2021-01-01,2025-10-26,1681
+Brinjal,Brinjal,11849,2021-01-01,2025-10-26,1734
+Brinjal,Other,2439,2021-01-01,2025-10-23,1423
+Brinjal,Round,819,2021-01-01,2025-10-26,725
+Brinjal,Round/Long,1124,2021-01-01,2025-09-23,1029
+Bull,Bull,181,2021-01-01,2025-10-12,159
+Bullar,Bullar-W,9,2021-02-26,2024-11-12,9
+Bunch Beans,Bunch Beans,2346,2021-01-01,2025-10-26,1295
+Cabbage,Cabbage,15817,2021-01-01,2025-10-26,1738
+Calf,Other,115,2021-01-15,2025-09-15,113
+Capsicum,Capsicum,9782,2021-01-01,2025-10-26,1734
+Carrot,Carrot,14216,2021-01-01,2025-10-26,1736
+Carrot,Other,667,2021-01-01,2025-10-16,625
+Carrot,Pusakesar,471,2021-01-04,2025-09-14,425
+Cashewnuts,Local(Raw),159,2021-01-05,2025-09-18,148
+Cashewnuts,Other,3,2024-04-19,2024-05-27,3
+Castor Seed,Castor seed,316,2021-01-13,2025-10-23,289
+Cauliflower,Cauliflower,6276,2021-01-01,2025-10-24,1647
+Cauliflower,Local,5370,2021-01-01,2025-10-26,1662
+Chapparad Avare,Chapparada Avarekai,3554,2021-01-01,2025-10-26,1586
+Chennangi Dal,Chennangi Dal,922,2021-01-01,2025-06-26,917
+Chikoos(Sapota),Sapota,1570,2021-01-01,2025-10-25,882
+Chili Red,Other,583,2021-01-01,2025-08-20,548
+Chilly Capsicum,Chilly Capsicum,4871,2021-01-01,2025-10-26,1677
+Chrysanthemum(Loose),Other,604,2021-01-19,2025-10-18,593
+Coconut,Big,34,2021-01-01,2023-06-09,34
+Coconut,Coconut,389,2021-01-01,2025-10-16,373
+Coconut,Grade- II,308,2021-01-01,2025-08-15,299
+Coconut,Grade-I,4628,2021-01-01,2025-10-25,1465
+Coconut,Grade-III,1735,2021-01-01,2025-10-20,1064
+Coconut,Imported,34,2021-10-21,2024-10-07,34
+Coconut,Medium,511,2021-01-06,2025-10-16,447
+Coconut,Other,156,2021-01-05,2025-10-16,153
+Copra,Ball,734,2021-01-01,2025-08-15,621
+Copra,Copra,3293,2021-01-01,2025-10-16,1361
+Copra,Medium,320,2021-01-21,2025-09-29,310
+Copra,Small,102,2021-01-22,2025-10-15,101
+Copra,other,1224,2021-01-05,2025-10-25,848
+Coriander(Leaves),Coriander,33,2021-06-05,2025-09-11,33
+Coriander(Leaves),Local,882,2021-01-01,2025-10-25,693
+Corriander seed,Coriander Seed,2527,2021-01-01,2025-10-25,1232
+Cotton,Cotton (Ginned),31,2024-06-28,2024-08-19,31
+Cotton,F-1054,859,2021-01-01,2025-08-07,857
+Cotton,GCH,2575,2021-01-01,2025-10-24,909
+Cotton,H-4(A) 27mm FIne,70,2021-01-01,2024-11-27,70
+Cotton,Hampi  (Ginned),5,2021-10-16,2022-10-22,5
+Cotton,Jayadhar,31,2021-04-03,2024-12-19,31
+Cotton,Jayadhar 23mm-FIne,4,2021-03-02,2022-11-12,4
+Cotton,Krishna,22,2023-09-11,2025-02-24,22
+Cotton,LD-327,175,2021-01-01,2025-10-17,160
+Cotton,LH-1556,1296,2021-01-01,2025-10-23,1071
+Cotton,MCU 5,155,2021-01-02,2024-12-16,155
+Cotton,Other,73,2021-01-01,2025-04-11,64
+Cotton,Suyodhar  (Ginned),22,2021-01-07,2024-02-22,22
+Cotton,Varalakshmi  (Ginned),674,2021-01-02,2025-10-16,614
+Cotton Seed,Cotton Seed,6,2021-02-18,2025-10-16,6
+Cow,Cow,439,2021-01-03,2025-10-17,378
+Cowpea (Lobia/Karamani),Cowpea (Whole),2618,2021-01-01,2025-10-24,1251
+Cowpea(Veg),Cowpea (Veg),98,2021-01-22,2024-08-08,97
+Cucumbar(Kheera),Cucumbar,16529,2021-01-01,2025-10-26,1739
+Cummin Seed(Jeera),Other,195,2021-01-25,2024-08-14,195
+Drumstick,Drumstick,6230,2021-01-01,2025-10-26,1637
+Dry Chillies,Byadgi,1096,2021-01-01,2025-10-16,935
+Dry Chillies,Dabbi,683,2021-01-01,2025-02-28,605
+Dry Chillies,Guntur,303,2021-01-06,2025-09-22,277
+Dry Chillies,Kaddi,712,2021-01-01,2025-10-25,707
+Dry Chillies,Local,1233,2021-01-01,2025-10-15,823
+Dry Chillies,Mankattu,1,2023-02-21,2023-02-21,1
+Dry Chillies,Other,156,2021-01-01,2025-09-29,151
+Dry Grapes,Dry Grapes,601,2021-01-02,2025-06-27,514
+Duster Beans,Other,230,2021-01-01,2024-04-06,228
+Elephant Yam (Suran),Elephant Yam (Suran),1688,2021-01-01,2025-10-15,1125
+Foxtail Millet(Navane),Navane Hybrid,1197,2021-01-01,2025-10-04,1003
+Foxtail Millet(Navane),Other,1084,2021-01-01,2025-10-25,801
+Garlic,Garlic,2948,2021-01-01,2025-10-25,1447
+Garlic,Other,661,2021-01-07,2025-10-15,629
+Ginger(Dry),Dry,221,2021-01-29,2025-10-21,192
+Ginger(Dry),Fresh Unbleached,3,2024-10-12,2025-03-13,3
+Ginger(Dry),Other,166,2021-01-30,2025-10-15,155
+Ginger(Green),Green Ginger,8097,2021-01-01,2025-10-26,1712
+Goat,Goat,639,2021-01-02,2025-10-23,529
+Grapes,Black,1011,2021-01-01,2025-10-24,857
+Grapes,Green,694,2021-01-06,2025-10-25,503
+Grapes,Other,28,2021-06-01,2025-02-04,28
+Grapes,White,4,2021-01-15,2023-09-29,4
+Green Avare (W),Green Avare (W),2816,2021-01-01,2025-10-24,1274
+Green Chilli,Green Chilly,18686,2021-01-01,2025-10-26,1737
+Green Gram (Moong)(Whole),Green (Whole),8960,2021-01-01,2025-10-24,1323
+Green Gram (Moong)(Whole),Hybrid,418,2021-01-15,2025-10-14,347
+Green Gram (Moong)(Whole),Local (Whole),351,2021-01-04,2025-08-18,341
+Green Gram (Moong)(Whole),Medium,105,2021-01-04,2025-09-29,105
+Green Gram (Moong)(Whole),Other,5,2021-08-13,2024-10-21,5
+Green Gram (Moong)(Whole),Small,1,2024-12-04,2024-12-04,1
+Green Gram Dal (Moong Dal),Green Gram Dal,2823,2021-01-01,2025-10-24,1318
+Green Peas,Green Peas,1180,2021-01-01,2025-10-15,988
+Ground Nut Seed,Ground Nut Seed,1605,2021-01-01,2025-10-24,1157
+Groundnut,Balli/Habbu,1027,2021-01-01,2025-03-17,661
+Groundnut,Big (With Shell),1928,2021-01-01,2025-09-08,1083
+Groundnut,Gejje,6237,2021-01-01,2025-09-18,1345
+Groundnut,Gungri (With Shell),1089,2021-01-01,2025-05-08,1067
+Groundnut,Hybrid,90,2021-01-15,2025-02-24,90
+Groundnut,Natte,956,2021-01-01,2025-10-15,786
+Groundnut,Other,995,2021-01-04,2025-10-20,689
+Guava,Guava,344,2021-01-23,2025-10-25,315
+Gur(Jaggery),Achhu,1988,2021-01-01,2025-10-24,1297
+Gur(Jaggery),Black,29,2021-01-27,2025-09-23,28
+Gur(Jaggery),Kurikatu,718,2021-01-01,2025-10-26,652
+Gur(Jaggery),Mudde,1740,2021-01-01,2025-03-01,1113
+Gur(Jaggery),Nizamabad,796,2021-01-01,2025-10-23,723
+Gur(Jaggery),Other,1604,2021-01-15,2025-10-24,1098
+Gur(Jaggery),Unde,1042,2021-01-01,2025-10-24,936
+Gur(Jaggery),Yellow,21,2021-05-12,2025-02-06,21
+Gurellu,Gurellu,2,2025-06-26,2025-08-13,2
+He Buffalo,He Baffelo,118,2021-01-03,2025-10-26,116
+Hippe Seed,Hippe Seed,1,2025-10-08,2025-10-08,1
+Honge seed,Honge Seed,189,2021-01-25,2025-10-09,178
+Hybrid Cumbu,Other,3,2024-08-29,2024-10-18,3
+Jack Fruit,Jack Fruit,54,2021-02-10,2023-08-10,54
+Jowar(Sorghum),Bijapur,2,2023-08-02,2024-09-27,2
+Jowar(Sorghum),Hybrid,453,2021-01-01,2025-02-28,405
+Jowar(Sorghum),Jowar ( White),7381,2021-01-01,2025-10-17,1263
+Jowar(Sorghum),Jowar (Yellow),2,2024-06-08,2024-07-09,2
+Jowar(Sorghum),Jowar Hybrid,1142,2021-01-01,2025-09-09,752
+Jowar(Sorghum),Local,1558,2021-01-11,2025-10-08,1045
+Jowar(Sorghum),Other,97,2021-01-02,2025-02-21,96
+Jute,Other,1,2021-12-20,2021-12-20,1
+Karbuja(Musk Melon),Karbhuja,1474,2021-01-01,2025-10-24,913
+Knool Khol,Knool Khol,9820,2021-01-01,2025-10-26,1733
+Kulthi(Horse Gram),Horse gram (Whole),4235,2021-01-01,2025-10-26,1346
+Leafy Vegetable,Leafy Vegetables,49,2021-01-08,2025-05-30,49
+Lime,Lime,2474,2021-01-01,2025-10-26,925
+Lint,D.C.H.,7,2021-06-15,2025-01-06,7
+Lint,Jaydhar,60,2021-03-25,2025-01-31,51
+Lint,Other,108,2021-01-18,2025-10-10,102
+Maize,Hybrid/Local,7210,2021-01-01,2025-10-24,1499
+Maize,Jawari,1,2023-11-08,2023-11-08,1
+Maize,Local,9068,2021-01-01,2025-10-24,1548
+Maize,Other,93,2021-01-04,2025-09-17,92
+Maize,Sweet Corn (For Biscuits),18,2021-08-11,2025-02-17,18
+Maize,Yellow,1380,2021-01-01,2025-10-21,996
+Mango,Badami,502,2021-01-21,2025-07-25,272
+Mango,Hapus(Alphaso),26,2021-06-18,2023-05-08,26
+Mango,Keshar,64,2021-03-08,2025-07-04,64
+Mango,Malgoa,6,2021-07-05,2025-10-08,6
+Mango,Neelam,184,2021-06-10,2025-09-02,161
+Mango,Other,392,2021-04-06,2025-10-24,289
+Mango,Raspuri,2,2022-05-18,2023-05-23,2
+Mango,Totapuri,80,2021-02-05,2025-08-06,75
+Mango (Raw-Ripe),Mango - Raw-Ripe,7,2022-04-19,2022-12-27,7
+Maragensu,Maragenasu,5,2023-09-09,2025-01-24,5
+Marasebu,Marasebu,4,2021-12-28,2025-09-08,4
+Marigold(Calcutta),Other,523,2021-03-29,2025-10-18,520
+Mataki,Mataki (W),376,2022-01-29,2025-10-18,299
+Methi Seeds,Methiseeds,1438,2021-01-01,2025-10-24,1018
+Methi(Leaves),Methi,4,2021-12-22,2024-02-05,4
+Millets,Other,1,2024-06-12,2024-06-12,1
+Moath Dal,Moath Dal,176,2021-01-02,2025-02-18,176
+Mousambi(Sweet Lime),Mousambi,2145,2021-01-01,2025-10-24,1278
+Mustard,Other,1637,2021-01-01,2025-10-17,1061
+Neem Seed,Neem Seed,384,2021-02-11,2025-09-09,274
+Niger Seed (Ramtil),Niger Seed,19,2021-10-19,2024-09-21,19
+Onion,Bangalore-Samall,670,2022-03-19,2025-02-21,670
+Onion,Beelary-Red,525,2021-01-01,2025-10-15,510
+Onion,Bombay (U.P.),101,2021-01-03,2025-02-13,99
+Onion,Hybrid,45,2021-01-07,2023-09-01,45
+Onion,Local,1998,2021-01-01,2025-10-26,1197
+Onion,Onion,8320,2021-01-01,2025-10-26,1506
+Onion,Other,2388,2021-01-01,2025-10-25,1317
+Onion,Puna,521,2021-01-01,2025-10-16,521
+Onion,Pusa-Red,976,2021-01-01,2025-07-18,976
+Onion,Telagi,2,2023-08-03,2025-06-26,2
+Orange,Orange,2195,2021-01-01,2025-10-25,1105
+Orange,Other,8,2021-07-09,2025-07-24,8
+Ox,Ox,308,2021-01-01,2025-10-17,285
+Paddy(Dhan)(Common),1001,105,2021-01-12,2025-10-23,104
+Paddy(Dhan)(Common),Hansa,77,2021-01-18,2025-03-26,76
+Paddy(Dhan)(Common),Hassan Dappa,1,2025-02-07,2025-02-07,1
+Paddy(Dhan)(Common),I.R. 50,1,2024-08-30,2024-08-30,1
+Paddy(Dhan)(Common),I.R. 64,451,2021-01-01,2025-02-19,399
+Paddy(Dhan)(Common),Jaya,59,2021-01-05,2025-03-19,59
+Paddy(Dhan)(Common),Nellore Sanna,12,2021-02-11,2023-11-29,12
+Paddy(Dhan)(Common),Paddy,1899,2021-01-01,2025-10-24,1006
+Paddy(Dhan)(Common),Paddy Coarse,146,2021-01-02,2025-10-22,145
+Paddy(Dhan)(Common),Paddy Dappa,156,2021-01-27,2025-10-25,143
+Paddy(Dhan)(Common),Paddy Jyoti,50,2021-01-07,2025-08-03,50
+Paddy(Dhan)(Common),Paddy Kaddi,1,2024-08-28,2024-08-28,1
+Paddy(Dhan)(Common),Paddy Medium,1916,2021-01-01,2025-10-24,1120
+Paddy(Dhan)(Common),Paddy fine,152,2021-01-01,2025-10-16,136
+Paddy(Dhan)(Common),Rajahamsa,308,2021-01-01,2025-05-02,308
+Paddy(Dhan)(Common),Sanna Bhatta,106,2021-01-01,2024-05-04,104
+Paddy(Dhan)(Common),Sona,1268,2021-01-01,2025-03-04,817
+Paddy(Dhan)(Common),Sona Mahsuri,691,2021-01-08,2025-04-28,685
+Papaya,Papaya,2629,2021-01-01,2025-10-24,941
+Peas Wet,Peas Wet,1520,2021-01-01,2025-10-24,1241
+Pineapple,Pine Apple,2370,2021-01-01,2025-10-25,944
+Pomegranate,Pomogranate,2383,2021-01-01,2025-10-25,1278
+Potato,Chandermukhi,116,2021-01-06,2024-12-18,115
+Potato,Chips,20,2021-08-21,2022-12-03,20
+Potato,Jalander,147,2021-07-27,2025-10-11,146
+Potato,Local,5358,2021-01-01,2025-10-25,1615
+Potato,Other,1681,2021-01-01,2025-10-23,1238
+Potato,Potato,6079,2021-01-01,2025-10-26,1491
+Potato,Sinduri,1,2024-11-02,2024-11-02,1
+Raddish,Raddish,12549,2021-01-01,2025-10-26,1736
+Ragi (Finger Millet),Feeds (Poultry Quality),75,2021-02-10,2023-08-28,75
+Ragi (Finger Millet),Fine,1207,2021-01-01,2025-10-24,1037
+Ragi (Finger Millet),Hybrid,768,2021-01-01,2025-05-07,740
+Ragi (Finger Millet),Local,4466,2021-01-01,2025-10-21,1377
+Ragi (Finger Millet),Medium,37,2021-01-15,2025-05-26,37
+Ragi (Finger Millet),Medium Fine,21,2021-07-09,2024-11-13,21
+Ragi (Finger Millet),Other,120,2021-01-06,2025-02-11,117
+Ragi (Finger Millet),Red,1002,2021-01-01,2025-10-08,975
+Ram,Ram,27,2021-01-10,2025-07-25,27
+Rice,Basumathi,141,2021-09-27,2025-10-16,141
+Rice,Boiled Rice,2,2024-04-24,2024-05-01,2
+Rice,Broken Rice,3613,2021-01-01,2025-10-24,1391
+Rice,CR 1009 (Coarse) Boiled,18,2021-01-20,2025-10-23,18
+Rice,Coarse,1368,2021-01-01,2025-10-14,1233
+Rice,Coarse (I.R.20),27,2024-10-25,2025-09-12,27
+Rice,Dappa,326,2021-04-03,2025-10-25,326
+Rice,Fine,638,2021-01-01,2025-10-24,562
+Rice,Fine(Basmati),3,2023-12-28,2024-08-28,3
+Rice,Govt. Quality,18,2021-01-27,2021-07-08,18
+Rice,Hamsa St.,4,2021-02-01,2021-09-03,4
+Rice,Hansa,629,2021-01-01,2025-04-24,594
+Rice,Hassan Dappa,18,2024-09-27,2025-09-27,18
+Rice,IR 20,21,2021-01-01,2025-09-17,21
+Rice,IR 20 Fine Raw,1,2025-03-29,2025-03-29,1
+Rice,IR 20 Medium Boiled,1,2025-03-29,2025-03-29,1
+Rice,IR-8,10,2021-04-30,2024-04-25,10
+Rice,Jaya,67,2021-01-04,2025-10-03,67
+Rice,Kachha Basmati,65,2021-01-28,2025-10-16,64
+Rice,Kattasambar,60,2021-08-11,2025-03-13,60
+Rice,Masuri,7,2023-10-21,2024-11-14,7
+Rice,Medium,1169,2021-01-01,2025-10-23,990
+Rice,Other,1258,2021-01-01,2025-10-23,892
+Rice,Pusa Basmati Raw (New),43,2021-03-19,2025-02-10,43
+Rice,Pusa Basmati Raw (Old),124,2021-01-01,2025-09-16,116
+Rice,Sarbati Raw,333,2021-01-11,2025-10-23,332
+Rice,Sona,268,2021-01-13,2025-10-15,252
+Rice,Sona Fine,6,2023-01-31,2024-08-29,6
+Rice,Sona Mansoori Non Basmati,13,2021-01-02,2024-07-18,13
+Rice,Sona Medium,15,2021-02-20,2024-11-13,15
+Ridge gourd(Tori),Ridgeguard(Tori),1935,2021-01-01,2021-09-30,262
+Ridgeguard(Tori),Ridgeguard(Tori),10916,2021-01-28,2025-10-26,1474
+Rose(Loose),Other,58,2021-02-04,2021-09-30,55
+Rose(Loose)),Other,564,2021-03-29,2025-10-18,553
+Safflower,Safflower,3012,2021-01-01,2025-10-25,1224
+Sajje,Sajje,141,2021-01-02,2025-02-28,136
+Same/Savi,Same/Savi Local,225,2021-01-06,2025-10-04,206
+Seemebadnekai,Seemebadanekai,7069,2021-01-01,2025-10-26,1712
+Seetafal,Seethaphal,1,2021-09-24,2021-09-24,1
+Seetapal,Seethaphal,28,2021-11-18,2025-10-25,28
+"Sesamum(Sesame,Gingelly,Til)",Black,170,2021-01-04,2025-09-25,154
+"Sesamum(Sesame,Gingelly,Til)",Other,1,2021-09-01,2021-09-01,1
+"Sesamum(Sesame,Gingelly,Til)",Red,4,2021-09-18,2022-05-05,4
+"Sesamum(Sesame,Gingelly,Til)",White,1311,2021-01-01,2025-04-15,994
+She Buffalo,She Baffelo,359,2021-01-01,2025-10-26,257
+She Goat,She Goat,96,2021-01-08,2025-09-18,87
+Sheep,Sheep Large,158,2021-01-03,2025-06-18,155
+Sheep,Sheep Medium,633,2021-01-02,2025-10-23,544
+Sheep,Sheep Small,123,2021-01-20,2025-10-17,119
+Snake gourd,Snakeguard,895,2021-01-01,2021-09-30,249
+Snakeguard,Snakeguard,4392,2021-01-28,2025-10-24,1317
+Soapnut(Antawala/Retha),Fine New,29,2023-05-15,2025-10-15,28
+Soapnut(Antawala/Retha),Medium,184,2021-01-11,2025-08-28,182
+Soapnut(Antawala/Retha),Other,68,2021-02-05,2025-03-24,67
+Soyabean,Local,398,2021-01-01,2025-02-28,398
+Soyabean,Other,12,2022-03-25,2025-02-28,12
+Soyabean,Soyabeen,6096,2021-01-01,2025-10-24,1395
+Sunflower,Hybrid,685,2021-01-01,2025-05-06,616
+Sunflower,Local,711,2021-01-01,2025-10-15,566
+Sunflower,Other,295,2021-08-02,2025-02-06,242
+Sunflower,Sunflower,5079,2021-01-01,2025-10-24,1221
+Suvarna Gadde,Suvarnagadde,4561,2021-01-01,2025-10-26,1515
+Sweet Potato,Hosur Green,2,2021-12-10,2022-09-21,2
+Sweet Potato,Hosur Red,3,2022-02-03,2024-02-16,3
+Sweet Potato,Other,6,2021-02-24,2024-09-24,6
+Sweet Potato,Sweet Potato,4391,2021-01-01,2025-10-26,1499
+Sweet Pumpkin,Sweet Pumpkin,4231,2021-01-01,2025-10-26,1610
+T.V. Cumbu,Other,3,2021-09-01,2025-10-25,3
+Tamarind Fruit,Tamarind Fruit,3009,2021-01-01,2025-10-16,1205
+Tamarind Seed,Tamarind Seed,797,2021-01-05,2025-10-10,574
+Tender Coconut,Tender Coconut,3250,2021-01-01,2025-10-26,1199
+Thogrikai,Thogarikai,780,2021-01-01,2025-10-24,435
+Thondekai,Thondekai,6931,2021-01-01,2025-10-26,1678
+Tomato,Hybrid,1983,2021-01-01,2025-07-25,1238
+Tomato,Tomato,27761,2021-01-01,2025-10-26,1742
+Turmeric,Local,99,2021-01-06,2025-10-23,99
+Turmeric,Turmeric,161,2021-11-08,2025-10-13,160
+Turmeric,Turmeric Stick,325,2021-01-04,2025-04-11,325
+Water Melon,Water Melon,2404,2021-01-01,2025-10-25,926
+Wheat,Bansi,24,2021-01-18,2024-09-06,24
+Wheat,Coarse,4,2021-07-14,2024-07-06,4
+Wheat,H.D.,129,2021-01-01,2025-09-29,126
+Wheat,Jawari,304,2021-01-04,2025-10-25,304
+Wheat,Local,1824,2021-01-01,2025-10-16,1169
+Wheat,Medium,720,2021-01-04,2025-03-01,665
+Wheat,Mexican,156,2021-01-28,2025-07-17,156
+Wheat,Other,257,2021-01-04,2025-10-26,234
+Wheat,Red,1095,2021-01-01,2025-02-28,935
+Wheat,Sona,421,2021-01-01,2025-04-05,416
+Wheat,Super Fine,1171,2021-01-01,2025-10-24,1097
+Wheat,White,951,2021-01-01,2025-09-18,880
+White Pumpkin,White Pumpkin,2261,2021-01-01,2025-10-24,1234
+Wood,Eucalyptus,1,2022-02-19,2022-02-19,1
+Wood,Silveroak,2,2021-05-04,2024-07-29,2

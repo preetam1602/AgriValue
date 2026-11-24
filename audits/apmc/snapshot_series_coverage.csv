@@ -1,0 +1,575 @@
+district,market,commodity,variety,rows,first_date,last_date,reporting_days
+Bagalkot,Bagalkot APMC,Bajra(Pearl Millet/Cumbu),Hybrid,1,2026-11-21,2026-11-21,1
+Bagalkot,Bagalkot APMC,Bengal Gram(Gram)(Whole),Average (Whole),1,2026-11-21,2026-11-21,1
+Bagalkot,Bagalkot APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Bagalkot,Bagalkot APMC,Red gram/Arhar/Tur(whole),Arhar (Whole),1,2026-11-21,2026-11-21,1
+Bagalkot,Bagalkot APMC,Sunflower/Sunflower Seed,Sunflower,1,2026-11-21,2026-11-21,1
+Belagavi,Bailahongal APMC,Cotton,DCH-32(Unginned),1,2026-11-21,2026-11-21,1
+Belagavi,Bailahongal APMC,Soyabean,Soyabeen,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Bitter gourd,Bitter Gourd,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Brinjal,Other,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Cabbage,Cabbage,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Capsicum,Capsicum,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Cauliflower,Local,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Onion,Pusa-Red,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Potato,Local,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Sweet Potato,Sweet Potato,1,2026-11-21,2026-11-21,1
+Belagavi,Belgaum APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Belagavi,Kudchi APMC,Gur(Jaggery),Penti,1,2026-11-21,2026-11-21,1
+Belagavi,Ramdurga APMC,Jowar(Sorghum),Yellow,1,2026-11-21,2026-11-21,1
+Belagavi,Ramdurga APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Belagavi,Ramdurga APMC,Sunflower/Sunflower Seed,Sunflower,1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Bajra(Pearl Millet/Cumbu),Hybrid,1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Bengal Gram(Gram)(Whole),Average (Whole),1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Black Gram(Urd Beans)(Whole),Black Gram (Whole),1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Cotton,H4,1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Dry Chillies,Local,1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Foxtail Millet(Navane),Navane Hybrid,1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Jowar(Sorghum),Yellow,1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Ragi(Finger Millet),Fine,1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Red gram/Arhar/Tur(whole),Arhar (Whole),1,2026-11-21,2026-11-21,1
+Bellary,Ballari APMC,Sunflower/Sunflower Seed,Sunflower,1,2026-11-21,2026-11-21,1
+Bellary,Kampli APMC,Paddy(Common),Paddy,1,2026-11-21,2026-11-21,1
+Bellary,Kampli APMC,Rice,Broken Rice,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Alasande Gram,Alasande Gram,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Avare Dal,Avare (Whole),1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Bajra(Pearl Millet/Cumbu),Hybrid,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Bengal Gram Dal(Chana Dal),Bengal Gram Dal,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Bengal Gram(Gram)(Whole),Average (Whole),1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Black Gram Dal(Urd Dal),Black Gram Dal,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Chennangi Dal,Chennangi Dal,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Coconut,Small,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Copra,Copra,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Corriander seed,Coriander Seed,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Dry Chillies,Guntur,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Foxtail Millet(Navane),Other,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Garlic,Garlic,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Ginger(Green),Green Ginger,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Green Gram Dal(Moong Dal),Green Gram Dal,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Green Gram(Moong)(Whole),Green (Whole),1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Green Peas,Green Peas,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Ground Nut Seed,Ground Nut Seed,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Groundnut,Big (With Shell),1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Gur(Jaggery),Mudde,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Kulthi(Horse Gram),Horse gram (Whole),1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Methi Seeds,Methiseeds,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Mustard,Other,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Onion,Bangalore-Samall,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Onion,Local,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Onion,Onion,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Onion,Puna,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Potato,Local,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Potato,Potato,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Ragi(Finger Millet),Fine,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Red gram split/Arhar dal/Tur dal,Arhar Dal(Tur),1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Rice,Dappa,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Rice,Fine,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Rice,Medium,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,"Sesamum(Sesame,Gingelly,Til)",White,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Soyabean,Soyabeen,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Tamarind Fruit,Tamarind Fruit,1,2026-11-21,2026-11-21,1
+Bengaluru,Bengaluru APMC,Wheat,Local,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Alsandikai,Alsandikai,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Apple,Apple,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Banana,Elakki Bale,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Banana,Nauti Bale,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Banana,Nendra Bale,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Banana,Pachha Bale,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Banana - Green,Banana - Green,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Bitter gourd,Bitter Gourd,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Bottle gourd,Bottle Gourd,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Brinjal,Brinjal,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Bunch Beans,Bunch Beans,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Cabbage,Cabbage,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Capsicum,Capsicum,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Carrot,Carrot,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Cauliflower,Cauliflower,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Chapparad Avare,Chapparada Avarekai,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Chikoos(Sapota),Sapota,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Drumstick,Drumstick,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Elephant Yam(Suran)/Amorphophallus,Elephant Yam (Suran),1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Ginger(Green),Green Ginger,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Grapes,Black,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Grapes,Espani,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Green Avare(W),Green Avare (W),1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Guava,Guava,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Karbuja(Musk Melon),Karbhuja,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Knool Khol,Knool Khol,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Mousambi(Sweet Lime),Mousambi,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Orange,Nagpuri,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Papaya,Papaya,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Peas Wet,Peas Wet,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Pineapple,Pine Apple,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Pomegranate,Pomogranate,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Raddish,Raddish,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Seemebadnekai,Seemebadanekai,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Seetapal,Seethaphal,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Snakeguard,Snakeguard,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Sweet Potato,Sweet Potato,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Sweet Pumpkin,Sweet Pumpkin,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Thogrikai,Thogarikai,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Thondekai,Thondekai,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,Water Melon,Water Melon,1,2026-11-21,2026-11-21,1
+Bengaluru,Binny Mill (FF&V) Bengaluru APMC,White Pumpkin,White Pumpkin,1,2026-11-21,2026-11-21,1
+Bengaluru South,Channapatna APMC,Banana,Elakki Bale,1,2026-11-21,2026-11-21,1
+Bengaluru South,Channapatna APMC,Banana,Pachha Bale,1,2026-11-21,2026-11-21,1
+Bengaluru South,Channapatna APMC,Brinjal,Brinjal,1,2026-11-21,2026-11-21,1
+Bengaluru South,Channapatna APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Bengaluru South,Channapatna APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Bengaluru South,Channapatna APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Bengaluru South,Channapatna APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Bitter gourd,Bitter Gourd,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Bottle gourd,Bottle Gourd,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Brinjal,Brinjal,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Brinjal,Round,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Cabbage,Cabbage,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Capsicum,Capsicum,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Carrot,Carrot,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Cauliflower,Cauliflower,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Chilly Capsicum,Chilly Capsicum,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Drumstick,Drumstick,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Ginger(Green),Green Ginger,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Knool Khol,Knool Khol,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Peas Wet,Peas Wet,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Raddish,Raddish,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Seemebadnekai,Seemebadanekai,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Snakeguard,Snakeguard,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Thogrikai,Thogarikai,1,2026-11-21,2026-11-21,1
+Bengaluru South,Ramanagara APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Bidar,Basava Kalayana APMC,Bengal Gram(Gram)(Whole),Average (Whole),1,2026-11-21,2026-11-21,1
+Bidar,Basava Kalayana APMC,Black Gram(Urd Beans)(Whole),Black Gram (Whole),1,2026-11-21,2026-11-21,1
+Bidar,Basava Kalayana APMC,Green Gram(Moong)(Whole),Green (Whole),1,2026-11-21,2026-11-21,1
+Bidar,Basava Kalayana APMC,Red gram/Arhar/Tur(whole),Arhar (Whole),1,2026-11-21,2026-11-21,1
+Bidar,Basava Kalayana APMC,Safflower,Safflower,1,2026-11-21,2026-11-21,1
+Bidar,Basava Kalayana APMC,Soyabean,Soyabeen,1,2026-11-21,2026-11-21,1
+Bidar,Basava Kalayana APMC,Wheat,Mill Quality,1,2026-11-21,2026-11-21,1
+Bidar,Bidar APMC,Bengal Gram(Gram)(Whole),Jawari/Local,1,2026-11-21,2026-11-21,1
+Bidar,Bidar APMC,Black Gram(Urd Beans)(Whole),Black Gram (Whole),1,2026-11-21,2026-11-21,1
+Bidar,Bidar APMC,Green Gram(Moong)(Whole),Local,1,2026-11-21,2026-11-21,1
+Bidar,Bidar APMC,Red gram/Arhar/Tur(whole),Arhar (Whole),1,2026-11-21,2026-11-21,1
+Bidar,Bidar APMC,Rice,Broken Rice,1,2026-11-21,2026-11-21,1
+Bidar,Bidar APMC,Rice,CR 1009 (Coarse) Boiled,1,2026-11-21,2026-11-21,1
+Bidar,Bidar APMC,Soyabean,Yellow,1,2026-11-21,2026-11-21,1
+Bidar,Bidar APMC,Wheat,Red,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Brinjal,Other,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Brinjal,Round/Long,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Cabbage,Cabbage,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Carrot,Carrot,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Knool Khol,Knool Khol,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Raddish,Raddish,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Tender Coconut,Tender Coconut,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Chamarajanagar APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Gundlupet APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Chamarajanagar,Gundlupet APMC,Bengal Gram(Gram)(Whole),Jawari/Local,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Gundlupet APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Chamarajanagar,Gundlupet APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Bitter gourd,Bitter Gourd,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Brinjal,Brinjal,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Cabbage,Cabbage,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Capsicum,Capsicum,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Carrot,Carrot,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Cauliflower,Cauliflower,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Knool Khol,Knool Khol,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Raddish,Raddish,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Snakeguard,Snakeguard,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Bagepalli APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Brinjal,Brinjal,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Capsicum,Capsicum,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Carrot,Carrot,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Chilly Capsicum,Chilly Capsicum,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Drumstick,Drumstick,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Knool Khol,Knool Khol,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Raddish,Raddish,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Chikkaballapur,Chintamani APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Bitter gourd,Bitter Gourd,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Bottle gourd,Bottle Gourd,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Brinjal,Round,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Cabbage,Cabbage,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Carrot,Carrot,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Cauliflower,Local,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Lime,Lime,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Onion,Onion,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Potato,Potato,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Raddish,Raddish,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Thondekai,Thondekai,1,2026-11-21,2026-11-21,1
+Chikkaballapur,Gauribidanur APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Kadur APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Kadur APMC,Brinjal,Brinjal,1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Kadur APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Kadur APMC,Onion,Onion,1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Kadur APMC,Raddish,Raddish,1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Kadur APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Kadur APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Koppa APMC,Arecanut(Betelnut/Supari),Gorabalu,1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Koppa APMC,Arecanut(Betelnut/Supari),Sippegotu,1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Koppa APMC,Black pepper,Other,1,2026-11-21,2026-11-21,1
+Chikkamagaluru,Koppa APMC,Coconut,Small,1,2026-11-21,2026-11-21,1
+Chitradurga,Chitradurga APMC,Cotton,DCH-32(Unginned),1,2026-11-21,2026-11-21,1
+Chitradurga,Holalkere APMC,Arecanut(Betelnut/Supari),Other,1,2026-11-21,2026-11-21,1
+Chitradurga,Holalkere APMC,Maize,Yellow,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Bantwala APMC,Arecanut(Betelnut/Supari),Cqca,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Bantwala APMC,Arecanut(Betelnut/Supari),New Variety,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Bantwala APMC,Arecanut(Betelnut/Supari),Old Variety,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Bantwala APMC,Black pepper,Black Pepper,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Bantwala APMC,Copra,Other,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Bantwala APMC,Rice,Other,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Puttur APMC,Arecanut(Betelnut/Supari),Cqca,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Puttur APMC,Arecanut(Betelnut/Supari),New Variety,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Puttur APMC,Arecanut(Betelnut/Supari),Old Variety,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Puttur APMC,Black pepper,Black Pepper,1,2026-11-21,2026-11-21,1
+Dakshina Kannada,Sulya APMC,Arecanut(Betelnut/Supari),Cqca,1,2026-11-21,2026-11-21,1
+Davangere,Channagiri APMC,Arecanut(Betelnut/Supari),Rashi,1,2026-11-21,2026-11-21,1
+Davangere,Channagiri APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Davangere,Channagiri APMC,Ragi(Finger Millet),Local,1,2026-11-21,2026-11-21,1
+Davangere,Channagiri APMC,Rice,Coarse,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Apple,Apple,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Arecanut(Betelnut/Supari),Gorabalu,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Arecanut(Betelnut/Supari),Rashi,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Banana,Elakki Bale,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Banana,Pachha Bale,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Bitter gourd,Bitter Gourd,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Bottle gourd,Bottle Gourd,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Brinjal,Round/Long,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Bunch Beans,Bunch Beans,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Cabbage,Cabbage,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Capsicum,Capsicum,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Carrot,Carrot,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Cauliflower,Cauliflower,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Chikoos(Sapota),Sapota,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Drumstick,Drumstick,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Elephant Yam(Suran)/Amorphophallus,Elephant Yam (Suran),1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Garlic,Garlic,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Green Avare(W),Green Avare (W),1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Karbuja(Musk Melon),Karbhuja,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Knool Khol,Knool Khol,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Lime,Lime,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Mousambi(Sweet Lime),Mousambi,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Onion,Onion,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Orange,Nagpuri,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Paddy(Common),Paddy Medium,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Papaya,Papaya,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Pineapple,Pine Apple,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Pomegranate,Pomogranate,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Potato,Potato,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Raddish,Raddish,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Ragi(Finger Millet),Local,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Rice,Medium,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Seemebadnekai,Seemebadanekai,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Soyabean,Soyabeen,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Sweet Potato,Sweet Potato,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Sweet Pumpkin,Sweet Pumpkin,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Thogrikai,Thogarikai,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Thondekai,Thondekai,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Davangere,Davangere APMC,Water Melon,Water Melon,1,2026-11-21,2026-11-21,1
+Davangere,HarappanaHalli APMC,Jowar(Sorghum),Jowar Hybrid,1,2026-11-21,2026-11-21,1
+Davangere,HarappanaHalli APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Davangere,HarappanaHalli APMC,Ragi(Finger Millet),Local,1,2026-11-21,2026-11-21,1
+Davangere,Harihara APMC,Coconut,Small,1,2026-11-21,2026-11-21,1
+Davangere,Harihara APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Davangere,Harihara APMC,Paddy(Common),Paddy RNR new,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Arecanut(Betelnut/Supari),EDI,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Brinjal,Brinjal,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Cabbage,Cabbage,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Cauliflower,Cauliflower,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Coconut,Small,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Cowpea(Veg),Cowpea (Veg),1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Paddy(Common),Paddy Medium,1,2026-11-21,2026-11-21,1
+Davangere,Honnali APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Alasande Gram,Alasande Gram,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Bengal Gram(Gram)(Whole),Jawari/Local,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Black Gram(Urd Beans)(Whole),Black Gram (Whole),1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Coriander(Leaves),Local,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Cotton,Jayadhar,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Dry Chillies,Kaddi,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Green Gram(Moong)(Whole),Green (Whole),1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Groundnut,Gejje,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Jowar(Sorghum),Jowar ( White),1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Kulthi(Horse Gram),Horse gram (Whole),1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Maize,Local,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Mataki,Mataki (W),1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Onion,Local,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Onion,Puna,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Potato,Potato,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Red gram/Arhar/Tur(whole),Arhar (Whole),1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Safflower,Safflower,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Same/Savi,Same/Savi Local,1,2026-11-21,2026-11-21,1
+Dharwad,APMC Hubballi,Soyabean,Soyabeen,1,2026-11-21,2026-11-21,1
+Gadag,Laxmeshwar APMC,Alasande Gram,Alasande Gram,1,2026-11-21,2026-11-21,1
+Gadag,Laxmeshwar APMC,Bengal Gram(Gram)(Whole),Jawari/Local,1,2026-11-21,2026-11-21,1
+Gadag,Laxmeshwar APMC,Green Gram(Moong)(Whole),Green (Whole),1,2026-11-21,2026-11-21,1
+Gadag,Laxmeshwar APMC,Groundnut,Balli/Habbu,1,2026-11-21,2026-11-21,1
+Gadag,Laxmeshwar APMC,Groundnut,Gejje,1,2026-11-21,2026-11-21,1
+Gadag,Laxmeshwar APMC,Jowar(Sorghum),Jowar ( White),1,2026-11-21,2026-11-21,1
+Gadag,Laxmeshwar APMC,Red gram/Arhar/Tur(whole),Arhar (Whole),1,2026-11-21,2026-11-21,1
+Gadag,Laxmeshwar APMC,Sunflower/Sunflower Seed,Sunflower,1,2026-11-21,2026-11-21,1
+Gadag,Laxmeshwar APMC,Wheat,White,1,2026-11-21,2026-11-21,1
+Gadag,Rona APMC,Bajra(Pearl Millet/Cumbu),Hybrid,1,2026-11-21,2026-11-21,1
+Gadag,Rona APMC,Bengal Gram(Gram)(Whole),Average (Whole),1,2026-11-21,2026-11-21,1
+Gadag,Rona APMC,Cotton,Jayadhar,1,2026-11-21,2026-11-21,1
+Gadag,Rona APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Haveri,Byadagi APMC,Dry Chillies,Dabbi,1,2026-11-21,2026-11-21,1
+Haveri,Byadagi APMC,Dry Chillies,Guntur,1,2026-11-21,2026-11-21,1
+Haveri,Byadagi APMC,Dry Chillies,Kaddi,1,2026-11-21,2026-11-21,1
+Haveri,Byadagi APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Haveri,Hanagal APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Haveri,Hanagal APMC,Paddy(Common),Paddy,1,2026-11-21,2026-11-21,1
+Haveri,Haveri APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Haveri,Haveri APMC,Ragi(Finger Millet),Medium,1,2026-11-21,2026-11-21,1
+Haveri,Haveri APMC,Soyabean,Soyabeen,1,2026-11-21,2026-11-21,1
+Haveri,Ranebennur APMC,Bengal Gram Dal(Chana Dal),Bengal Gram Dal,1,2026-11-21,2026-11-21,1
+Haveri,Ranebennur APMC,Kulthi(Horse Gram),Horse gram (Whole),1,2026-11-21,2026-11-21,1
+Haveri,Ranebennur APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Haveri,Ranebennur APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Haveri,Ranebennur APMC,Paddy(Common),Paddy,1,2026-11-21,2026-11-21,1
+Haveri,Ranebennur APMC,Safflower,Safflower,1,2026-11-21,2026-11-21,1
+Haveri,Ranebennur APMC,Soyabean,Soyabeen,1,2026-11-21,2026-11-21,1
+Haveri,Ranebennur APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Apple,Apple,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Bengal Gram(Gram)(Whole),Average (Whole),1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Bitter gourd,Bitter Gourd,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Black Gram(Urd Beans)(Whole),Black Gram (Whole),1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Bottle gourd,Bottle Gourd,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Brinjal,Brinjal,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Capsicum,Capsicum,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Carrot,Carrot,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Cauliflower,Local,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Chikoos(Sapota),Sapota,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Cotton,Other,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Drumstick,Drumstick,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Garlic,Garlic,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Green Gram(Moong)(Whole),Green (Whole),1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Guava,Guava,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Jowar(Sorghum),Jowar ( White),1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Karbuja(Musk Melon),Karbhuja,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Lime,Lime,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Onion,Onion,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Orange,Nagpuri,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Papaya,Papaya,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Pineapple,Pine Apple,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Pomegranate,Pomogranate,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Potato,Potato,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Raddish,Raddish,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Red gram/Arhar/Tur(whole),Arhar (Whole),1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Safflower,Safflower,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,"Sesamum(Sesame,Gingelly,Til)",White,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Soyabean,Soyabeen,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Thondekai,Thondekai,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Kalaburagi,Kalaburagi APMC,Water Melon,Water Melon,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Beetroot,Beetroot,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Bitter gourd,Bitter Gourd,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Bottle gourd,Bottle Gourd,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Brinjal,Brinjal,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Cabbage,Cabbage,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Capsicum,Capsicum,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Carrot,Carrot,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Cauliflower,Local,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Chilly Capsicum,Chilly Capsicum,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Drumstick,Drumstick,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Garlic,Garlic,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Ginger(Green),Green Ginger,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Green Chilli,Green Chilly,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Knool Khol,Knool Khol,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Onion,Onion,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Potato,Local,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Raddish,Raddish,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Snakeguard,Snakeguard,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Thondekai,Thondekai,1,2026-11-21,2026-11-21,1
+Kolar,Bangarpet APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Kolar,Kolar APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Kolar,Malur APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Kolar,Malur APMC,Chapparad Avare,Chapparada Avarekai,1,2026-11-21,2026-11-21,1
+Kolar,Mulbagal APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Kolar,Srinivasapur APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Koppal,Gangavathi APMC,Paddy(Common),Paddy RNR Old,1,2026-11-21,2026-11-21,1
+Koppal,Gangavathi APMC,Paddy(Common),Paddy RNR new,1,2026-11-21,2026-11-21,1
+Koppal,Gangavathi APMC,Paddy(Common),Sona Masuri (OLD),1,2026-11-21,2026-11-21,1
+Koppal,Gangavathi APMC,Paddy(Common),Sona Masuri New,1,2026-11-21,2026-11-21,1
+Koppal,Gangavathi APMC,Rice,Broken Rice,1,2026-11-21,2026-11-21,1
+Koppal,Gangavathi APMC,Rice,Other,1,2026-11-21,2026-11-21,1
+Koppal,Kanakagiri APMC,Bajra(Pearl Millet/Cumbu),Local,1,2026-11-21,2026-11-21,1
+Koppal,Kanakagiri APMC,Cotton,Narma BT Cotton,1,2026-11-21,2026-11-21,1
+Koppal,Kanakagiri APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Koppal,Kustagi APMC,Bajra(Pearl Millet/Cumbu),Hybrid,1,2026-11-21,2026-11-21,1
+Koppal,Kustagi APMC,Cotton,Other,1,2026-11-21,2026-11-21,1
+Koppal,Kustagi APMC,Cowpea(Lobia/Karamani),Cowpea (Whole),1,2026-11-21,2026-11-21,1
+Koppal,Kustagi APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Koppal,Kustagi APMC,"Sesamum(Sesame,Gingelly,Til)",White,1,2026-11-21,2026-11-21,1
+Mandya,K.R. Pet APMC,Arecanut(Betelnut/Supari),Rashi,1,2026-11-21,2026-11-21,1
+Mandya,Mandya APMC,Coconut,Small,1,2026-11-21,2026-11-21,1
+Mandya,Mandya APMC,Gur(Jaggery),Achhu,1,2026-11-21,2026-11-21,1
+Mandya,Mandya APMC,Gur(Jaggery),Kurikatu,1,2026-11-21,2026-11-21,1
+Mandya,Mandya APMC,Gur(Jaggery),Other,1,2026-11-21,2026-11-21,1
+Mandya,Mandya APMC,Gur(Jaggery),Yellow,1,2026-11-21,2026-11-21,1
+Mandya,Mandya APMC,Paddy(Common),Paddy,1,2026-11-21,2026-11-21,1
+Mandya,Mandya APMC,Rice,Broken Rice,1,2026-11-21,2026-11-21,1
+Mandya,Mandya APMC,Rice,Other,1,2026-11-21,2026-11-21,1
+Mandya,Mandya APMC,Tender Coconut,Tender Coconut,1,2026-11-21,2026-11-21,1
+Mandya,Pandavapura APMC,Tender Coconut,Tender Coconut,1,2026-11-21,2026-11-21,1
+Mandya,Srirangapattana APMC,Gur(Jaggery),Kurikatu,1,2026-11-21,2026-11-21,1
+Mandya,Srirangapattana APMC,Paddy(Common),Jaya,1,2026-11-21,2026-11-21,1
+Mandya,Srirangapattana APMC,Tender Coconut,Tender Coconut,1,2026-11-21,2026-11-21,1
+Mysuru,Mysuru APMC,Grapes,Green,1,2026-11-21,2026-11-21,1
+Mysuru,Mysuru APMC,Guava,Guava,1,2026-11-21,2026-11-21,1
+Mysuru,Mysuru APMC,Mango,Other,1,2026-11-21,2026-11-21,1
+Mysuru,Mysuru APMC,Mousambi(Sweet Lime),Mousambi,1,2026-11-21,2026-11-21,1
+Mysuru,Mysuru APMC,Orange,Nagpuri,1,2026-11-21,2026-11-21,1
+Mysuru,Mysuru APMC,Papaya,Papaya,1,2026-11-21,2026-11-21,1
+Mysuru,Mysuru APMC,Pineapple,Pine Apple,1,2026-11-21,2026-11-21,1
+Mysuru,Mysuru APMC,Pomegranate,Pomogranate,1,2026-11-21,2026-11-21,1
+Mysuru,Mysuru APMC,Water Melon,Water Melon,1,2026-11-21,2026-11-21,1
+Mysuru,Periyapatna APMC,Arecanut(Betelnut/Supari),Sippegotu,1,2026-11-21,2026-11-21,1
+Mysuru,Periyapatna APMC,Ginger(Green),Green Ginger,1,2026-11-21,2026-11-21,1
+Mysuru,Periyapatna APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Raichur,Lingasugur APMC,Bengal Gram(Gram)(Whole),Average (Whole),1,2026-11-21,2026-11-21,1
+Raichur,Lingasugur APMC,Red gram/Arhar/Tur(whole),Arhar (Whole),1,2026-11-21,2026-11-21,1
+Raichur,Lingasugur APMC,Sajje,Sajje,1,2026-11-21,2026-11-21,1
+Raichur,Lingasugur APMC,Sunflower/Sunflower Seed,Sunflower,1,2026-11-21,2026-11-21,1
+Raichur,Raichur APMC,Cotton,H4,1,2026-11-21,2026-11-21,1
+Raichur,Raichur APMC,Groundnut,Shelled (Bunch),1,2026-11-21,2026-11-21,1
+Raichur,Raichur APMC,Paddy(Common),Sona Mahsuri,1,2026-11-21,2026-11-21,1
+Raichur,Sindhanur APMC,Bengal Gram(Gram)(Whole),Average (Whole),1,2026-11-21,2026-11-21,1
+Raichur,Sindhanur APMC,Cotton,Bunny,1,2026-11-21,2026-11-21,1
+Raichur,Sindhanur APMC,Jowar(Sorghum),Jowar Hybrid,1,2026-11-21,2026-11-21,1
+Raichur,Sindhanur APMC,Paddy(Common),Paddy RNR Old,1,2026-11-21,2026-11-21,1
+Shivamogga,APMC THIRTHAHALLI,Arecanut(Betelnut/Supari),Bette,1,2026-11-21,2026-11-21,1
+Shivamogga,APMC THIRTHAHALLI,Arecanut(Betelnut/Supari),EDI,1,2026-11-21,2026-11-21,1
+Shivamogga,APMC THIRTHAHALLI,Arecanut(Betelnut/Supari),Gorabalu,1,2026-11-21,2026-11-21,1
+Shivamogga,APMC THIRTHAHALLI,Arecanut(Betelnut/Supari),Rashi,1,2026-11-21,2026-11-21,1
+Shivamogga,APMC THIRTHAHALLI,Arecanut(Betelnut/Supari),Saraku,1,2026-11-21,2026-11-21,1
+Shivamogga,Bhadravathi APMC,Arecanut(Betelnut/Supari),Churu,1,2026-11-21,2026-11-21,1
+Shivamogga,Bhadravathi APMC,Arecanut(Betelnut/Supari),Other,1,2026-11-21,2026-11-21,1
+Shivamogga,Bhadravathi APMC,Arecanut(Betelnut/Supari),Rashi,1,2026-11-21,2026-11-21,1
+Shivamogga,Bhadravathi APMC,Arecanut(Betelnut/Supari),Sippegotu,1,2026-11-21,2026-11-21,1
+Shivamogga,Bhadravathi APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Shivamogga,Bhadravathi APMC,Paddy(Common),Paddy Medium,1,2026-11-21,2026-11-21,1
+Shivamogga,Bhadravathi APMC,Ragi(Finger Millet),Local,1,2026-11-21,2026-11-21,1
+Shivamogga,Bhadravathi APMC,Rice,Medium,1,2026-11-21,2026-11-21,1
+Shivamogga,Shikaripura APMC,Arecanut(Betelnut/Supari),Rashi,1,2026-11-21,2026-11-21,1
+Shivamogga,Shikaripura APMC,Ginger(Dry),Dry,1,2026-11-21,2026-11-21,1
+Shivamogga,Shikaripura APMC,Ginger(Green),Green Ginger,1,2026-11-21,2026-11-21,1
+Shivamogga,Shikaripura APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Shivamogga,Shikaripura APMC,Paddy(Common),Paddy,1,2026-11-21,2026-11-21,1
+Shivamogga,Shikaripura APMC,Soyabean,Soyabeen,1,2026-11-21,2026-11-21,1
+Udupi,Kundapura APMC,Arecanut(Betelnut/Supari),Hale Chali,1,2026-11-21,2026-11-21,1
+Udupi,Kundapura APMC,Arecanut(Betelnut/Supari),Hosa Chali,1,2026-11-21,2026-11-21,1
+Udupi,Kundapura APMC,Banana - Green,Banana - Green,1,2026-11-21,2026-11-21,1
+Udupi,Kundapura APMC,Coconut,Grade- II,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Haliyala APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Haliyala APMC,Paddy(Common),Paddy Medium,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Kumta APMC,Arecanut(Betelnut/Supari),Chali,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Kumta APMC,Coconut,Small,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Kumta APMC,Paddy(Common),Paddy Dappa,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Sirsi APMC,Arecanut(Betelnut/Supari),Bette,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Sirsi APMC,Arecanut(Betelnut/Supari),Bilegotu,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Sirsi APMC,Arecanut(Betelnut/Supari),Chali,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Sirsi APMC,Arecanut(Betelnut/Supari),Kempugotu,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Sirsi APMC,Arecanut(Betelnut/Supari),Rashi,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Sirsi APMC,Black pepper,Black Pepper,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Sirsi APMC,Coconut,Small,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Yellapur APMC,Banana,Other,1,2026-11-21,2026-11-21,1
+Uttara Kannada,Yellapur APMC,Coconut,Medium,1,2026-11-21,2026-11-21,1
+Vijayanagara,Hospet APMC,Beans,Beans (Whole),1,2026-11-21,2026-11-21,1
+Vijayanagara,Hospet APMC,Brinjal,Brinjal,1,2026-11-21,2026-11-21,1
+Vijayanagara,Hospet APMC,Bunch Beans,Bunch Beans,1,2026-11-21,2026-11-21,1
+Vijayanagara,Hospet APMC,Cabbage,Cabbage,1,2026-11-21,2026-11-21,1
+Vijayanagara,Hospet APMC,Cucumbar(Kheera),Cucumbar,1,2026-11-21,2026-11-21,1
+Vijayanagara,Hospet APMC,Ladies Finger,Ladies Finger,1,2026-11-21,2026-11-21,1
+Vijayanagara,Hospet APMC,Onion,Local,1,2026-11-21,2026-11-21,1
+Vijayanagara,Hospet APMC,Ridgeguard(Tori),Ridgeguard(Tori),1,2026-11-21,2026-11-21,1
+Vijayanagara,Hospet APMC,Tomato,Tomato,1,2026-11-21,2026-11-21,1
+Vijayanagara,Kottur APMC,Bajra(Pearl Millet/Cumbu),Hybrid,1,2026-11-21,2026-11-21,1
+Vijayanagara,Kottur APMC,Bengal Gram(Gram)(Whole),Average (Whole),1,2026-11-21,2026-11-21,1
+Vijayanagara,Kottur APMC,Jowar(Sorghum),Jowar Hybrid,1,2026-11-21,2026-11-21,1
+Vijayanagara,Kottur APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Vijayanagara,Kottur APMC,Ragi(Finger Millet),Feeds (Poultry Quality),1,2026-11-21,2026-11-21,1
+Vijayapura,Indi APMC,Cotton,Bunny,1,2026-11-21,2026-11-21,1
+Vijayapura,Indi APMC,Jowar(Sorghum),Bijapur Fine,1,2026-11-21,2026-11-21,1
+Vijayapura,Indi APMC,Maize,Local,1,2026-11-21,2026-11-21,1
+Vijayapura,Indi APMC,Sunflower/Sunflower Seed,Sunflower,1,2026-11-21,2026-11-21,1
+Vijayapura,Indi APMC,Wheat,Bansi,1,2026-11-21,2026-11-21,1
+Vijayapura,Talikot APMC,Cotton,Cotton (Ginned),1,2026-11-21,2026-11-21,1
+Vijayapura,Talikot APMC,Red gram/Arhar/Tur(whole),Arhar (Whole),1,2026-11-21,2026-11-21,1
+Vijayapura,Talikot APMC,Sunflower/Sunflower Seed,Other,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Bajra(Pearl Millet/Cumbu),Hybrid,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Bengal Gram Dal(Chana Dal),Bengal Gram Dal,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Bengal Gram(Gram)(Whole),Average (Whole),1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Black Gram Dal(Urd Dal),Black Gram Dal,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Chennangi Dal,Chennangi Dal,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Cotton,Bunny,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Dry Grapes,Dry Grapes,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Green Gram Dal(Moong Dal),Green Gram Dal,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Green Gram(Moong)(Whole),Green (Whole),1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Maize,Hybrid/Local,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Red gram split/Arhar dal/Tur dal,Arhar Dal(Tur),1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Red gram/Arhar/Tur(whole),Arhar (Whole),1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Rice,Other,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Sunflower/Sunflower Seed,Sunflower,1,2026-11-21,2026-11-21,1
+Vijayapura,Vijayapura APMC,Wheat,Sona,1,2026-11-21,2026-11-21,1

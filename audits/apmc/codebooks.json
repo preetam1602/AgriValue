@@ -1,0 +1,446 @@
+{
+  "APMC_Arrivals_And_Prices__New_Source_download/APMC_Arrivals_And_Prices__New_Source_codebook.xlsx": {
+    "xl/worksheets/sheet1.xml": [
+      [
+        "Dataset Variables & Formulas Used"
+      ],
+      [
+        "Variable Name",
+        "Variable Description",
+        "Variable Type",
+        "Unit Of Measurement",
+        "Unit Type"
+      ],
+      [
+        "id",
+        "index",
+        "INT4"
+      ],
+      [
+        "date",
+        "Date",
+        "DATE",
+        "",
+        "Date"
+      ],
+      [
+        "state_name",
+        "State Name",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "state_code",
+        "State Code",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "district_name",
+        "District Name",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "district_code",
+        "District Code",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "market_center_name",
+        "Market Center Name",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "market_center_code",
+        "Market Center Code",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "category",
+        "Market Category",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "year_of_establishment",
+        "Establishment Year",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "latitude",
+        "Latitude",
+        "NUMERIC",
+        "",
+        ""
+      ],
+      [
+        "longitude",
+        "Longitude",
+        "NUMERIC",
+        "",
+        ""
+      ],
+      [
+        "commodity_name",
+        "Commodity Name",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "commodity_id",
+        "Commodity Id",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "variety",
+        "Variety",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "grade",
+        "Grade",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "arrival_quantity",
+        "Arrival Quantity",
+        "NUMERIC",
+        "",
+        "Number"
+      ],
+      [
+        "arrival_units",
+        "Arrival Units",
+        "TEXT",
+        "",
+        "Categorical"
+      ],
+      [
+        "min_price",
+        "Minimum Price",
+        "NUMERIC",
+        "INR / Quintal",
+        "Number"
+      ],
+      [
+        "max_price",
+        "Maximum Price",
+        "NUMERIC",
+        "INR / Quintal",
+        "Number"
+      ],
+      [
+        "modal_price",
+        "Modal Price",
+        "NUMERIC",
+        "INR / Quintal",
+        "Number"
+      ],
+      [
+        "price_unit",
+        "Price Unit",
+        "TEXT",
+        "",
+        "Categorical"
+      ]
+    ],
+    "xl/worksheets/sheet2.xml": [
+      [
+        "Metadata Information",
+        ""
+      ],
+      [
+        "Domains",
+        ""
+      ],
+      [
+        "Dataset Name",
+        "APMC Arrivals And Prices (New Source)"
+      ],
+      [
+        "Granularity Level",
+        "Market Center"
+      ],
+      [
+        "Frequency",
+        "Daily"
+      ],
+      [
+        "Source Name",
+        "Ministry of Agriculture & Farmers Welfare"
+      ],
+      [
+        "Source Link",
+        ""
+      ],
+      [
+        "Data Retrieval Date",
+        "2026-06-02 00:00:00"
+      ],
+      [
+        "Data Last Updated",
+        "2026-05-31 00:00:00"
+      ],
+      [
+        "Data Extraction Page",
+        "https://agmarknet.gov.in/PriceAndArrivals/CommoditywiseDailyReport.aspx"
+      ],
+      [
+        "About",
+        "The Agricultural Marketing Information Network (AGMARKNET) dataset provides daily price and arrival information for more than 350 different commodities and over 1000 varieties of agricultural produce from wholesale markets across India. This comprehensive dataset is collected from Agricultural Produce Market Committees (APMCs) and covers 3231 markets as of May 31, 2026.\n\nThe data is uploaded to the AGMARKNET portal, which provides easy access to commodity- and variety-wise daily price and arrival information. This information can be used to analyse the dynamics of agricultural markets, identify patterns and trends, and inform policymaking. The dataset is a valuable resource for researchers, policymakers, and market participants who need to understand the challenges facing India's agricultural sector, which plays a vital role in the country's economy and food security."
+      ],
+      [
+        "Methodology",
+        ""
+      ],
+      [
+        "Resource",
+        "APMC Arrivals And Prices (New Source)"
+      ],
+      [
+        "Data Insights",
+        "• What are the average daily prices for each of the commodities included in the AGMARKNET dataset?\n• How have the prices for specific commodities changed over time?\n• Which varieties of agricultural produce have the highest and lowest prices?\n• How do prices for agricultural commodities vary across different regions of India?\n• What is the relationship between arrivals and prices for different agricultural commodities, and how do these variables influence each other?\n• Are there seasonal trends in the prices and arrivals of agricultural commodities, and if so, what are they?\n• Which markets have the highest and lowest prices and arrivals for specific commodities?"
+      ],
+      [
+        "Tags",
+        "Agricultural Markets, Commodities, Wholesale Markets, Market Trends, AGMarknet, Market Centres, Commodities Prices, Arrival Quantity"
+      ]
+    ]
+  },
+  "APMC_Arrivals_And_Prices__Old_Data_download/APMC_Arrivals_And_Prices__Old_Data_codebook.xlsx": {
+    "xl/worksheets/sheet1.xml": [
+      [
+        "Dataset Variables & Formulas Used"
+      ],
+      [
+        "Variable Name",
+        "Variable Description",
+        "Variable Type",
+        "Unit Of Measurement",
+        "Unit Type"
+      ],
+      [
+        "id",
+        "index",
+        "INT4",
+        "",
+        "0"
+      ],
+      [
+        "report_date",
+        "Date",
+        "DATE",
+        "",
+        "0"
+      ],
+      [
+        "state_name",
+        "State",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "state_code",
+        "State Code",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "district_name",
+        "District",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "district_code",
+        "District Code",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "market_center",
+        "Market Center",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "market_code",
+        "Market Center Code",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "latitude",
+        "Latitude",
+        "NUMERIC",
+        "",
+        "0"
+      ],
+      [
+        "longitude",
+        "Longitude",
+        "NUMERIC",
+        "",
+        "0"
+      ],
+      [
+        "commodity_type",
+        "Commodity Type",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "commodity_name",
+        "Commodity",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "variety",
+        "Variety",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "origin",
+        "Origin",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "arrival_quantity",
+        "Arrivals",
+        "NUMERIC",
+        "Tonnes",
+        "0"
+      ],
+      [
+        "arrivals_unit",
+        "Arrivals Unit",
+        "TEXT",
+        "",
+        "0"
+      ],
+      [
+        "min_price",
+        "Minimum Price",
+        "NUMERIC",
+        "INR / Quintal",
+        "0"
+      ],
+      [
+        "max_price",
+        "Maximum Price",
+        "NUMERIC",
+        "INR / Quintal",
+        "0"
+      ],
+      [
+        "modal_price",
+        "Modal Price",
+        "NUMERIC",
+        "INR / Quintal",
+        "0"
+      ],
+      [
+        "price_unit",
+        "Price Unit",
+        "TEXT",
+        "",
+        "0"
+      ]
+    ],
+    "xl/worksheets/sheet2.xml": [
+      [
+        "Metadata Information",
+        ""
+      ],
+      [
+        "Domains",
+        ""
+      ],
+      [
+        "Dataset Name",
+        "APMC Arrivals And Prices (Old Data)"
+      ],
+      [
+        "Granularity Level",
+        "Market Center"
+      ],
+      [
+        "Frequency",
+        "Daily"
+      ],
+      [
+        "Source Name",
+        "Ministry of Agriculture & Farmers Welfare"
+      ],
+      [
+        "Source Link",
+        "https://agmarknet.gov.in/"
+      ],
+      [
+        "Data Retrieval Date",
+        "2026-01-21 00:00:00"
+      ],
+      [
+        "Data Last Updated",
+        "2025-10-26 00:00:00"
+      ],
+      [
+        "Data Extraction Page",
+        "https://agmarknet.gov.in/PriceAndArrivals/CommoditywiseDailyReport.aspx"
+      ],
+      [
+        "About",
+        "The Agricultural Marketing Information Network (AGMARKNET) dataset provides daily price and arrival information for more than 350 different commodities and over 950 varieties of agricultural produce from wholesale markets across India. This comprehensive dataset is collected from Agricultural Produce Market Committees (APMCs) and covers 5679 markets as of October 26, 2025.\n\nThe data is uploaded to the AGMARKNET portal, which provides easy access to commodity-wise, variety-wise daily prices and arrivals information. This information can be used to analyze the dynamics of agricultural markets, identify patterns and trends, and inform policymaking decisions. The dataset is a valuable resource for researchers, policymakers, and market participants who need to understand the challenges facing India's agricultural sector, which plays a vital role in the country's economy and food security."
+      ],
+      [
+        "Methodology",
+        "The data is collected and disseminated through a customized application software called \"Agmark,\" and the portal is managed by the Directorate of Marketing & Inspection with technical assistance from the National Informatics Centre (NIC) on a Turn-key basis.\n\nThe computer facility is provided at different markets at the grassroot level, and the information is either sent through the state government or directly to the DMI headquarters in Faridabad. From there, the data is uploaded to the AGMARKNET portal, which provides easy access to commodity-wise, variety-wise daily prices and arrivals information."
+      ],
+      [
+        "Resource",
+        "APMC Arrivals And Prices (Old Data)"
+      ],
+      [
+        "Data Insights",
+        "What are the average daily prices for each of the 334 commodities included in the AGMARKNET dataset?\nHow have the prices for specific commodities changed over time, and what factors have influenced these changes?\nWhich varieties of agricultural produce have the highest and lowest prices, and what accounts for these differences?\nHow do prices for agricultural commodities vary across different regions of India, and what factors explain these variations?\nWhat is the relationship between arrivals and prices for different agricultural commodities, and how do these variables influence each other?\nAre there seasonal trends in the prices and arrivals of agricultural commodities, and if so, what are they?\nHow do changes in government policies or external factors (such as weather events) affect the prices and arrivals of different agricultural commodities?\nWhich markets have the highest and lowest prices and arrivals for specific commodities, and what factors explain these differences?\nHow do the prices and arrivals of different agricultural commodities affect each other in the market, and are there any patterns or trends in these relationships?"
+      ],
+      [
+        "Tags",
+        "Agriculural Markets, Commodities, Food Security, Wholesale Markets, Market Trends, Farmers"
+      ]
+    ]
+  }
+}

@@ -240,7 +240,7 @@ def test_validation_units_and_warnings(api):
     high = body | {'entered_value': 30}
     assert client.post('/api/v1/harvests', headers=owner, json=high).json()['code'] == 'HIGH_QUANTITY_CONFIRMATION_REQUIRED'
     response = client.post('/api/v1/harvests', headers=owner, json=high | {'confirm_high_quantity': True})
-    assert response.json()['warnings'] == ['HIGH_QUANTITY_FOR_AREA']
+    assert response.json()['warnings'] == ['HIGH_QUANTITY_FOR_AREA', 'QUANTITY_EXCEEDS_STORAGE']
     harvest_id = response.json()['id']
     assert client.post(f'/api/v1/harvests/{harvest_id}/residues', headers=owner, json={
         'residue_type': 'straw', 'recoverable_quantity_qtl': 10, 'quantity_kept_qtl': 11}).status_code == 400

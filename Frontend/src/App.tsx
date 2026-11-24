@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import PublicHome from './PublicHome';
 import FarmLocation from './FarmLocation';
+import VehicleCapacity from './VehicleCapacity';
+import { storageOverflow } from './storageCapacity';
 import { AccountOverview, DashboardHome, DashboardIcon } from './DashboardUI';
 import { api, ApiError, errorMessage, hasSession, setLanguage, type Farm, type Harvest, type Profile, type ReferenceData } from './api';
 
@@ -21,6 +23,8 @@ export default function App() {
   const [reference, setReference] = useState<ReferenceData | null>(null);
   const [farmId, setFarmId] = useState('');
   const [addingFarm, setAddingFarm] = useState(false);
+  const [newStorage, setNewStorage] = useState('');
+  const [storageAcknowledged, setStorageAcknowledged] = useState('');
   const [crop, setCrop] = useState('');
   const [quantity, setQuantity] = useState('');
   const [unit, setUnit] = useState('qtl');
@@ -51,6 +55,8 @@ export default function App() {
   }
 
   function chooseFarm(id: string) {
+    setStorageAcknowledged('');
+    if (!id) setNewStorage('');
     setFarmId(id);
     setAddingFarm(!id);
     setConfirmHigh(false);
@@ -132,7 +138,7 @@ export default function App() {
       const location = farmId ? { farm_id: Number(farmId) } : { farm: { district: value('district'), village: value('village'),
           latitude: value('latitude'), longitude: value('longitude'), entered_area: value('area'), area_unit: value('areaUnit'),
           storage_capacity_qtl: value('storage'), vehicle_capacity_qtl: value('vehicle') } };
-      const { farm, harvest } = await api.saveHarvestRecord({ ...location, crop, variety: value('variety'), grade: value('grade'),
+      const { farm, harvest } = await api.saveHarvestRecord({ ...location, vehicle_capacity_qtl: value('vehicle'), crop, variety: value('variety'), grade: value('grade'),
         entered_value: quantity, entered_unit: unit, harvest_date: value('harvestDate'), latest_sale_date: value('saleDate'),
         cash_needed: Number(value('cash')) > 0 ? value('cash') : null,
         cash_needed_by: Number(value('cash')) > 0 ? value('cashDate') || null : null,
@@ -142,7 +148,8 @@ export default function App() {
       setAddingFarm(false);
       setHarvests(previous => [...previous.filter(record => record.id !== harvest.id), harvest]);
       const refreshed = await refreshSavedRecords();
-      setNotice(`Harvest #${harvest.id} saved.${harvest.warnings.length ? ' Warning: quantity is unusually high for the farm area.' : ''}${refreshed ? '' : ' Saved successfully, but the full records list could not be refreshed.'}`);
+      setNotice(`Harvest #${harvest.id} saved.${harvest.warnings.includes('HIGH_QUANTITY_FOR_AREA') ? ' Warning: quantity is unusually high for the farm area.' : ''}${harvest.warnings.includes('QUANTITY_EXCEEDS_STORAGE') ? ' This harvest exceeds the farm’s storage capacity. Plan a sale or arrange extra storage for the excess.' : ''}${refreshed ? '' : ' Saved successfully, but the full records list could not be refreshed.'}`);
+      setNewStorage(''); setStorageAcknowledged('');
       setHighWarning(false); setConfirmHigh(false); setQuantity('');
       form.reset();
       window.location.hash = 'harvests';
@@ -185,11 +192,16 @@ export default function App() {
     setBusy(true);
     try { await api.logout(); }
     catch { /* The local session is cleared even when the server is unavailable. */ }
-    finally { setConfirmSignOut(false); harvestForm.current?.reset(); setQuantity(''); setConfirmHigh(false); setHighWarning(false); setBusy(false); window.location.hash = 'sign-in'; }
+    finally { setConfirmSignOut(false); harvestForm.current?.reset(); setQuantity(''); setNewStorage(''); setStorageAcknowledged(''); setConfirmHigh(false); setHighWarning(false); setBusy(false); window.location.hash = 'sign-in'; }
   }
 
   const cropOptions = reference?.crops[crop];
   const quantityFactor = unit === 'kg' ? 0.01 : unit === 'tonne' ? 10 : unit === 'bags' ? Number(cropOptions?.bag_weight_kg ?? 0) / 100 : 1;
+  const storageCapacity = selectedFarm?.storage_capacity_qtl ?? newStorage;
+  const overflow = storageOverflow(Number(quantity) * quantityFactor, storageCapacity);
+  const storageCheckKey = JSON.stringify([farmId, crop, quantity, unit, storageCapacity]);
+  useEffect(() => { setStorageAcknowledged(''); }, [storageCheckKey]);
+  const formatQtl = (value: number) => new Intl.NumberFormat('en-IN', { maximumFractionDigits: 6 }).format(value);
   const conversion = Number(quantity) > 0 ? `${new Intl.NumberFormat('en-IN', { maximumFractionDigits: 4 }).format(Number(quantity) * quantityFactor)} quintals` : 'Enter quantity to see quintals.';
   const saveBlockedReason = !reference ? 'Farm and crop options have not loaded yet.'
     : !Object.keys(reference.crops).length ? 'Crop options need to be set up before you can save. Contact your farm coordinator.'
@@ -216,6 +228,7 @@ export default function App() {
           <section className="screen" hidden={screen !== 'harvests'}><header className="dashboard-page-heading"><div><p className="eyebrow">YOUR CROP RECORDS</p><h1>Harvest records</h1><p>Your saved crop, quantity and sale details.</p></div><a className="button primary" href="#add-harvest"><DashboardIcon name="plus" />Add harvest</a></header>
             {!loading && !harvests.length && <article className="dashboard-panel dashboard-empty"><span className="empty-crop"><DashboardIcon name="harvests" /></span><h2>No saved harvests yet</h2><p>Your crop records will appear here once you add a harvest.</p></article>}
             <div className="panel-grid harvest-record-grid">{[...harvests].sort((a, b) => b.id - a.id).map(harvest => <article className="card" key={harvest.id}><h2>{harvest.crop} / Harvest #{harvest.id}</h2><p>{harvest.variety} / {harvest.grade}</p><p>{harvest.quantity_qtl} quintals</p><p>Farm: {farms.find(farm => farm.id === harvest.farm_id)?.village ?? harvest.farm_id}</p><p>Harvested: {harvest.harvest_date}<br />Latest sale: {harvest.latest_sale_date}</p>
+              {harvest.warnings.includes('QUANTITY_EXCEEDS_STORAGE') && <p className="storage-warning">This harvest exceeds the recorded farm storage capacity. Plan a sale or extra storage for the excess.</p>}
               {deleteHarvestId === harvest.id ? <div role="group" aria-label={`Delete ${harvest.crop} harvest #${harvest.id}?`}><p>Delete this harvest and any straw records linked to it? This cannot be undone.</p><div className="session-actions"><button type="button" className="button" disabled={busy} onClick={() => setDeleteHarvestId(null)}>Keep harvest</button><button type="button" className="button danger" disabled={busy} aria-busy={busy} onClick={() => void deleteHarvest(harvest.id)}>{busy ? 'Deleting...' : 'Yes, delete'}</button></div></div> : <button type="button" className="button danger" disabled={busy || loading} aria-label={`Delete ${harvest.crop} harvest #${harvest.id}`} onClick={() => setDeleteHarvestId(harvest.id)}>Delete harvest</button>}
             </article>)}</div>
           </section>
@@ -229,20 +242,31 @@ export default function App() {
               <div className="harvest-workspace"><div className="harvest-sections">
                 <section className="card harvest-card" aria-labelledby="farm-section-title"><div className="harvest-card-heading"><span className="section-number">01</span><div><h2 id="farm-section-title">Where was it grown?</h2><p>Location details are included with this harvest.</p></div></div>
                   {farms.length > 1 && !addingFarm && <><label htmlFor="farm">Harvest location</label><select id="farm" value={farmId} onChange={event => chooseFarm(event.target.value)}>{farms.map(farm => <option key={farm.id} value={farm.id}>{farm.village}, {farm.district} / {farm.area_acres} acres</option>)}</select></>}
-                  {selectedFarm && <><p><strong>{selectedFarm.village}, {selectedFarm.district}</strong><br />{selectedFarm.area_acres} acres</p><button type="button" className="button" onClick={() => chooseFarm('')}>Enter a different location</button></>}
+                  {selectedFarm && <><p><strong>{selectedFarm.village}, {selectedFarm.district}</strong><br />{selectedFarm.area_acres} acres<br />Storage capacity: {formatQtl(Number(selectedFarm.storage_capacity_qtl))} quintals</p><button type="button" className="button" onClick={() => chooseFarm('')}>Enter a different location</button></>}
                   {!farmId && farms.length > 0 && <button type="button" className="button" onClick={() => chooseFarm(String(farms[0].id))}>Use previous location</button>}
                   {!farmId && <>
                     <FarmLocation districts={reference?.pilot_districts ?? []} allowManualDistrict={reference?.allow_manual_district} />
                     <div className="field-row"><div><label htmlFor="area">Farm area</label><input id="area" name="area" type="number" min="0.000001" step="0.000001" required /></div><div><label htmlFor="area-unit">Area unit</label><select id="area-unit" name="areaUnit"><option value="acre">Acres</option><option value="hectare">Hectares</option><option value="gunta">Guntas</option></select></div></div>
-                    <div className="field-row"><div><label htmlFor="storage">Storage capacity <span className="field-unit">(quintals)</span></label><input id="storage" name="storage" type="number" min="0" step="0.01" required /></div><div><label htmlFor="vehicle">Vehicle capacity <span className="field-unit">(quintals)</span></label><input id="vehicle" name="vehicle" type="number" min="0" step="0.01" required /></div></div>
+                    <label htmlFor="storage">Storage capacity <span className="field-unit">(quintals)</span></label><input id="storage" name="storage" type="number" min="0" step="0.01" required value={newStorage} onChange={event => setNewStorage(event.target.value)} />
                   </>}
+                  <VehicleCapacity key={farmId || 'new'} initialCapacity={selectedFarm?.vehicle_capacity_qtl} quantityQtl={Number(quantity) * quantityFactor} />
                 </section>
                 <section className="card harvest-card" aria-labelledby="crop-section-title"><div className="harvest-card-heading"><span className="section-number">02</span><div><h2 id="crop-section-title">What did you harvest?</h2><p>Add your crop details and the quantity available to sell.</p></div></div>
                   <label htmlFor="crop">Crop</label><select id="crop" disabled={!Object.keys(reference?.crops ?? {}).length} value={crop} onChange={event => { setCrop(event.target.value); setUnit('qtl'); }} required><option value="">{Object.keys(reference?.crops ?? {}).length ? 'Choose your crop' : 'Crops not set up yet'}</option>{Object.keys(reference?.crops ?? {}).map(code => <option key={code} value={code}>{code}</option>)}</select>
                   <div key={crop}><label htmlFor="variety">Variety</label><select id="variety" name="variety" required disabled={!cropOptions?.varieties.length}><option value="">Choose variety</option>{cropOptions?.varieties.map(variety => <option key={variety}>{variety}</option>)}</select><label htmlFor="grade">Grade</label><select id="grade" name="grade" required disabled={!cropOptions?.grades.length}><option value="">Choose grade</option>{cropOptions?.grades.map(grade => <option key={grade}>{grade}</option>)}</select></div>
                   <p className="field-help">Choose your crop to see its variety and grade options. Use your buyer’s grade; choose “Ungraded / not sure” if you do not know it.</p>
-                  <div className="field-row"><div><label htmlFor="quantity">Quantity</label><input id="quantity" placeholder="e.g. 25" type="number" min="0.000001" step="0.000001" value={quantity} onChange={event => setQuantity(event.target.value)} required aria-describedby="converted" /></div><div><label htmlFor="unit">Unit</label><select id="unit" value={unit} onChange={event => setUnit(event.target.value)}><option value="qtl">Quintals</option><option value="kg">Kilograms</option><option value="tonne">Tonnes</option>{Number(cropOptions?.bag_weight_kg) > 0 && <option value="bags">Bags</option>}</select></div></div>
+                  <div className="field-row"><div><label htmlFor="quantity">Quantity</label><input id="quantity" placeholder="e.g. 25" type="number" min="0.000001" step="0.000001" value={quantity} onChange={event => setQuantity(event.target.value)} required aria-describedby={overflow ? "converted storage-warning-text" : "converted"} /></div><div><label htmlFor="unit">Unit</label><select id="unit" value={unit} onChange={event => setUnit(event.target.value)}><option value="qtl">Quintals</option><option value="kg">Kilograms</option><option value="tonne">Tonnes</option>{Number(cropOptions?.bag_weight_kg) > 0 && <option value="bags">Bags</option>}</select></div></div>
                   <p id="converted" className="quantity-conversion" aria-live="polite">{conversion}</p>
+                  {overflow && <section className="storage-warning" aria-labelledby="storage-warning-title">
+                    <div role="status" aria-live="polite"><h3 id="storage-warning-title">Your harvest needs more storage</h3>
+                      <p id="storage-warning-text">You have {formatQtl(overflow.quantity)} quintals, but your farm can store {formatQtl(overflow.capacity)} quintals. <strong>{formatQtl(overflow.excess)} quintals will need another plan.</strong></p>
+                      <p>You can sell some soon or arrange extra storage. Check your entries if the quantity or capacity is incorrect.</p>
+                      <p className="field-help">This compares this harvest with the recorded farm capacity. It does not subtract space used by other crops.</p>
+                    </div>
+                    <div className="session-actions"><button type="button" className="button" onClick={() => document.getElementById('quantity')?.focus()}>Check quantity</button>{!farmId && <button type="button" className="button" onClick={() => document.getElementById('storage')?.focus()}>Check storage capacity</button>}</div>
+                    <label className="confirmation"><input id="storage-acknowledgement" type="checkbox" required checked={storageAcknowledged === storageCheckKey} onChange={event => setStorageAcknowledged(event.target.checked ? storageCheckKey : '')} />I understand. I will plan a sale or extra storage for the excess.</label>
+                  </section>}
+
                   <label htmlFor="harvest-date">When did you harvest?</label><input id="harvest-date" name="harvestDate" type="date" min={dateLimits?.harvest_min} max={dateLimits?.harvest_max} required aria-describedby="harvest-date-help" onInvalid={event => { if (event.currentTarget.validity.rangeUnderflow || event.currentTarget.validity.rangeOverflow) event.currentTarget.setCustomValidity(harvestDateHelp); }} onChange={event => event.currentTarget.setCustomValidity('')} /><p id="harvest-date-help" className="field-help">{harvestDateHelp}</p>
                 </section>
                 <section className="card harvest-card" aria-labelledby="sale-section-title"><div className="harvest-card-heading"><span className="section-number">03</span><div><h2 id="sale-section-title">Plan your sale</h2><p>Let us know your selling window and any cash requirements.</p></div></div>

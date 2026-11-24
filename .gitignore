@@ -1,0 +1,60 @@
+# Original data and generated observation bundles
+/Datasets/
+/processed/
+
+# Credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+
+# Python environments, bytecode and test/tool caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Frontend dependencies and generated builds
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Local databases, SQLite sidecars and database backups
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.dump
+*.backup
+*.bak
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+backups/
+
+# Runtime logs and temporary work; small audit reports stay trackable
+*.log
+logs/
+*.tmp
+/tmp/
+/temp/
+/audits/**/apmc-audit-*/
+/audits/**/stage-*/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db

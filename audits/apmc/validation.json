@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "snapshot_daily_coverage: rows reconcile",
+    "snapshot_markets_coverage: rows reconcile",
+    "snapshot_commodities_coverage: rows reconcile",
+    "snapshot_varieties_coverage: rows reconcile",
+    "snapshot_series_coverage: rows reconcile",
+    "snapshot_monthly_coverage: rows reconcile",
+    "snapshot: state totals reconcile",
+    "new_daily_coverage: rows reconcile",
+    "new_markets_coverage: rows reconcile",
+    "new_commodities_coverage: rows reconcile",
+    "new_varieties_coverage: rows reconcile",
+    "new_series_coverage: rows reconcile",
+    "new_monthly_coverage: rows reconcile",
+    "new: state totals reconcile",
+    "old_daily_coverage: rows reconcile",
+    "old_markets_coverage: rows reconcile",
+    "old_commodities_coverage: rows reconcile",
+    "old_varieties_coverage: rows reconcile",
+    "old_series_coverage: rows reconcile",
+    "old_monthly_coverage: rows reconcile",
+    "old: state totals reconcile"
+  ],
+  "unchanged_inputs": 7,
+  "temporary_sqlite_removed": true,
+  "fixture_tests_passed": 3,
+  "independent_old_karnataka_anchored_rg_count": 603696,
+  "sampled_peak_working_set_bytes": 70545408,
+  "memory_note": "Windows PeakWorkingSet64 sampled during full audit; not a continuous profiler.",
+  "audit_script_sha256": "4194b9e96fa9f4551c3254b2cc7d0b78b90332e1ed7f1fdcf22637f712a70cf0"
+}

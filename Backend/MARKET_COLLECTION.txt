@@ -1,0 +1,160 @@
+OFFICIAL KARNATAKA DAILY MARKET PRICE COLLECTION
+==============================================
+
+Source verification (24 November 2026)
+------------------------------------
+The Government of India's OGD catalog identifies "Current daily price of various
+commodities from various markets (Mandi)" as daily wholesale minimum, maximum and
+modal prices generated through AGMARKNET. The listed contributor is the Ministry
+of Agriculture and Farmers Welfare / Department of Agriculture and Farmers Welfare /
+Directorate of Marketing and Inspection (DMI):
+https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi
+Karnataka OGD resource listing:
+https://karnataka.data.gov.in/resource/current-daily-price-various-commodities-various-markets-mandi
+Resource API / API-key UI:
+https://www.data.gov.in/apis/9ef84268-d588-465a-a308-a864a43d0070
+Endpoint:
+https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070
+Official registration/API-key guidance:
+https://www.data.gov.in/help
+Official OGD explanation of format, offset, limit and personal vs sample keys:
+https://data.gov.in/resource/list-msme-registered-units-under-udyog-aadhaar-memorandum-uttar-pradesh
+(That last page documents common OGD API parameters, not this feed's quota.)
+
+The catalog and key guidance were verified from official sources. The direct
+unauthenticated endpoint probe timed out in this environment; no authenticated
+live collection is claimed. API field/pagination behavior is implemented and
+tested with HTTP fixtures. A personal key and successful --once run are required
+to validate connectivity and the live API contract for this deployment.
+
+Exact setup
+-----------
+1. Sign up / log in at https://www.data.gov.in/ (Login at the top right).
+   Open the resource API page above and choose Generate API Key / the account's
+   API-key facility. Generate/copy YOUR personal key. Do not reuse public sample
+   keys or keys found in third-party repositories. Account UI may redirect to
+   the portal dashboard. Follow the portal's current account verification flow.
+2. From Backend, activate .venv and install the existing requirements if needed:
+     .\.venv\Scripts\Activate.ps1
+     python -m pip install -r requirements.txt
+   Keep the existing application DATABASE_URL and security configuration. Set
+   MARKET_API_KEY in Backend/.env or in the service's secret environment. The
+   literal setting name is MARKET_API_KEY; no key is required in any source file.
+   Backend/.env and .env.* are ignored, with .env.example as the safe exception.
+   Run under the account with permission to read that file and write the database.
+3. Apply migrations from Backend:
+     python -m alembic upgrade head
+   The existing development-only -x skip_postgis=true option is available when
+   bootstrapping a local PostgreSQL database without PostGIS. Migration 0003 adds
+   collection state and attempt logs; it changes no existing price values.
+4. Test one collection:
+     python -m app.collect_market_prices --once
+   Expect JSON with status completed or skipped and collection/import run IDs.
+   A failed run exits 1 with a stable error_code (never a credential-bearing URL).
+   Inspect market_collection_runs and market_import_runs before scheduling.
+5. Choose ONE scheduling option:
+   A. Built-in durable worker, daily 20:30 IST by default:
+        python -m app.collect_market_prices --schedule
+      Run this as a managed background service/container with restart-on-failure
+      and working directory Backend. Its first run waits for the next configured
+      IST time. --once collects immediately. This worker does not run inside the
+      FastAPI process, so API restarts and multiple Uvicorn workers do not create
+      duplicate schedulers. Daily timing is an application policy, not a promise
+      about when the source publishes. UTC+05:30 is applied explicitly on all OSes.
+   B. Windows Task Scheduler (machine timezone must be UTC+05:30):
+        .\scripts\register-market-collection.ps1
+      Optional -HourIST / -MinuteIST control the task's daily trigger. The task
+      starts pythonw with Backend as working directory, ignores overlapping
+      instances and runs missed triggers when possible. It contains no credentials
+      and refuses to overwrite an existing task. The template uses the current
+      interactive account, so it runs while that user is logged in; for unattended
+      logged-off operation configure a dedicated account in Task Scheduler's UI
+      and let Windows manage its credentials, or use option A under a supervisor.
+      Read Task Scheduler's Last Run Result and the database attempt logs.
+   Scheduling code and template are provided; no OS task/service has been installed
+   or enabled by this change. Complete steps 1-4 before starting a scheduler.
+
+Limits and retry configuration
+------------------------------
+All settings load from the service environment / ignored Backend/.env:
+MARKET_PAGE_SIZE=100               requested records per page (1..1000)
+MARKET_MAX_REQUESTS=100            hard total HTTP attempts per collection
+MARKET_MAX_RECORDS=10000           reject a larger filtered snapshot
+MARKET_MAX_ATTEMPTS=5              attempts per page, including first attempt
+MARKET_MIN_INTERVAL_SECONDS=1      minimum spacing between HTTP attempts
+MARKET_TIMEOUT_SECONDS=30          httpx connect/read/write/pool timeout
+MARKET_MAX_RETRY_WAIT_SECONDS=300  maximum in-process wait for Retry-After
+MARKET_MAX_RUN_SECONDS=1800        total collection time budget
+MARKET_COLLECT_HOUR_IST=20          built-in worker only
+MARKET_COLLECT_MINUTE_IST=30        built-in worker only
+
+These are conservative application budgets, not verified provider entitlement or
+quota guarantees. Set them to match your account's published allowance. Sample
+keys may cap page sizes. Never evade provider limits using multiple keys.
+The collector sends format=json, filters[state]=Karnataka, limit and offset.
+Offset advances by ACTUAL returned record count, not the requested page size.
+Transient transport errors, 408, 429, 500, 502, 503 and 504 get bounded retries with
+exponential backoff/jitter. Retry-After seconds and HTTP-date are respected.
+Long waits fail/defer the run and persist a shared retry_not_before timestamp;
+new attempts cannot issue HTTP calls during that cooldown. A 429 without a valid
+Retry-After uses exponential cooldown. Auth failures (401/403) do not retry.
+API error bodies, redirects, malformed JSON/schema and non-Karnataka responses
+fail safely. Total/updated marker changes, repeated pages, empty or incomplete
+snapshots, exhausted request/runtime/record budgets also prevent import.
+The source does not promise a transactionally frozen pagination snapshot; total
+and updated-marker checks plus page hashes detect observable changes, not every
+possible upstream reordering. No historical backfill capability is assumed.
+
+Persistence and failure behavior
+--------------------------------
+market_collection_runs stores attempt start, collection completion and finish
+timestamps (UTC), pages, requests/retries, expected/received counts, page hashes,
+reporting_date_min/max, error_code and import_run_id. market_collection_state
+stores the shared expiring lease, cooldown, next due time and last successful
+collection pointer. Each price observation's price_date comes from arrival_date
+(DD/MM/YYYY), never collection time or today's date. Collection timestamps stay on
+the run even when the same content reuses earlier observation versions.
+
+All pages stage in a temporary disk file before price/reference writes. A shared
+database lease prevents overlapping collectors across processes/hosts. Import
+transactions use the existing advisory import lock, versioned observations and
+row provenance links. Duplicate/conflicting records remain flagged; no prices are
+invented. Corrections append versions and exact repeated snapshots skip duplicate
+imports while retaining collection/import attempts. Reordered identical rows can
+produce a new snapshot run but reuse the same immutable observation versions.
+
+Failures never delete or replace prior prices, directory state, or the last
+successful pointer. Partial API results are NOT committed. Import writes and the
+success pointer commit together. Failure logs commit separately with stable codes,
+not raw exception strings or API error bodies. Process death leaves an auditable
+running attempt and a lease that expires after the bounded run window plus timeout
+margin. The next worker can retry; source omissions do not imply deletion.
+
+The live provider namespace is datagov_agmarknet. No unreviewed identity merge
+with old/new/offline-snapshot directories is performed. API records, original names
+and identifiers remain in market_import_rows.raw_record. JSON decimal token text
+is kept as strings to avoid binary-float price changes; raw JSON byte formatting
+is not retained. The resource normally
+omits arrival quantities, coordinates and unit fields. Missing price units remain
+SQL NULL with unknown_price_unit and failed price checks; do not assume every
+commodity is per quintal. If a row explicitly supplies a recognized price_unit,
+that unit is preserved and standardized. The historical unit caveats still apply.
+
+Credential handling
+-------------------
+No key is stored in a database manifest, page log, task XML, CLI argument or source
+file. SecretStr masks settings representations. The provider requires api-key as
+a query parameter; httpx's normal full-URL request log is suppressed during calls.
+Do not enable transport/proxy/debug URL tracing that records query parameters.
+The endpoint is fixed HTTPS, redirects are not followed, and source error text is
+not echoed into application logs. Rotate exposed keys through your OGD account.
+
+Validation
+----------
+  python -m pytest tests/test_market_collection.py -q
+Tests cover pagination with provider page caps, retry headers/timeouts/5xx/429,
+cooldowns and budgets, empty/invalid/changing snapshots, credential redaction,
+repeated collections, corrections, row units, separate dates and preservation of
+last successful data. Migration tests use actual SQLite migrations and compile
+PostgreSQL SQL. Live authenticated API and PostgreSQL integration require the
+operator's credentials/environment and are not claimed by fixture tests.
