@@ -106,7 +106,7 @@ All application routes are under `/api/v1`.
 6. Farmer `POST /me/consents` with `advisor_id` and timezone-aware `expires_at` grants access; `GET /me/consents` lists grants and `DELETE /me/consents/{id}` revokes one. Only owners can grant/revoke consent. Expired or revoked consent immediately removes advisor access on subsequent requests. Entry and update user IDs are recorded.
 7. Sign in as a second farmer or buyer and request the first farmer's farm, harvest or residue: expect `403 FORBIDDEN`. Lists include only accessible records. Admin accounts have read-only record access under the FSD permission table; optional FPO membership access is not implemented in Step 1.
 
-Errors return stable `code` and localized `message` fields. `Accept-Language: kn` selects Kannada; English is the default. Validation errors use HTTP 400 and do not echo submitted values. OpenAPI exposes required input fields. Market browsing APIs, administrative CRUD, forecasts and recommendation engines remain outside this implementation; market-data storage and offline imports are described below.
+Errors return stable `code` and localized `message` fields. `Accept-Language: kn` selects Kannada; English is the default. Validation errors use HTTP 400 and do not echo submitted values. OpenAPI exposes required input fields. Administrative CRUD, forecasts and recommendation engines remain outside this implementation; market queries and imports are described below.
 
 ## Validation
 
@@ -121,8 +121,7 @@ Tests apply the actual Alembic migration to isolated SQLite databases with forei
 Migration `0002` adds source-scoped `markets`, `commodities`, `varieties`, immutable
 `price_observations`, `market_import_runs` and per-run `market_import_rows` lineage.
 It adds no demo data and changes no account/harvest tables, endpoints, frontend or
-configured crop choices. Market browsing, admin APIs and recommendations remain
-separate work.
+configured crop choices. Admin APIs and recommendations remain separate work.
 
 From `Backend`, with the existing environment and database configured:
 
@@ -207,3 +206,205 @@ Personal API credentials belong in ignored `.env` or service secrets. See
 [MARKET_COLLECTION.txt](MARKET_COLLECTION.txt) for official sources, exact key
 setup, configuration, one-shot/worker commands and the Windows Task Scheduler
 template. No live authenticated fetch or installed scheduler is implied.
+
+## Karnataka market queries
+
+Public read-only routes under `/api/v1/market-data` use imported, completed bundles.
+They do not contact upstream providers, seed data or change the frontend. An empty
+database returns empty lists. IDs come from these directories, independently of the
+harvest form's configured crop codes. All lists have `items`, `limit` (1–500,
+default 100), `offset` and `has_more`, with deterministic ordering.
+
+| GET route | Filters and behavior |
+| --- | --- |
+| `/markets` | Optional `district`, `source_id`, `crop_id`; Karnataka markets with observed records |
+| `/crops` | Optional `market_id`, `district`, `source_id`; crops observed in the selected scope |
+| `/varieties` | Required `crop_id`; optional `market_id`; varieties belonging to that crop |
+| `/prices/latest` | Optional `market_id`, `crop_id`, `variety_id`, `grade`, `unit`, `district`, `source_id`; latest reporting day per compatible series |
+| `/prices/history` | Required `market_id`, `crop_id`, `variety_id`, `grade`, `unit`; optional inclusive `start_date`, `end_date` |
+| `/prices/compare` | Required `crop_id`, `variety_id`, nonempty known `grade`, `unit`; optional `origin` (default empty) and exact `reporting_date` |
+
+Directory availability means observed in retained records, not current stock or
+confirmation that a market is open. Directories return first/latest reporting dates
+and identity quality flags; varieties flag an unknown variety. No cross-source
+identity mapping is assumed. A crop from one source and a variety from another
+returns no matches. Names and IDs remain source scoped.
+
+Latest prices select the latest **reporting date per source, market, crop, variety,
+grade, origin and price unit**, after resolving import corrections. They never use
+collection/import time as the reporting date. Different units and origins remain
+separate; unknown units remain visible in latest browsing. Invalid latest prices do
+not fall back to an earlier valid report. Conflicting latest versions all survive.
+History returns the currently authoritative versions for each reporting date, newest
+first, without interpolation, daily averaging or filling gaps. Import-version audit
+history remains in the database. Date filters exclude undated records.
+
+Every price response includes exact decimal strings, reporting date/age, original
+names, `price_checks_passed`, `quality_flags`, `comparison_eligible`, `source_verified`
+and per-row `provenance` with original columns, file and payload hashes, source row
+numbers, source IDs, import run and UTC import time. `as_of` is the UTC query time;
+age uses the calendar date in IST. `stale_after_days` is a configurable query
+threshold (0–3650, default 7); exceeding it sets `stale_reporting_date`. This is a
+display policy, not an official reporting schedule. Future, missing-date,
+unknown-variety/grade/unit, invalid-price, conflicting and failed-verification records
+are ineligible for comparison. Stale historical prices remain comparable with the
+stale flag and explicit reporting dates.
+
+Comparisons hold crop, variety, grade, canonical unit and origin constant and keep
+source identities separate. They return eligible records in `items` and ineligible
+records in `excluded`, without ranking or averaging. Pagination applies to candidates
+before exclusion; advance `offset` by `limit` even if `items` is empty.
+`reporting_dates_differ` covers all candidate pages; supply `reporting_date` to
+compare a single day. Missing grade is never a wildcard. No unit conversion or
+assumed grade equivalence is performed.
+
+Each returned price is revalidated against its retained original rows using the
+importer's independent category, date, exact numeric, unit and checksum checks;
+the reconstructed immutable version is compared with the stored query values.
+A mismatch sets `source_verification_failed` and excludes it from comparison.
+`source_verified` describes this retained-row check, not a fresh network fetch or
+an authentication of the publisher. Original multi-gigabyte CSVs are not reread
+on every API request.
+
+Run `python -m pytest -q` from `Backend`. Query tests cover filtering, exact
+compatibility, corrections, competing versions, duplicate lineage, newest invalid
+reports, stale/unknown records, pagination and tampering. The optional
+`test_queries_against_local_original_csv_records` test reads the first three
+Karnataka rows directly from each original CSV identified by the local manifest,
+imports an isolated sample bundle, and checks API prices/dates/provenance against
+those original rows. It skips when local datasets are unavailable. This is sample
+verification, not a full-dataset or PostgreSQL performance test; existing bundle
+verification instructions are in `MARKET_DATASET_TESTING.md`.
+
+## Monthly forecast evaluation
+
+Forecast evaluation is an offline command. Apply migration `0004` with
+`python -m alembic upgrade head`, then run from `Backend`:
+
+```powershell
+python -m app.evaluate_forecasts --output ../audits/forecasts/new-evaluation.json
+```
+
+This evaluates the configured database's current successful observation versions,
+stores an append-only evaluation batch and approved forecast points, and writes
+a JSON report. Failed runs retain an error type and publish no partial results.
+The input watermark, observation fingerprints, monthly target data, generation time
+(UTC), engine source hash, model versions, policy and per-fold test predictions are
+retained. PostgreSQL evaluation reads a repeatable snapshot. Original-row checks
+reuse the market query verifier; no API training job is started by a GET request.
+
+A standardized local bundle can also be evaluated without changing the configured
+application database. Choose new file paths; the command refuses existing outputs:
+
+```powershell
+python -m app.evaluate_forecasts --bundle ../processed/karnataka --evaluation-db ../processed/forecast-evaluation.sqlite --output ../audits/forecasts/bundle-evaluation.json
+```
+
+The SQLite artifact stores the complete evaluation. Bundle outputs are checksum
+verified, and each source row is independently checked against its canonical
+identity, reporting date, unit and exact numeric values. A bundle artifact cannot
+be served as an application forecast; import and evaluate the application database
+to publish forecasts there. These commands do not install a scheduler.
+
+Series keep source, market, crop, variety, grade, price unit and origin separate.
+Unknown grades/varieties/units, invalid or conflicting prices and failed source
+checks never become training values. One verified daily modal price is allowed
+per date; ambiguous days are excluded. A monthly target is the median of daily
+modal prices in a completed calendar month with at least five reporting days.
+It is not an arrival-weighted transaction price. Incomplete current months are
+excluded. Missing months remain missing; targets are never interpolated.
+
+Data eligibility requires at least 36 calendar months of usable monthly history
+and at most 20% missing months. Backtest folds independently enforce that rule
+on training data. Additional history is needed to support selection, calibration
+and a separate holdout; 36 months alone cannot justify publication. Thin months,
+excluded records, source quality flags, coverage gaps and freshness are reported.
+Only a series ending in the most recent completed month may publish a forecast.
+
+The versioned model set is last-price, same-month-last-year, simple exponential
+smoothing (`alpha=0.3`), and additive Holt–Winters with a 12-month seasonal period
+(`alpha=0.3`, `beta=0.1`, `gamma=0.1`). Parameters are fixed in advance. Models
+advance over missing months without treating predicted values as observations.
+At each monthly origin, forecasts for horizons 1–6 use only earlier complete
+months. The origin label denotes the training month, whose aggregate becomes
+available after month end. Targets unavailable to any model are excluded from all
+models so comparisons use identical dates. Unavailable folds remain visible in
+the reduced sample counts; there is no fallback model score on different dates.
+
+Model selection uses the 12 calendar months before the final 12-month test period.
+The better baseline is chosen on selection MAE; a challenger must improve on it
+by at least 5%. The model is then frozen for holdout assessment, with refitting at
+each chronological origin. No alternative is selected after seeing holdout results.
+Each model/horizon report includes MAE, RMSE, WAPE, scored target count, empirical
+interval coverage, mean width, relative width and the 80% interval score.
+Errors and widths stay in the series' own unit; incompatible series are not pooled.
+
+Intervals use the finite-sample 80th percentile of absolute earlier forecast errors,
+separately for each model and horizon, with at least 20 matured errors. An error
+enters calibration only once its target month is available at the forecast origin.
+These are empirical 80% prediction intervals; time dependence means nominal
+coverage is not guaranteed. Point prices are model estimates, not asserted P50
+quantiles, and interval bounds are not asserted exact P10/P90 quantiles.
+
+The versioned publication policy requires at least nine selection and nine test
+targets, nine calibrated test intervals, holdout WAPE at most 25%, coverage at
+least 70% for nominal 80% intervals, and mean relative width at most 75%.
+Challengers must also beat the selection-chosen baseline's holdout MAE by 5%
+and have no worse interval score. A selected baseline is withheld if the other
+baseline beats its test MAE by more than 5%. Final points/bounds must be positive,
+finite, representable and sufficiently narrow. These are initial operational
+thresholds, not an official standard or a significance test. Each horizon passes
+independently; unsupported horizons store reasons and no forecast prices.
+
+`GET /api/v1/market-data/forecasts/evaluations` reports the latest completed run's
+eligibility, errors, interval results and withholding reasons. `GET
+/api/v1/market-data/forecasts` returns only supported, current horizons, with
+generation date, model version, training month, target month, unit and interval.
+Both support `market_id`, `crop_id`, `variety_id`, `grade`, `unit`, `limit`, `offset`;
+the forecast route also accepts `horizon_months`. New completed imports or an
+engine code change require reevaluation. A newer completed evaluation that
+withholds forecasts cannot fall back to an older supported run. Month rollover
+hides outdated forecasts until the latest completed month is evaluated.
+
+Backtests are retrospective on reporting dates using the latest supplied source
+revisions. The datasets do not provide historical publication-time vintages, so
+this does not claim a reconstruction of what was actually published on each
+historical decision date. Evaluation supports price forecasting only; no trading
+returns or storage recommendations are claimed. The frontend is unchanged.
+
+The local bundle assessment on 2026-11-25 checked all 708,964 retained source rows
+and found 10,297 distinct series, zero data-eligible series and zero publishable
+forecasts. The 6,150 old-source series have missing grades; the 3,573 new-source
+series have at most eight usable monthly observations; the 574 snapshot series
+have unknown price units. Error and interval metrics are unavailable because no
+series qualified for backtesting. See the committed
+[assessment summary](../audits/forecasts/karnataka-summary-v1.json).
+The full per-series report and persisted SQLite evaluation are local ignored
+artifacts at `processed/karnataka-forecast-evaluation-v1.json` and
+`processed/karnataka-forecast-evaluation-v1.sqlite`; they do not publish anything
+to the configured application database.
+
+For full historical import/replay validation, real one-shot update attempts,
+controlled recovery drills, detailed crop/market/series coverage exports and
+operating/recovery commands, see [MARKET_OPERATIONS.txt](MARKET_OPERATIONS.txt).
+The local acceptance results and coverage artifact locations are recorded in
+[audits/operations/RESULTS.txt](../audits/operations/RESULTS.txt).
+
+### Nearby market filtering
+
+`GET /api/v1/market-data/markets` accepts paired `latitude` and `longitude`
+and optional `radius_km` (default 5, greater than zero and at most 50).
+Without coordinates it retains ordinary all-market browsing; a radius without
+coordinates is rejected. Coordinates and radius must be finite.
+
+Nearby lookup reads `coordinates_json` from imported market directory details,
+with support for direct latitude/longitude metadata. It uses one distinct valid
+pair per market; conflicting or missing pairs are excluded. Haversine distances
+are in kilometres, inclusive of the radius boundary, ordered by distance then
+market ID before pagination. Source IDs remain independent.
+
+Nearby responses include `distance_km` on items and `radius_km`, `total_markets`,
+`markets_with_coordinates`, `markets_without_coordinates` for the full directory
+matching district/source/crop filters. These distinguish missing imports, missing
+coordinates and no markets in range. Location search uses stored metadata only;
+it does not call a third-party geocoder.

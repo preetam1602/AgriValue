@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-11-25T12:13:58.348870+00:00",
+  "database": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\karnataka-history-v1.sqlite",
+  "database_engine": "SQLite; isolated validation artifact, not the configured application database",
+  "bundle_sha256": "5c7eea9d7ec97b97b3827c6ee9d45c4a99000e3fb3eefb1ffa9ff4bd28885929",
+  "initial_import": {
+    "run_id": 1,
+    "status": "completed",
+    "rows": 708964,
+    "inserted_versions": 708964,
+    "reused_versions": 0,
+    "sources": {
+      "old": 603696,
+      "new": 104694,
+      "snapshot": 574
+    },
+    "price_units": {
+      "INR/quintal": 701219,
+      "INR/number": 6070,
+      "INR/unit": 1018,
+      "INR/bundle": 83,
+      "(unknown)": 574
+    },
+    "price_checks": {
+      "true": 706947,
+      "false": 2017
+    },
+    "duplicate_groups": 0,
+    "duplicate_excess_rows": 0,
+    "conflicting_record_keys": 0
+  },
+  "repeated_import": {
+    "run_id": 2,
+    "status": "skipped",
+    "previous_run_id": 1
+  },
+  "counts_before_repeat": {
+    "markets": 519,
+    "commodities": 386,
+    "varieties": 909,
+    "price_observations": 708964,
+    "market_import_rows": 708964
+  },
+  "counts_after_repeat": {
+    "markets": 519,
+    "commodities": 386,
+    "varieties": 909,
+    "price_observations": 708964,
+    "market_import_rows": 708964
+  },
+  "rows_by_source": {
+    "new": 104694,
+    "old": 603696,
+    "snapshot": 574
+  },
+  "duplicate_prevention_verified": true,
+  "foreign_key_errors": 0,
+  "traceability": "All input/output hashes and every original-to-canonical source row validated by importer"
+}

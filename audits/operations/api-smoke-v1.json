@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-11-25T12:43:14.770490+00:00",
+  "transport": "in-process HTTPS ASGI requests against the isolated imported database",
+  "checks": [
+    {
+      "route": "/markets",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 56.862,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/crops",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 0.082,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/varieties",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 0.042,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/prices/latest",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 0.084,
+      "status": null,
+      "sample": {
+        "observation_id": "9d6049b802cfdd09a5a1330d987a5c8d41daeba75ee13a934562ae6e1718d602",
+        "source_id": "new",
+        "market_id": "mkt_ed336905efe914644e97ab75ed0cd1af9bff928abd955755a7c8cc482f4aa145",
+        "crop_id": "cmd_490e0dfe705f57507c74371e81feaf240905544ef434cf3f9d5998c81dc2a6ee",
+        "variety_id": "var_b876356d29e86b5d535394a39fb54fa92eefcab5b8ec03d1422c0a3bb7316c99",
+        "market_name": "Gokak Apmc",
+        "district": "Belagavi",
+        "crop_name": "Maize",
+        "variety_name": "Local",
+        "grade": "local",
+        "origin": "",
+        "unit": "INR/quintal",
+        "reporting_date": "2026-05-31",
+        "reporting_age_days": 178,
+        "min_price": "2085.00000000",
+        "max_price": "2085.00000000",
+        "modal_price": "2085.00000000",
+        "price_checks_passed": true,
+        "quality_flags": [
+          "stale_reporting_date"
+        ],
+        "source_verified": true,
+        "comparison_eligible": true,
+        "provenance": [
+          {
+            "import_run_id": 1,
+            "imported_at": "2026-11-25T12:11:33.114375+00:00",
+            "source_file": "APMC_Arrivals_And_Prices__New_Source_download/apmc-arrivals-and-prices-new-source.csv",
+            "source_observation_id": "obs_e9f02fcbff3dd4a41369fac839b4e038cec5fc0a020a579da6425852dcbf78aa",
+            "source_record_number": 3849397,
+            "source_record_id": "3849396",
+            "source_file_sha256": "f8a4372f3c4d532cc0a1a584933b9cfded8f71a6648e4724497976bcbc0025e3",
+            "source_payload_sha256": "35ad465d0edef7ade277202ff001bfe196a8821074ac728013973a4863eeb505",
+            "raw_record": {
+              "id": "3849396",
+              "date": "2026-05-31",
+              "state_name": "Karnataka",
+              "state_code": "29",
+              "district_name": "Belagavi",
+              "district_code": "527",
+              "market_center_name": "Gokak Apmc",
+              "market_center_code": "693",
+              "category": "Primary Market Yard",
+              "year_of_establishment": "1948",
+              "latitude": "16.165098",
+              "longitude": "74.83564",
+              "commodity_name": "Maize",
+              "commodity_id": "4",
+              "variety": "Local",
+              "grade": "Local",
+              "arrival_quantity": "36.9",
+              "arrival_units": "Metric Tonnes",
+              "min_price": "2085.0",
+              "max_price": "2085.0",
+              "modal_price": "2085.0",
+              "price_unit": "Rs./Quintal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "route": "/prices/history",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 0.055,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/prices/compare",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 98.195,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/forecasts/evaluations",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 0.024,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/forecasts",
+      "status_code": 200,
+      "items": 0,
+      "elapsed_seconds": 0.149,
+      "status": "withheld",
+      "sample": null
+    }
+  ],
+  "source_verification_passed": true,
+  "external_provider_fetch": false
+}

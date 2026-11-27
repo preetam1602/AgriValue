@@ -106,6 +106,13 @@ class OGDClient:
                 response = self.client.get(ENDPOINT, params={
                     'api-key': cfg.api_key.get_secret_value(), 'format': 'json',
                     'filters[state]': 'Karnataka', 'limit': cfg.page_size, 'offset': offset,
+                }, headers={
+                    # Explicit headers succeeded against the live OGD endpoint
+                    # where httpx's default request timed out (2026-11-25).
+                    'User-Agent': 'AgriValue/1.0',
+                    'Accept': 'application/json',
+                    'Accept-Encoding': 'identity',
+                    'Connection': 'close',
                 }, timeout=cfg.timeout_seconds, follow_redirects=False)
             except httpx.TransportError:
                 response = None

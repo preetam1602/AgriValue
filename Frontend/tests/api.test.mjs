@@ -14,6 +14,31 @@ async function loadClient() {
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}#${clientNumber++}`);
 }
 
+test('market radius and current coordinates reach the backend without affecting all-market browsing', async () => {
+  globalThis.localStorage = memoryStorage();
+  globalThis.sessionStorage = memoryStorage();
+  globalThis.window = new EventTarget();
+  const originalFetch = globalThis.fetch;
+  const requests = [];
+  globalThis.fetch = async path => {
+    requests.push(new URL(path, 'http://localhost'));
+    return new Response(JSON.stringify({ items: [], limit: 100, offset: 0, has_more: false,
+      total_markets: 3, markets_with_coordinates: 2, markets_without_coordinates: 1 }));
+  };
+  try {
+    const { api } = await loadClient();
+    const nearby = await api.markets({ latitude: 12.9716, longitude: 77.5946, radius_km: 10, limit: 100, offset: 100 });
+    assert.equal(requests[0].pathname, '/api/v1/market-data/markets');
+    assert.deepEqual(Object.fromEntries(requests[0].searchParams), {
+      latitude: '12.9716', longitude: '77.5946', radius_km: '10', limit: '100', offset: '100',
+    });
+    assert.equal(nearby.markets_without_coordinates, 1);
+    await api.markets({ limit: 100, offset: 0 });
+    assert.equal(requests[1].searchParams.has('latitude'), false);
+    assert.equal(requests[1].searchParams.has('radius_km'), false);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
 test('API client signs in, shares refresh, revokes the rotated token, and clears expired sessions', async () => {
   const stored = new Map();
   globalThis.sessionStorage = {

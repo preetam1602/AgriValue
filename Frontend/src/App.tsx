@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import PublicHome from './PublicHome';
+import Markets from './Markets';
 import FarmLocation from './FarmLocation';
 import VehicleCapacity from './VehicleCapacity';
 import { storageOverflow } from './storageCapacity';
@@ -289,7 +290,7 @@ export default function App() {
               </fieldset>
             </form>
           </section>
-          <section className="screen" hidden={screen !== 'markets'}><header className="dashboard-page-heading"><div><p className="eyebrow">BEYOND THE FARM</p><h1>Markets</h1><p>Your market planning workspace.</p></div></header><article className="dashboard-panel dashboard-empty"><span className="empty-crop"><DashboardIcon name="markets" /></span><h2>Market data is not available yet</h2><p>The current backend supports accounts, farms and harvest records. Market prices and recommendations will appear when those services are added.</p></article></section>
+          <section className="screen" hidden={screen !== 'markets'}>{screen === 'markets' && <Markets />}</section>
           <section className="screen" hidden={screen !== 'profile'}><header className="dashboard-page-heading"><div><p className="eyebrow">ACCOUNT & PREFERENCES</p><h1>Profile</h1><p>Make AgriValue feel a little more like you.</p></div></header>{profile && <div className="account-page-grid"><AccountOverview profile={profile} /><form key={`${profile.id}-${profile.name}-${profile.language}`} className="card dashboard-profile-form" onSubmit={saveProfile}><fieldset disabled={busy} className="entry-fields"><div className="profile-form-heading"><h2>Personal details</h2><p>Update your name and preferred language.</p></div><label htmlFor="profile-name">Name</label><input id="profile-name" name="name" maxLength={100} autoComplete="name" defaultValue={profile.name ?? ''} /><label htmlFor="profile-language">Preferred language</label><select id="profile-language" name="language" defaultValue={profile.language}><option value="en">English</option><option value="kn">Kannada</option></select><button className="button primary" type="submit">{busy ? 'Saving...' : 'Save profile'}</button></fieldset></form></div>}</section>
         </main>
       </div>

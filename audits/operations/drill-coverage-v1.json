@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-11-25T12:02:32.609826+00:00",
+  "database": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\recovery-drill-v1.sqlite",
+  "current_observations": 5,
+  "market_identities": 5,
+  "crop_identities": 4,
+  "series": 5,
+  "freshness_days": 7,
+  "sources": {
+    "snapshot": {
+      "rows": 1,
+      "passed_price_checks": 0,
+      "comparable_rows": 0,
+      "first_reporting_date": "2026-11-21",
+      "latest_reporting_date": "2026-11-21",
+      "quality_flags": {
+        "import_unknown_price_unit": 1,
+        "coordinates_not_supplied": 1,
+        "arrival_not_supplied": 1,
+        "unspecified_snapshot_provenance": 1,
+        "cross_source_candidate_overlap": 1,
+        "unknown_price_unit": 1
+      },
+      "latest_supported_series": 0,
+      "fresh_supported_series": 0,
+      "supported_forecast_horizons": 0
+    },
+    "old": {
+      "rows": 1,
+      "passed_price_checks": 0,
+      "comparable_rows": 0,
+      "first_reporting_date": "2026-11-21",
+      "latest_reporting_date": "2026-11-21",
+      "quality_flags": {
+        "cross_source_candidate_overlap": 1,
+        "unknown_grade": 1
+      },
+      "latest_supported_series": 0,
+      "fresh_supported_series": 0,
+      "supported_forecast_horizons": 0
+    },
+    "new": {
+      "rows": 1,
+      "passed_price_checks": 0,
+      "comparable_rows": 0,
+      "first_reporting_date": "2026-11-21",
+      "latest_reporting_date": "2026-11-21",
+      "quality_flags": {
+        "cross_source_candidate_overlap": 1
+      },
+      "latest_supported_series": 0,
+      "fresh_supported_series": 0,
+      "supported_forecast_horizons": 0
+    },
+    "datagov_agmarknet": {
+      "rows": 2,
+      "passed_price_checks": 1,
+      "comparable_rows": 1,
+      "first_reporting_date": "2026-11-21",
+      "latest_reporting_date": "2026-11-21",
+      "quality_flags": {
+        "coordinates_not_supplied": 2,
+        "arrival_not_supplied": 2,
+        "unknown_price_unit": 1
+      },
+      "latest_supported_series": 1,
+      "fresh_supported_series": 1,
+      "supported_forecast_horizons": 0
+    }
+  },
+  "forecast_summary": {
+    "series": 5,
+    "data_eligible_series": 0,
+    "evaluated_horizons": 0,
+    "published_forecasts": 0,
+    "eligibility_flags": {
+      "unknown_unit": 2,
+      "insufficient_monthly_history": 5,
+      "too_many_missing_months": 5,
+      "unknown_grade": 1
+    },
+    "horizon_flags": {},
+    "source_records": 5
+  },
+  "markets_with_comparable_latest_prices": 1,
+  "markets_with_supported_fresh_prices": 1,
+  "crops_with_comparable_latest_prices": 1,
+  "crops_with_supported_fresh_prices": 1,
+  "trace_samples": 12,
+  "original_csv_samples_verified": 0,
+  "input_snapshot": {
+    "mode": "database",
+    "import_watermark": {
+      "completed_runs": 7,
+      "max_id": 12,
+      "last_completed_at": "2026-11-25T11:59:56.922803"
+    },
+    "engine_sha256": "fb27bbd71919e650b87689586c5c72f8b7b31d04909ee45d58417746c3677c08"
+  },
+  "files": {
+    "markets.csv": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\drill-coverage-v1\\markets.csv",
+    "crops.csv": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\drill-coverage-v1\\crops.csv",
+    "series.csv": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\drill-coverage-v1\\series.csv",
+    "configured-crops.csv": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\drill-coverage-v1\\configured-crops.csv",
+    "forecast-evaluation.json": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\drill-coverage-v1\\forecast-evaluation.json",
+    "traceability.json": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\drill-coverage-v1\\traceability.json"
+  },
+  "scope": "Source-scoped imported identities only; no complete official Karnataka crop/market universe supplied",
+  "harvest_mapping": "Exact label candidates are informational; no approved crop/variety/grade crosswalk exists",
+  "evidence": "Historical importer verified every retained original row; coverage uses stored checks plus independent trace samples"
+}

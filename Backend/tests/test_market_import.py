@@ -20,12 +20,27 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.exc import IntegrityError
 
 from app.db import Base
-from app.import_market_data import import_bundle, latest_observations
+from app.import_market_data import duplicate_checks, import_bundle, latest_observations
 from app.market_models import Commodity, ImportRunObservation, Market, MarketImportRun, PriceObservation, Variety
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
 import standardize_karnataka as pipeline
 from audit_apmc import SPECS, digest
+
+
+def test_postgresql_duplicate_counts_are_json_serializable():
+    from unittest.mock import Mock
+
+    db = Mock()
+    db.execute.return_value.one.return_value = (1, Decimal('2'))
+    db.scalar.return_value = 0
+
+    result = duplicate_checks(db, 1)
+
+    assert result == dict(duplicate_groups=1, duplicate_excess_rows=2,
+                          conflicting_record_keys=0)
+    assert all(type(value) is int for value in result.values())
+    assert json.loads(json.dumps(result)) == result
 
 
 def source_row(source, **changes):
@@ -48,13 +63,14 @@ def source_row(source, **changes):
     return row
 
 
-def bundle(root, old=None):
+def bundle(root, old=None, new=None, snapshot=None):
     root.mkdir()
     data, audit, out = root / 'data', root / 'audit', root / 'out'
     data.mkdir()
     audit.mkdir()
     manifest, sources = [], []
-    for source, records in [('old', old or [source_row('old')]), ('new', [source_row('new')]), ('snapshot', [source_row('snapshot')])]:
+    for source, records in [('old', old or [source_row('old')]), ('new', new or [source_row('new')]),
+                            ('snapshot', snapshot or [source_row('snapshot')])]:
         filename = {'old': 'apmc-arrivals-and-prices-old-data.csv', 'new': 'apmc-arrivals-and-prices-new-source.csv', 'snapshot': 'snapshot.csv'}[source]
         path = data / filename
         with path.open('w', encoding='utf-8', newline='') as f:

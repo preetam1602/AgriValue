@@ -49,7 +49,9 @@ def state_row(db):
 def convert(record, snapshot_hash, number, run_id):
     """Source namespace stays distinct from unverified offline snapshot identities."""
     string = lambda field: '' if record.get(field) is None else str(record[field])
-    key = lambda field: normalized(string(field))
+    def key(field):
+        value = normalized(string(field))
+        return '' if value in {'', 'na', 'n/a', 'nan', 'null', 'none'} else value
     mid = 'mkt_' + hashed([PROVIDER, key('state'), key('district'), key('market')])
     cid = 'cmd_' + hashed([PROVIDER, key('commodity')])
     vid = 'var_' + hashed([cid, key('variety')])
@@ -63,7 +65,7 @@ def convert(record, snapshot_hash, number, run_id):
     unit = PRICE_UNITS.get(key('price_unit'))
     if unit is None:
         flags.add('unknown_price_unit')
-    if not string('grade').strip():
+    if not key('grade'):
         flags.add('missing_grade')
     if any(not key(field) for field in ('district', 'market', 'commodity', 'variety')):
         flags.add('missing_identity')

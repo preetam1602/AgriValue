@@ -1,3 +1,5 @@
+import type { Page, DirectoryEntry, MarketDirectory, MarketFilters, Prices, Forecasts, Evaluations } from './marketTypes';
+
 export type Language = 'en' | 'kn';
 type Tokens = { access_token: string; refresh_token: string; expires_in: number };
 export type Profile = { id: number; name: string | null; language: Language; role: string; status: string };
@@ -123,7 +125,21 @@ async function request<T>(path: string, method = 'GET', body?: unknown, authenti
   return result as T;
 }
 
+function queryString(params: Record<string, string | number | undefined>) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== undefined && value !== '') query.set(key, String(value));
+  }
+  return `?${query}`;
+}
+
 export const api = {
+  markets: (params: { latitude?: number; longitude?: number; radius_km?: number; limit?: number; offset?: number } = {}) => request<MarketDirectory>(`/market-data/markets${queryString(params)}`),
+  marketCrops: (market_id: string, offset = 0) => request<Page<DirectoryEntry>>(`/market-data/crops${queryString({ market_id, limit: 100, offset })}`),
+  marketVarieties: (crop_id: string, market_id: string, offset = 0) => request<Page<DirectoryEntry>>(`/market-data/varieties${queryString({ crop_id, market_id, limit: 100, offset })}`),
+  marketPrices: (mode: 'latest' | 'history' | 'compare', params: MarketFilters) => request<Prices>(`/market-data/prices/${mode}${queryString(params)}`),
+  marketForecasts: (params: MarketFilters) => request<Forecasts>(`/market-data/forecasts${queryString(params)}`),
+  forecastEvaluations: (params: MarketFilters) => request<Evaluations>(`/market-data/forecasts/evaluations${queryString(params)}`),
   reverseLocation: (latitude: number, longitude: number) => request<{ district: string; village: string }>('/location/reverse', 'POST', { latitude, longitude }),
   requestOtp: (phone: string, preferred: Language) => {
     setLanguage(preferred);

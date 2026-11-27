@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-11-25T12:46:06.807527+00:00",
+  "transport": "in-process HTTPS ASGI requests against the isolated imported database",
+  "checks": [
+    {
+      "route": "/markets",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 41.193,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/crops",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 0.091,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/varieties",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 8.442,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/prices/latest",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 0.851,
+      "status": null,
+      "sample": {
+        "observation_id": "057ed94bd5a3e45634f387c030b1fab9bf498679580ae5faaa2c655957b4621e",
+        "source_id": "new",
+        "market_id": "mkt_00e125e735265070f79dc2a9907aeb8b8e0a08dd3c80b0e712ffe0f3aa652e8c",
+        "crop_id": "cmd_0fc477f6fc84d55baa93e1ac0abb376c19b6e5cb2254d31ba50dbabb53d25ffe",
+        "variety_id": "var_ed71077d8df3a553de8422b1d2b822cf2857821154f634f9b6036c54860e12de",
+        "market_name": "Udupi Apmc",
+        "district": "Udupi",
+        "crop_name": "Banana",
+        "variety_name": "Medium",
+        "grade": "local",
+        "origin": "",
+        "unit": "INR/quintal",
+        "reporting_date": "2026-05-30",
+        "reporting_age_days": 179,
+        "min_price": "1800.00000000",
+        "max_price": "3000.00000000",
+        "modal_price": "2000.00000000",
+        "price_checks_passed": true,
+        "quality_flags": [
+          "stale_reporting_date"
+        ],
+        "source_verified": true,
+        "comparison_eligible": true,
+        "provenance": [
+          {
+            "import_run_id": 1,
+            "imported_at": "2026-11-25T12:11:33.114375+00:00",
+            "source_file": "APMC_Arrivals_And_Prices__New_Source_download/apmc-arrivals-and-prices-new-source.csv",
+            "source_observation_id": "obs_da61059de94678e5e37bf229c937278650f6ccf2b5c3f2f9ef46c671717fcc84",
+            "source_record_number": 3832614,
+            "source_record_id": "3832613",
+            "source_file_sha256": "f8a4372f3c4d532cc0a1a584933b9cfded8f71a6648e4724497976bcbc0025e3",
+            "source_payload_sha256": "5f8cfa657bd496d63af86340f77f07109828b8532b6bb34af4fc375b3ba6e0fb",
+            "raw_record": {
+              "id": "3832613",
+              "date": "2026-05-30",
+              "state_name": "Karnataka",
+              "state_code": "29",
+              "district_name": "Udupi",
+              "district_code": "549",
+              "market_center_name": "Udupi Apmc",
+              "market_center_code": "823",
+              "category": "Primary Market Yard",
+              "year_of_establishment": "1992",
+              "latitude": "13.3408",
+              "longitude": "74.7421",
+              "commodity_name": "Banana",
+              "commodity_id": "19",
+              "variety": "Medium",
+              "grade": "Local",
+              "arrival_quantity": "1.8",
+              "arrival_units": "Metric Tonnes",
+              "min_price": "1800.0",
+              "max_price": "3000.0",
+              "modal_price": "2000.0",
+              "price_unit": "Rs./Quintal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "route": "/prices/history",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 0.841,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/prices/compare",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 1.771,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/forecasts/evaluations",
+      "status_code": 200,
+      "items": 1,
+      "elapsed_seconds": 0.024,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/forecasts",
+      "status_code": 200,
+      "items": 0,
+      "elapsed_seconds": 0.188,
+      "status": "withheld",
+      "sample": null
+    }
+  ],
+  "source_verification_passed": true,
+  "external_provider_fetch": false
+}

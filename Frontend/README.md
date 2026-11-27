@@ -60,9 +60,19 @@ validation and a production build.
   dropdowns and saving, with an explanation; no crop or district values are invented.
 
 The homepage retains English and Kannada copy. The farmer screens currently
-use English; profile language controls backend error localization. Market
-prices and recommendations are not implemented by the current backend, and
-homepage recommendation previews remain clearly labeled samples.
+use English; profile language controls backend error localization. The Markets screen connects to the backend market directories, latest prices,
+price history, exact-category market comparisons, forecasts and forecast
+evaluations. Choose a market, optionally choose crop/variety, then Load results.
+History and comparison require crop, variety, grade and unit. Each directory and
+result list supports pagination. Reports show their original units, source
+provenance and quality flags; stale reports remain labeled. Forecasts display
+backend publication status and withholding reasons through Forecast quality.
+
+Market data must be imported into the configured application database. Local
+CSV bundles and standalone evaluation databases do not automatically appear in
+the frontend. Empty imports and missing evaluations show explicit empty states.
+See `Backend/README.md` for import and evaluation commands. Recommendations are
+not implemented; homepage recommendation previews remain labeled samples.
 
 ## Production routing
 
@@ -72,3 +82,18 @@ HTTPS. Vite's development proxy is not part of the static production build.
 Follow the backend README for trusted proxy and production security settings.
 
 The hero asset is stored in `public/images/ragi-farmer.png`.
+
+## Nearby markets
+
+In Markets, click **Use my current location**, allow location access, and choose
+a 5, 10, 25 or 50 km radius. The browser must use HTTPS or localhost. Results
+are ordered by straight-line distance; they are not driving-distance estimates.
+The page displays device accuracy and explains missing coordinate coverage.
+**Browse all markets** removes the location filter.
+
+The backend reads the imported directory's `coordinates_json`. A market needs
+one distinct valid coordinate pair; missing, invalid or conflicting locations
+are excluded from nearby results. No geocoding or database migration is needed.
+Import the historical bundle into the application database first; the presence
+of CSV files alone does not populate the API. Restart the backend after applying
+the nearby-search fix.

@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-11-25T12:15:27.770468+00:00",
+  "finalized_at": "2026-11-25T12:40:11.561338+00:00",
+  "database": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\karnataka-history-v1.sqlite",
+  "current_observations": 708964,
+  "market_identities": 519,
+  "crop_identities": 386,
+  "series": 10297,
+  "freshness_days": 7,
+  "sources": {
+    "new": {
+      "rows": 104694,
+      "passed_price_checks": 104529,
+      "comparable_rows": 104529,
+      "first_reporting_date": "2025-10-27",
+      "latest_reporting_date": "2026-05-31",
+      "quality_flags": {
+        "missing_price:max_price": 51,
+        "missing_price:min_price": 51,
+        "price_order_violation": 114,
+        "price_unit_differs_from_codebook": 1101,
+        "missing_latitude": 439,
+        "missing_longitude": 439,
+        "missing_year_of_establishment": 975,
+        "zero_arrival": 2
+      },
+      "latest_supported_series": 3561,
+      "fresh_supported_series": 0,
+      "supported_forecast_horizons": 0
+    },
+    "old": {
+      "rows": 603696,
+      "passed_price_checks": 602418,
+      "comparable_rows": 0,
+      "first_reporting_date": "2021-01-01",
+      "latest_reporting_date": "2025-10-26",
+      "quality_flags": {
+        "unknown_grade": 603696,
+        "missing_origin": 292744,
+        "missing_price:max_price": 1278,
+        "nonpositive_price:min_price": 1278,
+        "arrival_unit_differs_from_old_codebook": 6070,
+        "price_unit_differs_from_codebook": 6070
+      },
+      "latest_supported_series": 0,
+      "fresh_supported_series": 0,
+      "supported_forecast_horizons": 0
+    },
+    "snapshot": {
+      "rows": 574,
+      "passed_price_checks": 0,
+      "comparable_rows": 0,
+      "first_reporting_date": "2026-11-21",
+      "latest_reporting_date": "2026-11-21",
+      "quality_flags": {
+        "arrival_not_supplied": 574,
+        "coordinates_not_supplied": 574,
+        "import_unknown_price_unit": 574,
+        "unknown_price_unit": 574,
+        "unspecified_snapshot_provenance": 574
+      },
+      "latest_supported_series": 0,
+      "fresh_supported_series": 0,
+      "supported_forecast_horizons": 0
+    }
+  },
+  "forecast_summary": {
+    "series": 10297,
+    "data_eligible_series": 0,
+    "evaluated_horizons": 0,
+    "published_forecasts": 0,
+    "eligibility_flags": {
+      "unknown_grade": 6150,
+      "insufficient_monthly_history": 10297,
+      "too_many_missing_months": 8678,
+      "unknown_unit": 574
+    },
+    "horizon_flags": {},
+    "source_records": 708964
+  },
+  "markets_with_comparable_latest_prices": 160,
+  "markets_with_supported_fresh_prices": 0,
+  "crops_with_comparable_latest_prices": 138,
+  "crops_with_supported_fresh_prices": 0,
+  "trace_samples": 9,
+  "original_csv_samples_verified": 9,
+  "input_snapshot": {
+    "mode": "database",
+    "import_watermark": {
+      "completed_runs": 1,
+      "max_id": 1,
+      "last_completed_at": "2026-11-25T12:11:33.114375"
+    },
+    "engine_sha256": "fb27bbd71919e650b87689586c5c72f8b7b31d04909ee45d58417746c3677c08"
+  },
+  "files": {
+    "markets.csv": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\karnataka-coverage-v1\\markets.csv",
+    "crops.csv": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\karnataka-coverage-v1\\crops.csv",
+    "series.csv": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\karnataka-coverage-v1\\series.csv",
+    "configured-crops.csv": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\karnataka-coverage-v1\\configured-crops.csv",
+    "forecast-evaluation.json": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\karnataka-coverage-v1\\forecast-evaluation.json",
+    "traceability.json": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\karnataka-coverage-v1\\traceability.json"
+  },
+  "scope": "Source-scoped imported identities only; no complete official Karnataka crop/market universe supplied",
+  "harvest_mapping": "Exact label candidates are informational; no approved crop/variety/grade crosswalk exists",
+  "evidence": "Historical importer verified every retained original row; coverage uses stored checks plus independent trace samples",
+  "output_sha256": {
+    "markets.csv": "ad83538ab222b2c48639d63639956bd031867a8b5b2f0304e2316e9be2855d7a",
+    "crops.csv": "7dcc539f88309699dfdd4b15e128448fdf657890ebeff1f83066d6988b8e8bb6",
+    "series.csv": "e03b488627607ad058b4de333db2b77f8662f5c991f7ba47fc009af900f7c69b",
+    "configured-crops.csv": "8c2873d78933329c77ec5b63cf507ec5de87379087619dfff4af6f97304cff11",
+    "forecast-evaluation.json": "b6930fcd653557f5489d6ea791ee717a74480a47608e244c1de79252445deec8",
+    "traceability.json": "e7ed7326d4c6edbd8c2cb76376db78aa449c8d56296e6e4596208d733f5f4790"
+  }
+}

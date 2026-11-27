@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-11-25T14:38:32.722275+00:00",
+  "mode": "real_provider_attempt",
+  "result": {
+    "collection_run_id": 2,
+    "import_run_id": 4,
+    "status": "failed",
+    "error_code": "upstream_retries_exhausted"
+  },
+  "before": {
+    "markets": 519,
+    "commodities": 386,
+    "varieties": 909,
+    "price_observations": 708964,
+    "market_import_rows": 708964
+  },
+  "after": {
+    "markets": 519,
+    "commodities": 386,
+    "varieties": 909,
+    "price_observations": 708964,
+    "market_import_rows": 708964
+  },
+  "historical_data_preserved": true,
+  "retry_settings": {
+    "timeout_seconds": 60,
+    "max_attempts": 3
+  },
+  "collection_stats": {
+    "requests": 3,
+    "retries": 2,
+    "pages": 0,
+    "rows_fetched": 0,
+    "error_code": "upstream_retries_exhausted"
+  }
+}

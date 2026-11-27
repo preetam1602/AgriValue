@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-11-25T12:07:44.886860+00:00",
+  "transport": "in-process HTTPS ASGI requests against the isolated imported database",
+  "checks": [
+    {
+      "route": "/markets",
+      "status_code": 200,
+      "items": 1,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/crops",
+      "status_code": 200,
+      "items": 1,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/varieties",
+      "status_code": 200,
+      "items": 1,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/prices/latest",
+      "status_code": 200,
+      "items": 1,
+      "status": null,
+      "sample": {
+        "observation_id": "0a457392927bb215e6f52b84bdedfc2b0bca948cd682ea4f55bbc57088ee7045",
+        "source_id": "datagov_agmarknet",
+        "market_id": "mkt_6d7e34a78103f0a825704e0a778af5dce8f8a7e9eaff7a523ccf77ca624d0437",
+        "crop_id": "cmd_765da1423c6070b5d4ba7d73af5c5faf57510f6208c0cbaf4fa990369720e7ab",
+        "variety_id": "var_7e0640bc6449ade080f251dbeea3caf9fdaeb5c073cdfb93857c58e20d4a0595",
+        "market_name": "DRILL LIVE A",
+        "district": "OPERATIONS DRILL",
+        "crop_name": "DRILL CROP",
+        "variety_name": "DRILL VARIETY",
+        "grade": "faq",
+        "origin": "",
+        "unit": "INR/quintal",
+        "reporting_date": "2026-11-21",
+        "reporting_age_days": 4,
+        "min_price": "10.00000000",
+        "max_price": "30.00000000",
+        "modal_price": "23.00000000",
+        "price_checks_passed": true,
+        "quality_flags": [
+          "arrival_not_supplied",
+          "coordinates_not_supplied"
+        ],
+        "source_verified": true,
+        "comparison_eligible": true,
+        "provenance": [
+          {
+            "import_run_id": 12,
+            "imported_at": "2026-11-25T11:59:56.922803+00:00",
+            "source_file": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+            "source_observation_id": "obs_3e718e04aecf157b48e31dab8b86fd567763b0a60393e54ad087f6a392a73486",
+            "source_record_number": 3,
+            "source_record_id": "",
+            "source_file_sha256": "ed5cd5e65e6c6607867ecadd9482bbd05d6a2d4d2432838b2ea12a4c6de5a9a8",
+            "source_payload_sha256": "0b127926431ada14133832528c3f95440f69f36e7c0e5014c466e68941ee505a",
+            "raw_record": {
+              "arrival_date": "21/11/2026",
+              "commodity": "DRILL CROP",
+              "district": "OPERATIONS DRILL",
+              "grade": "FAQ",
+              "market": "DRILL LIVE A",
+              "max_price": "30",
+              "min_price": "10",
+              "modal_price": "23",
+              "price_unit": "Rs./Quintal",
+              "state": "Karnataka",
+              "variety": "DRILL VARIETY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "route": "/prices/history",
+      "status_code": 200,
+      "items": 1,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/prices/compare",
+      "status_code": 200,
+      "items": 1,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/forecasts/evaluations",
+      "status_code": 200,
+      "items": 1,
+      "status": null,
+      "sample": null
+    },
+    {
+      "route": "/forecasts",
+      "status_code": 200,
+      "items": 0,
+      "status": "withheld",
+      "sample": null
+    }
+  ],
+  "source_verification_passed": true,
+  "external_provider_fetch": false
+}

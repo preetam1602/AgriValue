@@ -239,20 +239,25 @@ def duplicate_checks(db, run_id):
                .where(ImportRunObservation.run_id == run_id).group_by(ImportRunObservation.observation_id)
                .having(func.count() > 1).subquery())
     groups, excess = db.execute(select(func.count(), func.coalesce(func.sum(grouped.c.n - 1), 0))).one()
-    db.execute(update(ImportRunObservation).where(ImportRunObservation.run_id == run_id,
-               ImportRunObservation.observation_id.in_(select(grouped.c.oid))).values(duplicate_in_run=True))
+    if groups:
+        db.execute(update(ImportRunObservation).where(ImportRunObservation.run_id == run_id,
+                   ImportRunObservation.observation_id.in_(select(grouped.c.oid))).values(duplicate_in_run=True))
     conflicts = (select(PriceObservation.record_key).join(ImportRunObservation, ImportRunObservation.observation_id == PriceObservation.id)
                  .where(ImportRunObservation.run_id == run_id).group_by(PriceObservation.record_key)
                  .having(func.count(func.distinct(PriceObservation.id)) > 1))
     keys = conflicts.subquery()
     count = db.scalar(select(func.count()).select_from(keys))
     conflict_ids = select(PriceObservation.id).where(PriceObservation.record_key.in_(select(keys.c.record_key)))
-    db.execute(update(ImportRunObservation).where(ImportRunObservation.run_id == run_id,
-               ImportRunObservation.observation_id.in_(conflict_ids)).values(conflicting_in_run=True))
-    return dict(duplicate_groups=groups, duplicate_excess_rows=excess, conflicting_record_keys=count)
+    if count:
+        db.execute(update(ImportRunObservation).where(ImportRunObservation.run_id == run_id,
+                   ImportRunObservation.observation_id.in_(conflict_ids)).values(conflicting_in_run=True))
+    # PostgreSQL SUM(bigint) returns NUMERIC (Decimal in psycopg). These
+    # counts must be JSON serializable for both run statistics and CLI output.
+    return dict(duplicate_groups=int(groups), duplicate_excess_rows=int(excess),
+                conflicting_record_keys=int(count))
 
 
-def import_bundle(factory, directory, batch_size=1000):
+def import_bundle(factory, directory, batch_size=1000, progress=None):
     require(1 <= batch_size <= 5000, 'Batch size must be 1..5000')
     root = Path(directory).resolve()
     manifest_path = root / 'manifest.json'
@@ -312,6 +317,8 @@ def import_bundle(factory, directory, batch_size=1000):
                     inserted, reused = inserted + added, reused + kept
                     observations.clear()
                     memberships.clear()
+                    if progress is not None:
+                        progress(inserted + reused)
             if observations:
                 db.flush()
                 added, kept = flush_batch(db, observations, memberships)
@@ -319,6 +326,12 @@ def import_bundle(factory, directory, batch_size=1000):
             require(dict(counts) == manifest['validation']['output_rows_by_source'], 'Manifest source reconciliation failed')
             require(dict(states) == manifest['validation']['price_checks_passed'], 'Price-check reconciliation failed')
             require(all(counts[s] == sources[s]['karnataka_records'] for s in sources), 'Source extraction reconciliation failed')
+            if db.bind.dialect.name == 'postgresql':
+                # A first bulk import can leave empty-table statistics in place.
+                # Refresh them before joins/grouping, otherwise PostgreSQL may
+                # repeatedly scan the entire run in a nested loop.
+                db.execute(text('ANALYZE price_observations'))
+                db.execute(text('ANALYZE market_import_rows'))
             total = db.scalar(select(func.count()).select_from(ImportRunObservation).where(ImportRunObservation.run_id == run_id))
             require(total == sum(counts.values()) == inserted + reused, 'Database row reconciliation failed')
             stats = dict(sources=dict(counts), price_units=dict(units), price_checks=dict(states), **duplicate_checks(db, run_id))
@@ -337,14 +350,15 @@ def import_bundle(factory, directory, batch_size=1000):
         raise
 
 
-def latest_observations():
+def latest_observations(*identity_conditions):
     """Latest successful appearance per source-scoped key; preserve ambiguous ties."""
     latest = (select(ImportRunObservation.observation_id,
                      func.dense_rank().over(partition_by=PriceObservation.record_key,
                          order_by=(MarketImportRun.finished_at.desc(), MarketImportRun.id.desc())).label('position'))
               .join(ImportRunObservation, ImportRunObservation.observation_id == PriceObservation.id)
               .join(MarketImportRun, MarketImportRun.id == ImportRunObservation.run_id)
-              .where(MarketImportRun.status == 'completed').select_from(PriceObservation).subquery())
+              .where(MarketImportRun.status == 'completed', *identity_conditions)
+              .select_from(PriceObservation).subquery())
     return select(PriceObservation).where(PriceObservation.id.in_(
         select(latest.c.observation_id).where(latest.c.position == 1)))
 

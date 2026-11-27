@@ -1,0 +1,229 @@
+KARNATAKA MARKET DATA: OPERATING AND RECOVERY GUIDE
+=================================================
+
+Purpose and scope
+-----------------
+The historical import, daily collector, query APIs and forecast evaluator form
+one backend pipeline. No frontend is involved. Prices are source reports, not
+transaction offers or guaranteed stock. Source-scoped IDs are retained; similarly
+named crops, markets, varieties or grades are not automatically merged.
+
+Run commands below from Backend using .venv/Scripts/python.exe on Windows (or
+activate that environment first). The configured application database is selected
+by DATABASE_URL in ignored Backend/.env. Do not point it at a shared production
+database during an acceptance drill. New operational artifact paths are required;
+the validation commands do not overwrite databases or reports.
+
+1. Prepare the application database
+-----------------------------------
+  python -m alembic upgrade head
+
+This includes migration 0004 for forecast evaluation storage. Production requires
+PostgreSQL/PostGIS. The development-only skip_postgis migration option remains
+available as documented in README.md. SQLite validation proves the application
+workflow, not PostgreSQL locks, performance or production deployment readiness.
+
+2. Import supplied historical data
+---------------------------------
+Use a complete standardized bundle, with manifest.json and all declared outputs:
+
+  python -m app.import_market_data ../processed/karnataka
+
+Expected successful output: status=completed, rows, inserted_versions,
+reused_versions, source counts, unit counts and duplicate/conflict counts.
+Re-run the EXACT same command to check repeat handling: status=skipped, linked
+to the completed run, with no new observation versions or source-row links.
+The importer still verifies every declared output hash for a skipped attempt.
+
+To reproduce the isolated full-data acceptance run instead:
+
+  python -m app.market_operations historical --database ../processed/operations/new-history.sqlite --bundle ../processed/karnataka --output ../audits/operations/new-historical-import.json
+
+This explicitly creates and migrates a NEW SQLite artifact, imports all historical
+records, repeats the import, compares table counts, checks foreign keys, and saves
+the result. It does not modify the configured application database. Progress means
+rows validated and staged; they are committed only when the final reconciliation
+and second checksum verification pass.
+
+If a bundle is unavailable, first follow MARKET_DATASET_TESTING.md. The live
+current-day endpoint is not a historical backfill source. Do not reconstruct
+missing history from today's prices.
+
+3. Configure and attempt a real daily update
+-------------------------------------------
+Obtain your personal API key from the official OGD account and resource API page:
+  https://www.data.gov.in/apis/9ef84268-d588-465a-a308-a864a43d0070
+
+Set MARKET_API_KEY locally in Backend/.env or the service secret environment.
+Do not paste it into chat, commands, reports or version control. See
+MARKET_COLLECTION.txt for the endpoint, provider settings and account setup.
+
+For the configured application database:
+  python -m app.collect_market_prices --once
+
+For an existing isolated acceptance database:
+  python -m app.market_operations live-update --database ../processed/operations/new-history.sqlite --output ../audits/operations/new-live-update.json
+
+The latter records a real provider attempt and before/after data counts. It does
+not substitute a fixture for missing credentials. If missing_api_key is returned,
+zero HTTP requests are sent, an unsuccessful attempt is logged, historical data
+is preserved, and live freshness has NOT been established. Configure the key and
+repeat using a new output report filename. If network execution is denied, grant
+the specific network approval requested by the execution environment.
+
+The collector downloads all pages to temporary storage before importing any.
+Only completed pagination with matching counts can update current prices.
+Repeated identical snapshots skip duplication. Reporting dates come from source
+arrival_date, not the collection date. A fetch today can still contain old reports.
+Missing units remain unknown and prevent compatible comparisons and forecasts.
+Never assume the entire feed is INR/quintal. Old/new/offline snapshot directories
+and live datagov_agmarknet identities are independent namespaces.
+
+4. Inspect logs and trace a price
+-------------------------------
+Use a database client with authorized read access. Stable IDs connect all evidence:
+
+  SELECT id,status,started_at,collected_at,finished_at,requests,retries,pages,
+         rows_fetched,reporting_date_min,reporting_date_max,import_run_id,error_code
+  FROM market_collection_runs ORDER BY id DESC;
+
+  SELECT id,status,started_at,finished_at,rows_seen,inserted_versions,
+         reused_versions,previous_run_id,error_type
+  FROM market_import_runs ORDER BY id DESC;
+
+  SELECT provider,last_successful_run_id,retry_not_before,lease_expires_at,next_due_at
+  FROM market_collection_state;
+
+  SELECT run_id,source_id,source_record_number,source_record_id,
+         source_file_sha256,source_payload_sha256,raw_record,
+         duplicate_in_run,conflicting_in_run
+  FROM market_import_rows WHERE observation_id = :observation_id;
+
+  SELECT id,record_key,version_hash,price_date,price_unit,min_price,max_price,
+         modal_price,price_checks_passed,quality_flags,standardized_record
+  FROM price_observations WHERE id = :observation_id;
+
+Bind :observation_id in your database client; do not substitute untrusted SQL.
+The API's latest/history responses provide observation_id and original-row
+provenance. Both historical and live source adapters reconstruct/check returned
+values. For historical CSVs, source_record_number starts at 2 for the first data
+record; it is a CSV record number, not necessarily a physical text line number
+when a quoted field spans lines. Verify against the named original CSV and its
+recorded checksum. Live provenance identifies the provider endpoint, snapshot
+hash, original API columns and logical staged record number. Raw HTTP byte layout
+is not retained; JSON numeric token values and canonical payload hashes are.
+
+5. Handle a failed update
+------------------------
+a. Read the stable error_code and last_successful_run_id. Do not delete prior
+   prices or run logs. A failed run is evidence, not a replacement price snapshot.
+b. missing_api_key/upstream_auth_failed: fix local credentials, then run --once.
+c. retry_deferred/retry_cooldown_active/rate_limited: respect retry_not_before.
+   Do not retry in a tight loop, remove cooldowns or rotate keys to evade limits.
+d. incomplete pagination/changing source/schema/count/precision errors: preserve
+   the last good data. Diagnose the provider contract; retry only after the cause
+   is understood or transient source behavior settles. Never import a partial page.
+e. collection_already_running: check the worker. An abandoned lease expires after
+   its configured run budget and timeout margin; a later worker can recover.
+   Do not clear another active worker's lease. A killed process can leave an
+   auditable running attempt with rolled-back uncommitted data.
+f. After a successful retry, confirm a new success pointer, reporting dates and
+   source row counts. A successful fetch does not make unknown units valid.
+
+The collector CLI exits 1 on failure. The acceptance live-update wrapper saves a
+report even for failure; inspect result.status and result.error_code. Failed
+collections preserve prices, directory data and the last good collection pointer.
+
+6. Handle a source correction
+----------------------------
+Import a genuinely changed source bundle or collect a changed provider snapshot.
+Same source/market/crop/variety/date/grade/origin/unit plus changed payload appends
+an immutable version. Queries select its latest successful appearance and retain
+all ambiguous versions if a run itself conflicts. Equal replayed bundles skip and
+cannot undo a newer correction. A genuinely new revision reverting a value can
+reuse an older version while adding new provenance. Source absence is not deletion.
+Identity-changing corrections create new keys; there is no unverified cross-key
+merge. Historical state is not reconstructed by filtering only MAX(observation_id).
+
+Reproduce controlled failure/correction tests in a SEPARATE new drill database:
+
+  python -m app.market_operations recovery-drill --database ../processed/operations/new-drill.sqlite --output ../audits/operations/new-drill.json
+
+These are clearly synthetic rows and HTTP MockTransport replies. The drill checks
+duplicate prevention, a historical validation failure after a staged row, directory
+rollback, correction selection, stale replay, explicit reversion, paginated update
+failure, recovery, reordering, unknown-unit exclusion and live-row traceability.
+It is not an authenticated live-provider fetch. Never use its prices as coverage.
+
+7. Produce current coverage and evaluate forecasts
+-------------------------------------------------
+On an imported isolated SQLite acceptance database:
+
+  python -m app.market_operations coverage --database ../processed/operations/new-history.sqlite --output-dir ../processed/operations/new-coverage --summary ../audits/operations/new-coverage-summary.json --original-data ../Datasets
+
+This appends a forecast evaluation to that database and writes:
+  markets.csv             Every imported market ID, names, dates, flags and support.
+  crops.csv               Every source crop ID, names, dates, flags and support.
+  series.csv              Every compatible series, monthly eligibility and reasons.
+  configured-crops.csv    Harvest crop labels and unapproved exact-label candidates.
+  forecast-evaluation.json Full versioned eligibility/model report.
+  traceability.json       Retained-row checks and original-CSV sample comparisons.
+
+The summary includes per-source counts and the paths to detailed files. Historical
+availability, latest comparable records, fresh support (7 days) and evaluated
+forecasts are separate. An older valid report is not substituted for a latest
+invalid report in freshness counts. Missing/unmatched catalog IDs are unsupported;
+there is no complete approved statewide market/crop universe to prove exhaustive
+coverage outside these source directories. Label candidates do not authorize
+harvest crop/variety/grade mapping or cross-source identity merging.
+
+If an export is interrupted AFTER forecast-evaluation.json and the CSV files have
+been saved, finish verification without repeating the archive assessment:
+
+  python -m app.market_operations coverage-finalize --database ../processed/operations/new-history.sqlite --output-dir ../processed/operations/new-coverage --summary ../audits/operations/recovered-summary.json --original-data ../Datasets
+
+The finalizer checks that the forecast run committed, the source watermark has
+not changed, and the CSV row counts reconcile with the saved assessment. It then
+verifies indexed trace samples against retained rows and original CSVs, and hashes
+all output files. If source data changed, generate a new coverage assessment.
+Existing identical trace evidence can be reused; differing evidence is rejected.
+
+Forecasts require compatible verified prices, monthly coverage, chronological
+model selection/backtesting, calibrated intervals and freshness gates. Read
+README.md for the exact policy. Unsupported series have reasons, not forecast
+prices. No forecast is offered merely because historical prices exist.
+
+Check the eight market/forecast API routes against the same isolated database:
+
+  python -m app.market_operations api-smoke --database ../processed/operations/new-history.sqlite --output ../audits/operations/new-api-smoke.json
+
+This issues in-process ASGI requests, checks original-row verification on returned
+prices, and records route response times. It checks backend integration; it does
+not contact the provider or benchmark a deployed HTTP server. Run coverage first
+so that forecast evaluation routes have a stored assessment to report.
+
+For the configured PostgreSQL application database, evaluate with:
+  python -m app.evaluate_forecasts --output ../audits/forecasts/new-app-evaluation.json
+
+Inspect GET /api/v1/market-data/forecasts/evaluations for eligibility and errors.
+GET /api/v1/market-data/forecasts exposes only supported current horizons.
+New successful imports, engine changes and month rollover require reevaluation.
+
+8. Schedule only after a real successful one-shot update
+-------------------------------------------------------
+Choose one managed scheduler: python -m app.collect_market_prices --schedule,
+or scripts/register-market-collection.ps1. See MARKET_COLLECTION.txt. No service
+or scheduled task is installed by these acceptance commands. Monitor failures,
+reporting date lag and missing units, not just whether a process exited normally.
+Run import/collection/evaluation outside web requests. Configure the operational
+account, secret access, restart policy and backups before production use.
+
+9. Validate changes
+------------------
+  python -m pytest -q
+
+Tests use real SQLite migrations, production import/collection/query code and
+explicit simulated failure cases. PostgreSQL concurrency and authenticated network
+behavior must be checked in the intended deployment and are not implied by mocks.
+Keep reports, hashes, run IDs and original source bundles with each operational
+assessment so that later corrections can be audited without rewriting history.

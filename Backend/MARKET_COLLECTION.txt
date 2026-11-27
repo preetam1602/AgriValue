@@ -1,6 +1,24 @@
 OFFICIAL KARNATAKA DAILY MARKET PRICE COLLECTION
 ==============================================
 
+Live extraction verified (25 November 2026, 15:01 UTC)
+----------------------------------------------------
+The configured personal key returned HTTP 200 with explicit User-Agent, Accept,
+Accept-Encoding: identity and Connection: close headers. Default httpx requests
+timed out waiting for response headers despite working DNS, TCP and TLS. The
+exact server-side reason and which individual header matters are not established.
+The collector now sends the working header combination.
+
+A read-only extraction with MARKET_PAGE_SIZE=1000 returned all 551 Karnataka rows
+in one response: 70 district/market pairs, 96 commodities, reporting date
+25/11/2026. Files are under processed/live-mandi/karnataka-20261125T150149Z
+with .jsonl, .csv and .summary.json extensions. No application database import or
+scheduler installation was performed. A preceding 100-row-page attempt detected
+snapshot_changed_during_pagination and was rejected; its partial JSONL is not a
+completed dataset. The 23 collector tests passed after the header change.
+The earlier connectivity findings below are historical and superseded by this
+successful extraction; this does not verify every future provider response.
+
 Source verification (24 November 2026)
 ------------------------------------
 The Government of India's OGD catalog identifies "Current daily price of various

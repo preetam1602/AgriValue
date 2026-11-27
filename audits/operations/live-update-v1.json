@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-11-25T12:15:21.035288+00:00",
+  "mode": "real_provider_attempt",
+  "result": {
+    "collection_run_id": 1,
+    "import_run_id": 3,
+    "status": "failed",
+    "error_code": "missing_api_key"
+  },
+  "before": {
+    "markets": 519,
+    "commodities": 386,
+    "varieties": 909,
+    "price_observations": 708964,
+    "market_import_rows": 708964
+  },
+  "after": {
+    "markets": 519,
+    "commodities": 386,
+    "varieties": 909,
+    "price_observations": 708964,
+    "market_import_rows": 708964
+  },
+  "historical_data_preserved": true
+}

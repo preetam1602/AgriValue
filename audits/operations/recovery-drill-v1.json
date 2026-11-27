@@ -1,0 +1,260 @@
+{
+  "generated_at": "2026-11-25T11:59:56.985468+00:00",
+  "evidence_type": "controlled synthetic replay; not a live provider fetch",
+  "database": "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\processed\\operations\\recovery-drill-v1.sqlite",
+  "historical": {
+    "initial": {
+      "run_id": 1,
+      "status": "completed",
+      "rows": 3,
+      "inserted_versions": 3,
+      "reused_versions": 0,
+      "sources": {
+        "old": 1,
+        "new": 1,
+        "snapshot": 1
+      },
+      "price_units": {
+        "INR/quintal": 2,
+        "(unknown)": 1
+      },
+      "price_checks": {
+        "false": 3
+      },
+      "duplicate_groups": 0,
+      "duplicate_excess_rows": 0,
+      "conflicting_record_keys": 0
+    },
+    "repeated": {
+      "run_id": 2,
+      "status": "skipped",
+      "previous_run_id": 1
+    },
+    "recovered": {
+      "run_id": 4,
+      "status": "completed",
+      "rows": 3,
+      "inserted_versions": 1,
+      "reused_versions": 2,
+      "sources": {
+        "old": 1,
+        "new": 1,
+        "snapshot": 1
+      },
+      "price_units": {
+        "INR/quintal": 2,
+        "(unknown)": 1
+      },
+      "price_checks": {
+        "true": 1,
+        "false": 2
+      },
+      "duplicate_groups": 0,
+      "duplicate_excess_rows": 0,
+      "conflicting_record_keys": 0
+    },
+    "replayed_older_bundle": {
+      "run_id": 5,
+      "status": "skipped",
+      "previous_run_id": 1
+    },
+    "explicit_reversion": {
+      "run_id": 6,
+      "status": "completed",
+      "rows": 3,
+      "inserted_versions": 0,
+      "reused_versions": 3,
+      "sources": {
+        "old": 1,
+        "new": 1,
+        "snapshot": 1
+      },
+      "price_units": {
+        "INR/quintal": 2,
+        "(unknown)": 1
+      },
+      "price_checks": {
+        "false": 3
+      },
+      "duplicate_groups": 0,
+      "duplicate_excess_rows": 0,
+      "conflicting_record_keys": 0
+    },
+    "original": {
+      "observation_id": "d851624af007d67e93a2f7561b608602fa43de3143d92fe2ce42759257fa6e8e",
+      "modal_price": "20.00000000"
+    },
+    "corrected": {
+      "observation_id": "cd03673689ee6a3a6c06d8e3390caf8b1fb02dbe181203b192952bbdf9578682",
+      "modal_price": "22.00000000"
+    },
+    "late_failure_rolled_back": true
+  },
+  "fresh_updates": {
+    "initial": {
+      "collection_run_id": 1,
+      "import_run_id": 7,
+      "status": "completed",
+      "requested_offsets": [
+        0,
+        1
+      ]
+    },
+    "repeated": {
+      "collection_run_id": 2,
+      "import_run_id": 8,
+      "status": "skipped",
+      "requested_offsets": [
+        0,
+        1
+      ]
+    },
+    "correction": {
+      "collection_run_id": 3,
+      "import_run_id": 9,
+      "status": "completed",
+      "requested_offsets": [
+        0,
+        1
+      ]
+    },
+    "failed": {
+      "collection_run_id": 4,
+      "import_run_id": 10,
+      "status": "failed",
+      "error_code": "upstream_retries_exhausted",
+      "requested_offsets": [
+        0,
+        1,
+        1
+      ]
+    },
+    "recovered": {
+      "collection_run_id": 5,
+      "import_run_id": 11,
+      "status": "completed",
+      "requested_offsets": [
+        0,
+        1
+      ]
+    },
+    "reordered": {
+      "collection_run_id": 6,
+      "import_run_id": 12,
+      "status": "completed",
+      "requested_offsets": [
+        0,
+        1
+      ]
+    },
+    "last_good_pointer_preserved_on_failure": true,
+    "traceability_verified": true,
+    "unknown_units_excluded": true
+  },
+  "import_attempts": [
+    {
+      "id": 1,
+      "status": "completed",
+      "inserted_versions": 3,
+      "reused_versions": 0,
+      "previous_run_id": null,
+      "error_type": null
+    },
+    {
+      "id": 2,
+      "status": "skipped",
+      "inserted_versions": 0,
+      "reused_versions": 0,
+      "previous_run_id": 1,
+      "error_type": null
+    },
+    {
+      "id": 3,
+      "status": "failed",
+      "inserted_versions": 0,
+      "reused_versions": 0,
+      "previous_run_id": null,
+      "error_type": "ValueError"
+    },
+    {
+      "id": 4,
+      "status": "completed",
+      "inserted_versions": 1,
+      "reused_versions": 2,
+      "previous_run_id": null,
+      "error_type": null
+    },
+    {
+      "id": 5,
+      "status": "skipped",
+      "inserted_versions": 0,
+      "reused_versions": 0,
+      "previous_run_id": 1,
+      "error_type": null
+    },
+    {
+      "id": 6,
+      "status": "completed",
+      "inserted_versions": 0,
+      "reused_versions": 3,
+      "previous_run_id": null,
+      "error_type": null
+    },
+    {
+      "id": 7,
+      "status": "completed",
+      "inserted_versions": 2,
+      "reused_versions": 0,
+      "previous_run_id": null,
+      "error_type": null
+    },
+    {
+      "id": 8,
+      "status": "skipped",
+      "inserted_versions": 0,
+      "reused_versions": 0,
+      "previous_run_id": 7,
+      "error_type": null
+    },
+    {
+      "id": 9,
+      "status": "completed",
+      "inserted_versions": 1,
+      "reused_versions": 1,
+      "previous_run_id": null,
+      "error_type": null
+    },
+    {
+      "id": 10,
+      "status": "failed",
+      "inserted_versions": 0,
+      "reused_versions": 0,
+      "previous_run_id": null,
+      "error_type": "CollectionError"
+    },
+    {
+      "id": 11,
+      "status": "completed",
+      "inserted_versions": 1,
+      "reused_versions": 1,
+      "previous_run_id": null,
+      "error_type": null
+    },
+    {
+      "id": 12,
+      "status": "completed",
+      "inserted_versions": 0,
+      "reused_versions": 2,
+      "previous_run_id": null,
+      "error_type": null
+    }
+  ],
+  "checks_passed": true,
+  "final_counts": {
+    "markets": 5,
+    "commodities": 4,
+    "varieties": 4,
+    "price_observations": 8,
+    "market_import_rows": 17
+  }
+}

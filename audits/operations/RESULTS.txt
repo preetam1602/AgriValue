@@ -1,0 +1,132 @@
+KARNATAKA PIPELINE ACCEPTANCE RESULTS - 25 NOVEMBER 2026
+=====================================================
+
+Outcome
+-------
+Historical import, duplicate prevention, controlled correction/recovery drills,
+original-row traceability and the eight backend query routes passed. The initial
+daily update stopped before HTTP because MARKET_API_KEY was absent. After the key
+was configured, a retry with a 60-second timeout and three attempts also failed
+without downloading records. An authenticated fresh-price update is still unverified.
+
+The run used a new isolated SQLite database:
+  processed/operations/karnataka-history-v1.sqlite
+The configured PostgreSQL application database was not changed. PostgreSQL
+locking, concurrency and production performance remain unverified.
+
+Historical evidence
+-------------------
+Imported 708,964 immutable observations and 708,964 original-row lineage links:
+  old source       603,696 rows   2021-01-01 through 2025-10-26
+  new source       104,694 rows   2025-10-27 through 2026-05-31
+  offline snapshot     574 rows   2026-11-21
+
+Directories contain 519 market IDs, 386 crop IDs and 909 variety IDs. These are
+source-scoped identities; they are not counts of unique physical markets or a
+complete statewide crop/market register.
+
+Import run 1 completed. Exact repeat run 2 was skipped and linked to run 1.
+All five reference/observation/lineage table counts remained unchanged. There
+were zero foreign-key errors, zero conflicting keys and zero duplicate groups
+in this supplied bundle. All declared output hashes and all retained original-
+to-canonical row mappings were validated by the importer.
+
+Units remain separate: 701,219 INR/quintal, 6,070 INR/number, 1,018 INR/unit,
+83 INR/bundle, and 574 unknown. No cross-unit conversion was assumed.
+
+Real update evidence
+--------------------
+Collection run 1 / import attempt 3 failed with missing_api_key. It made zero
+HTTP requests and did not change any historical reference, observation or
+lineage count. No successful live collection pointer exists in this database.
+See live-update-v1.json for that initial attempt.
+
+Later retry: the key loaded successfully from .env. Collection run 2 / import
+attempt 4 used MARKET_TIMEOUT_SECONDS=60 and MARKET_MAX_ATTEMPTS=3. All three
+requests exhausted retries with upstream_retries_exhausted; zero pages and zero
+records were downloaded. Historical data remained unchanged. See
+live-retry-60s-v1.json. Key validity remains unverified because no usable API
+response was received. The longer timeout settings remain saved locally.
+
+Controlled correction and recovery evidence
+------------------------------------------
+recovery-drill-v1.json and processed/operations/recovery-drill-v1.sqlite contain
+SYNTHETIC evidence in a separate database; these prices are not in coverage.
+
+Verified: exact-repeat imports/collections create no duplicate versions; a source
+correction appends a version; validation failure after a staged historical row
+rolls back prices and renamed directory metadata; corrected data can be retried;
+replaying an older known bundle cannot undo a correction; a genuinely new source
+revision reverting a value reuses the original version. A second-page HTTP failure
+preserved prior prices and the last successful collection pointer. A subsequent
+successful update recovered, and reordering reused observation versions. Unknown
+units stayed ineligible, with live-row traceability verified.
+
+Coverage and unsupported records
+--------------------------------
+Comparable latest prices exist for 160 of 519 market IDs and 138 of 386 crop IDs.
+Thus 359 market IDs and 248 crop IDs have no comparable latest series in this
+archive. Historical raw observations remain browsable with their flags.
+
+No imported series has a supported fresh price within seven days of assessment.
+All 519 market IDs and all 386 crop IDs lack supported fresh coverage. The recent
+offline snapshot has unknown units; the compatible graded source ends in May.
+This describes the imported archive, not the unqueried live provider's holdings.
+
+All 10,297 forecast series are unsupported: 6,150 have unknown grades, 574 have
+unknown units, and all fail sufficient usable monthly history. The graded newer
+data has at most eight usable monthly observations. There are zero eligible
+backtests and zero published forecasts. Forecast errors/interval performance
+cannot be scored for this dataset. Eligibility flags can overlap.
+
+Configured harvest crops also lack an approved source crop/variety/grade crosswalk.
+Exact label candidates in configured-crops.csv are informational, not an approved
+mapping. No unsupported market or crop outside the supplied source directories
+can be exhaustively enumerated without an approved statewide reference universe.
+
+Detailed named lists, IDs, dates, grades, units and reasons:
+  processed/operations/karnataka-coverage-v1/markets.csv
+  processed/operations/karnataka-coverage-v1/crops.csv
+  processed/operations/karnataka-coverage-v1/series.csv
+  processed/operations/karnataka-coverage-v1/configured-crops.csv
+  processed/operations/karnataka-coverage-v1/forecast-evaluation.json
+
+Filter latest_supported_series=0 for unsupported latest market/crop coverage,
+fresh_supported_series=0 for unsupported fresh coverage, and forecast_supported
+=False in series.csv for unsupported forecasting series. The full coverage
+summary, input fingerprint and output SHA-256 hashes are in coverage-summary-v1.json.
+
+Traceability and recovery of exports
+-----------------------------------
+Nine stored observations were reconstructed from retained original rows, then
+matched against nine records read directly from the original vendor CSV files.
+All nine matched. The complete original multi-gigabyte vendor files were not
+rehashed in this run; their declared hashes remain in provenance. See the local
+traceability.json for raw columns, source paths, hashes, run IDs and record numbers.
+
+The archive assessment and CSVs committed before a slow final trace query was
+interrupted. coverage-finalize completed the saved assessment after checking
+the unchanged import watermark and export counts. Indexed lineage seeks removed
+the need to scan the archive for nine trace samples. No source prices changed.
+
+Backend verification and limitations
+-----------------------------------
+api-smoke-v1.json records eight HTTP-200 in-process ASGI route checks against the
+full imported database; returned prices passed original-row verification. It is
+not an authenticated provider fetch or a deployed web-server benchmark. Its broad
+market-list and comparison checks were slow (about 57 and 98 seconds); scoped
+price/history/variety checks were below 0.1 seconds on that run. Query scopes were
+then adjusted to use existing market/crop indexes, with corrections preserved.
+api-smoke-v2.json records the repeat after query changes: all eight routes passed,
+and comparison fell to about 1.8 seconds. The broad market list still took about
+41 seconds and needs further performance work before a production latency claim.
+These are local smoke timings, not a deployed performance guarantee.
+
+Regression tests cover imports, collection, source corrections, query scoping,
+live-source reconstruction, coverage and export recovery. The frontend is unchanged.
+Final validation: python -m pytest -q completed with 94 passed. All six coverage
+output hashes were independently rechecked after finalization.
+
+Operating commands and recovery steps: Backend/MARKET_OPERATIONS.txt
+Credential, retry and scheduler details: Backend/MARKET_COLLECTION.txt
+No scheduler or background service was installed.

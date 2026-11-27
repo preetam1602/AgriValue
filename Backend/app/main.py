@@ -6,11 +6,15 @@ from .accounts import router as accounts
 from .config import settings
 from .records import router as records
 from .location import router as location
+from .market_queries import router as market_queries
+from .forecasts import router as forecasts
 
 app = FastAPI(title='AgriValue — Step 1', version='0.1.0')
 app.include_router(accounts, prefix='/api/v1', tags=['Accounts'])
 app.include_router(records, prefix='/api/v1', tags=['Farms, harvests and residues'])
 app.include_router(location, prefix='/api/v1', tags=['Location'])
+app.include_router(market_queries, prefix='/api/v1', tags=['Market data'])
+app.include_router(forecasts, prefix='/api/v1', tags=['Forecasts'])
 
 MESSAGES = {
     'LOCATION_UNAVAILABLE': ('Address lookup is unavailable. Enter the district and village manually.', 'ವಿಳಾಸ ಹುಡುಕಾಟ ಲಭ್ಯವಿಲ್ಲ. ಜಿಲ್ಲೆ ಮತ್ತು ಗ್ರಾಮವನ್ನು ನಮೂದಿಸಿ.'),
