@@ -1,0 +1,22 @@
+{
+  "verified": true,
+  "backend_tests_passed": 196,
+  "backend_test_seconds": 185.49,
+  "focused_calculator_tests_passed": 21,
+  "forecast_engine_unchanged": true,
+  "synthetic_evidence_only": true,
+  "operational_values_seeded": 0,
+  "live_migrations_applied": false,
+  "new_dependencies": 0,
+  "ui_changes": false,
+  "publication_gates_changed": false,
+  "ranking_basis": "estimated_net_return",
+  "profit_probability_estimated": false,
+  "file_sha256": {
+    "Backend/app/crop_calculator.py": "0bdf1629d600074751ba2939befb5d20dd6c25009b6ad3898a6d77af6f6d6b54",
+    "Backend/app/main.py": "668ed244bb6bfb008815c47ae2975584b963e0d97d0aca822bb5f883f9fd9280",
+    "Backend/tests/test_crop_calculator.py": "fb639538c0da8d0b8ee24bc9a37700d8b48b45c403f591e6d0faf8f32a0b2876",
+    "Backend/CROP_CALCULATOR.txt": "f8af965a6d9ddb35b1a350e383bd23971e1e1f92c47a2f538e322c2481e6ae61",
+    "audits/crop-calculator/SYNTHETIC_EXAMPLE.json": "dc2d3745d5ac0a683ec6dc928d40baa2b155ac6ccfadb8d47ac03cedfda45f5f"
+  }
+}

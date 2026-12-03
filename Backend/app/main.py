@@ -8,6 +8,8 @@ from .records import router as records
 from .location import router as location
 from .market_queries import router as market_queries
 from .forecasts import router as forecasts
+from .recommendation_inputs import router as recommendation_inputs
+from .crop_calculator import router as crop_calculator
 
 app = FastAPI(title='AgriValue — Step 1', version='0.1.0')
 app.include_router(accounts, prefix='/api/v1', tags=['Accounts'])
@@ -15,8 +17,12 @@ app.include_router(records, prefix='/api/v1', tags=['Farms, harvests and residue
 app.include_router(location, prefix='/api/v1', tags=['Location'])
 app.include_router(market_queries, prefix='/api/v1', tags=['Market data'])
 app.include_router(forecasts, prefix='/api/v1', tags=['Forecasts'])
+app.include_router(recommendation_inputs, prefix='/api/v1', tags=['Recommendation inputs'])
+app.include_router(crop_calculator, prefix='/api/v1', tags=['Crop calculations'])
 
 MESSAGES = {
+    'HARVEST_HAS_COMPARISON_HISTORY': ('This harvest has saved comparison inputs or results. Keep it to preserve their history.', 'ಈ ಕೊಯ್ಲಿನ ಹೋಲಿಕೆ ಮಾಹಿತಿ ಉಳಿಸಲಾಗಿದೆ. ಇತಿಹಾಸವನ್ನು ಉಳಿಸಲು ಈ ದಾಖಲೆಯನ್ನು ಇರಿಸಿಕೊಳ್ಳಿ.'),
+    'CALCULATION_STALE': ('Inputs or market data changed. Run the calculation again.', 'ಮಾಹಿತಿ ಬದಲಾಗಿದೆ. ಲೆಕ್ಕಾಚಾರವನ್ನು ಮತ್ತೆ ಮಾಡಿ.'),
     'CURSOR_INVALID': ('This page link is invalid or expired. Reload the list.', 'ಈ ಪುಟದ ಲಿಂಕ್ ಅಮಾನ್ಯವಾಗಿದೆ. ಪಟ್ಟಿಯನ್ನು ಮತ್ತೆ ಲೋಡ್ ಮಾಡಿ.'),
     'CURSOR_STALE': ('Market data changed. Reload reports to start again.', 'ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ ಬದಲಾಗಿದೆ. ವರದಿಗಳನ್ನು ಮತ್ತೆ ಲೋಡ್ ಮಾಡಿ.'),
     'PAGINATION_UNAVAILABLE': ('Market pagination is not initialized. Complete the database migrations.', 'ಮಾರುಕಟ್ಟೆ ಪುಟಗಳು ಸಿದ್ಧವಾಗಿಲ್ಲ. ಡೇಟಾಬೇಸ್ ವಲಸೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.'),

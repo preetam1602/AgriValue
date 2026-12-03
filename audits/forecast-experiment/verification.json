@@ -1,0 +1,14 @@
+{
+  "verified": true,
+  "report_sha256": "bdef92d93a76344911fd3e570c397cd7728307d0bc699df17a227e6fcfbcb395",
+  "input_hashes_verified": 18,
+  "output_hashes_verified": 5,
+  "pipeline_and_experiment_tests_passed": 27,
+  "existing_backend_forecast_tests_passed": 11,
+  "synthetic_test_results_not_research_data": true,
+  "production_engine_unchanged": true,
+  "eligible_series": 0,
+  "compared_series": 0,
+  "future_forecasts": 0,
+  "intervals": 0
+}

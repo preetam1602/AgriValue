@@ -1,0 +1,44 @@
+{
+  "version": "one-month-adaptation-v1",
+  "horizon_months": 1,
+  "lags": [
+    1,
+    2,
+    3,
+    12
+  ],
+  "validation_months": 12,
+  "test_months": 12,
+  "seed": 1729,
+  "ann": {
+    "hidden_units": [
+      12,
+      24
+    ],
+    "alpha": 0.05,
+    "max_iter": 300,
+    "max_fun": 15000,
+    "tol": 0.0001
+  },
+  "svr": {
+    "C": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "gamma": "scale",
+    "epsilon": 0.1,
+    "tol": 0.001,
+    "max_iter": 10000
+  },
+  "elm": {
+    "hidden_units": [
+      10,
+      25,
+      50
+    ],
+    "activation": "tanh",
+    "weight_distribution": "uniform[-1,1]",
+    "pinv_rcond": 1e-12
+  }
+}

@@ -1,0 +1,128 @@
+KARNATAKA CROP DATA AUDIT AND RESEARCH PREPARATION
+3 December 2026. No model training or recommendation logic.
+
+Result
+The observed archive contains 709,515 records in 10,848 source-specific series.
+There are 6,461 valid monthly candidate targets, linked to 93,436 contributing
+daily observations. ZERO series passes the existing data-history eligibility
+policy, so eligible_research_series.csv correctly contains its header only.
+Monthly candidates are diagnostic data, not an approved training dataset.
+
+Source       Rows       Series   Reporting dates             Max usable months
+old          603,696     6,150   2021-01-01 to 2025-10-26             0
+new          104,694     3,573   2025-10-27 to 2026-05-31             8
+snapshot         574       574   2026-11-21                          0
+local download   551       551   2026-11-25                          0
+The local download has its own hash-scoped audit namespace, not an approved
+application provider/market identity. This table does not join sources.
+
+Data inventory and verification
+- All three raw price CSVs found under Datasets match the existing standardised
+  bundle's input manifest. Codebooks and reference PDFs are also hash checked;
+  MSP/e-NAM PDFs are not additional transactional price histories.
+- Existing verify_karnataka.py checked all 708,964 historical canonical rows,
+  raw-row lineage/numeric preservation, directory references and all 11 bundle
+  output hashes. Source, commodity, market and quality totals were reconciled.
+- The completed local JSONL contains 551 rows, matching expected_total and its
+  CSV. CSV BOM and Windows line endings are handled explicitly. Its canonical
+  collector digest is b38e8d2c9f2361c3a9eb50e13d62ef3e6e899fd92436b5274599497c655c3e10;
+  its byte-level SHA-256 differs and is retained separately in report.json.
+  Local completion/checksums do not prove an authenticated successful application
+  import or publisher accuracy. No provenance from a failed API attempt is assumed.
+- The separate 100-row local JSONL has no completion marker; it is inventoried
+  but excluded. It is not added to the total or treated as an independent source.
+- Existing processed research/evaluation/operations artifacts are derivatives,
+  not additional independent observations. Recovery/correction drill data is not
+  mixed into research. The application DB and network provider were not queried.
+- All 33 selected input files were hashed before and after processing unchanged.
+  Raw all-state row counts are anchored to the unchanged prior audit bytes; this
+  run did not reparse all 26,519,684 all-state CSV rows.
+- Independent verify_forecast_coverage.py passed: matrix/source totals, unique
+  identities/targets, eligible subset, 7 output hashes and 93,436 contributor
+  memberships reconcile. The report itself is separately hashed in verification.json.
+
+Why research eligibility fails
+- All 10,848 series lack the required usable history under current policy.
+  Existing history gates require >=36 usable calendar-span months, <=20% missing,
+  and known grade/variety/unit. Backtest and calibration readiness are additional
+  future gates, not evaluated here.
+- All 603,696 old-source rows lack grade; 6,150 series therefore have zero usable
+  months. The maximum reported-month count for one old series is 35, distinct
+  from the archive's much longer overall date span. Origin is not substituted.
+- The 3,573 new-source series have at most eight usable months. Do not concatenate
+  them with old-source rows to create an apparent continuous graded series.
+- The 574 November snapshot and 551 local download records lack price units:
+  1,125 unknown-unit series. Currency/denominator is not inferred from similar
+  names, min/max/modal fields, codebooks for another source or API branding.
+- Series flags overlap: 10,848 insufficient history; 9,229 too many missing months;
+  6,150 unknown grade; 1,125 unknown unit. Missing fraction is 1 when no usable
+  months exist, so these counts must not be added to count distinct series.
+- Row exclusion counts also overlap: unknown grade 603,696; unknown unit 1,125;
+  failed price/source checks 2,568; unverified local download provenance 551.
+  Existing quality flags are retained, including 114 price-order violations,
+  missing price fields, nonpositive minima and codebook unit disagreements.
+
+Crop coverage and unresolved mappings
+482 crop IDs and 589 market IDs are SOURCE-SCOPED identities, not counts of real
+Karnataka crops or markets. The matrix retains variety, grade, unit and origin
+separately and includes original labels and districts.
+
+There is no verified statewide inventory of crops grown in Karnataka, so a
+complete list of missing grown crops cannot truthfully be produced. Traded
+commodity labels and the ten development crop choices do not establish one.
+configured_crop_gaps.csv identifies exact-label candidates only. Seven configured
+choices have no exact normalized label: Ragi, Paddy, Jowar, Bajra, Red gram,
+Green gram and Sugarcane. This is NOT proof that those crops are absent.
+For example, Ragi (Finger Millet)/Ragi(Finger Millet) exist as three separate
+source directory entries. Their relationship to the configured Ragi choice and
+its varieties/grades is unresolved, not automatically approved.
+
+Maize, Groundnut and Sunflower have exact-label candidates, but none is an
+approved farmer crop/variety/grade mapping. There are 350 multi-ID label candidate
+groups (134 commodity, 216 market) for review. Their names do not authorize merging.
+Existing bundle crosswalk candidates remain available in the hashed inputs;
+the new export adds exact-name candidates across the local download namespace.
+
+Aggregation, missing data and IEEE distinction
+ForecastingScope/DATA_PREPARATION_RULES.txt defines the reproducible protocol.
+It reuses MonthlySeries.add/finish: completed-month median of valid, compatible,
+unambiguous daily modal prices; at least five reporting days per month. No arrival
+weighting, price imputation, zero fill, date compression or source pooling occurs.
+Monthly lineage points to original observation IDs/file hashes/record numbers.
+Unknown and excluded records remain in their original immutable archives.
+
+The matrix lists internal calendar gap intervals, observed-month gaps, usable-month
+gaps and unobserved tail months separately. No trading calendar is assumed.
+The earlier historical audit's 173-day June-November gap is not repaired by the
+two one-day November snapshots. Freshness is reported, not inferred from collection.
+
+The supplied IEEE Access 2020 paper motivates horizon-aware selection; it does
+not establish this project's median target or missing-data policy. No tsFeatures,
+ANN/SVR/ELM, MRMR, RF/SVM selector or historical winning-model labels were computed.
+Its China results and parameters cannot establish Karnataka suitability. A history
+gate pass would still not prove enough independent local tasks for meta-learning.
+
+Exact outstanding inputs
+- Verified Karnataka grown-crop catalogue with provenance, then explicit missing
+  crop coverage against it; approved farmer/source crop-variety-grade mappings.
+- Old-source grade evidence; observed units/currency and provenance for the two
+  recent snapshots; longer compatible graded/unit-known monthly histories.
+- Each series' exact missing dates/months, unknown identity fields, usable counts
+  and failure reasons are in coverage_matrix.csv and series_missing_inputs.csv.
+- Historical publication-time vintages and successful import appearances are
+  absent from these source files. Do not claim decision-time replay, correction
+  ordering or current production winners from this audit.
+- Paper feature-list/count clarification and reproducible lag, preprocessing,
+  missing-data and grouped/chronological split protocol, before reproducing it.
+No crop-specific costs, loss assumptions or recommendation parameters are added.
+
+Artifacts and checks
+Run directory: audits/forecast-coverage/karnataka-20261203-v1/
+Main matrix: coverage_matrix.csv; metadata/checksums/completion: report.json.
+Other CSV/lineage outputs are described in DATA_PREPARATION_RULES.txt.
+Independent verification: audits/forecast-coverage/verification.json.
+Tests: python -m unittest discover -s scripts -p "test_*.py" — 19 passed.
+Includes medians, thin/incomplete months, unknown fields, ambiguous days, history
+boundary, calendar gaps, BOM/LF download verification and count mismatch rejection.
+git diff --check passed. Backend/frontend suites were not rerun: application code
+was untouched. Originals, application data/schema and existing artifacts unchanged.

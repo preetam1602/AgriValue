@@ -271,6 +271,11 @@ def update_harvest(harvest_id: int, body: HarvestInput, user=Depends(current_use
 @router.delete('/harvests/{harvest_id}', status_code=204)
 def delete_harvest(harvest_id: int, user=Depends(current_user), db=Depends(session)):
     harvest = accessible_harvest(db, user, harvest_id, True)
+    from .recommendation_inputs import RecommendationInputSnapshot
+    from .crop_calculator import CropCalculationRun
+    if (db.scalar(select(RecommendationInputSnapshot.id).where(RecommendationInputSnapshot.harvest_id==harvest.id).limit(1)) is not None or
+        db.scalar(select(CropCalculationRun.id).where(CropCalculationRun.harvest_id==harvest.id).limit(1)) is not None):
+        fail('HARVEST_HAS_COMPARISON_HISTORY',409)
     try:
         residue_ids = db.scalars(select(Residue.id).where(Residue.harvest_id == harvest_id)).all()
         db.execute(delete(Residue).where(Residue.harvest_id == harvest_id))

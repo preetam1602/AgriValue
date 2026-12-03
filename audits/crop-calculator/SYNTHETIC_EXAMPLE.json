@@ -1,0 +1,663 @@
+{
+  "synthetic_only": true,
+  "not_operational_defaults": true,
+  "as_of": "2026-12-03",
+  "farm": {
+    "storage_capacity_qtl": "30",
+    "vehicle_capacity_qtl": "10"
+  },
+  "harvest": {
+    "quantity_qtl": "20",
+    "latest_sale_date": "2027-03-03",
+    "cash_needed": null,
+    "cash_needed_by": null
+  },
+  "available_cash_INR": "1000",
+  "candidates": [
+    {
+      "inputs": {
+        "source_id": "synthetic-source",
+        "market_id": "synthetic-market",
+        "storage_months": 0,
+        "quantity_qtl": null,
+        "distance_basis": "road_quote",
+        "values": {
+          "storage_suitable": null,
+          "storage_conditions": null,
+          "storage_limit": null,
+          "available_storage": null,
+          "loss_rate": null,
+          "storage_rate": null,
+          "storage_handling": null,
+          "distance": {
+            "value": "5",
+            "unit": "km",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "transport_rate": {
+            "value": "2",
+            "unit": "INR/vehicle-km",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "vehicle_capacity": null,
+          "commission": {
+            "value": "2",
+            "unit": "percent/revenue",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "market_fee": {
+            "value": "1",
+            "unit": "percent/revenue",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "labour": {
+            "value": "3",
+            "unit": "INR/qtl",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "payment_delay": {
+            "value": 0,
+            "unit": "day",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "waiting_applicable": null,
+          "waiting_rate": null
+        }
+      },
+      "terms": {
+        "snapshot_id": 1,
+        "expense_dates": {
+          "transport": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "commission": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "market_fee": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "labour": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "storage": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "storage_handling": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "payment_finance": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          }
+        },
+        "payment_finance_applicable": null,
+        "payment_finance_cost": null
+      },
+      "synthetic_price": "100"
+    },
+    {
+      "inputs": {
+        "source_id": "synthetic-source",
+        "market_id": "synthetic-market",
+        "storage_months": 1,
+        "quantity_qtl": null,
+        "distance_basis": "road_quote",
+        "values": {
+          "storage_suitable": {
+            "value": true,
+            "unit": "boolean",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "storage_conditions": {
+            "value": "Synthetic dry-store conditions",
+            "unit": "description",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "storage_limit": {
+            "value": 3,
+            "unit": "month",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "available_storage": {
+            "value": "25",
+            "unit": "qtl",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "loss_rate": {
+            "value": "10",
+            "unit": "percent/month",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "storage_rate": {
+            "value": "4",
+            "unit": "INR/qtl/month",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "storage_handling": {
+            "value": "7",
+            "unit": "INR/lot",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "distance": {
+            "value": "5",
+            "unit": "km",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "transport_rate": {
+            "value": "2",
+            "unit": "INR/vehicle-km",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "vehicle_capacity": null,
+          "commission": {
+            "value": "2",
+            "unit": "percent/revenue",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "market_fee": {
+            "value": "1",
+            "unit": "percent/revenue",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "labour": {
+            "value": "3",
+            "unit": "INR/qtl",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "payment_delay": {
+            "value": 0,
+            "unit": "day",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "waiting_applicable": {
+            "value": true,
+            "unit": "boolean",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "waiting_rate": {
+            "value": "1",
+            "unit": "percent/month",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          }
+        }
+      },
+      "terms": {
+        "snapshot_id": 2,
+        "expense_dates": {
+          "transport": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "commission": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "market_fee": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "labour": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "storage": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "storage_handling": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          },
+          "payment_finance": {
+            "value": "2026-12-03",
+            "unit": "date",
+            "evidence": {
+              "kind": "farmer_input",
+              "source": "Synthetic farmer quote, not a tariff",
+              "effective_from": "2026-12-02",
+              "effective_to": "2027-06-21",
+              "verified_by": null,
+              "verified_on": null
+            }
+          }
+        },
+        "payment_finance_applicable": null,
+        "payment_finance_cost": null
+      },
+      "synthetic_price": "120"
+    }
+  ],
+  "result": {
+    "options": [
+      {
+        "snapshot_id": 1,
+        "source_id": "synthetic-source",
+        "market_id": "synthetic-market",
+        "storage_months": 0,
+        "sale_date": "2026-12-03",
+        "payment_date": "2026-12-03",
+        "status": "feasible",
+        "reasons": {},
+        "provenance": {
+          "fixture": "synthetic validated-adapter input"
+        },
+        "assumptions": [
+          "Full harvest lot; alternatives are mutually exclusive.",
+          "INR/quintal prices; loss is the declared FSD linear monthly loss.",
+          "Date-level cash netting; intraday credit availability is not assessed.",
+          "Waiting cost is FSD opportunity cost, not an assumed cash interest bill."
+        ],
+        "quantity_qtl": "20",
+        "saleable_quantity_qtl": "20",
+        "price_per_qtl": "100",
+        "trips": 2,
+        "revenue": "2000.00",
+        "costs": {
+          "transport": "40.00",
+          "commission": "40.00",
+          "market_fee": "20.00",
+          "labour": "60.00",
+          "storage": "0.00",
+          "storage_handling": "0.00",
+          "payment_finance": "0.00"
+        },
+        "waiting_opportunity_cost": "0.00",
+        "waiting_base": null,
+        "net_cash_return": "1840.00",
+        "net_return": "1840.00",
+        "minimum_initial_cash_required": "0",
+        "cash_events": [
+          {
+            "date": "2026-12-03",
+            "amount": "-60.00",
+            "kind": "labour"
+          },
+          {
+            "date": "2026-12-03",
+            "amount": "-40.00",
+            "kind": "commission"
+          },
+          {
+            "date": "2026-12-03",
+            "amount": "-40.00",
+            "kind": "transport"
+          },
+          {
+            "date": "2026-12-03",
+            "amount": "-20.00",
+            "kind": "market_fee"
+          },
+          {
+            "date": "2026-12-03",
+            "amount": "2000.00",
+            "kind": "sale_receipt"
+          }
+        ],
+        "formulas": {
+          "saleable": "Q * (1 - loss_percent / 100)",
+          "revenue": "saleable_quantity * supported_price",
+          "transport": "ceil(saleable_quantity / vehicle_capacity) * one_way_km * rate * 2",
+          "storage": "original_quantity * monthly_storage_rate + handling (one month only)",
+          "waiting": "best feasible submitted sell-now net return * monthly waiting_percent / 100",
+          "net_return": "revenue - itemized cash costs - waiting opportunity cost"
+        },
+        "rank": 2
+      },
+      {
+        "snapshot_id": 2,
+        "source_id": "synthetic-source",
+        "market_id": "synthetic-market",
+        "storage_months": 1,
+        "sale_date": "2027-01-03",
+        "payment_date": "2027-01-03",
+        "status": "feasible",
+        "reasons": {},
+        "provenance": {
+          "fixture": "synthetic validated-adapter input"
+        },
+        "assumptions": [
+          "Full harvest lot; alternatives are mutually exclusive.",
+          "INR/quintal prices; loss is the declared FSD linear monthly loss.",
+          "Date-level cash netting; intraday credit availability is not assessed.",
+          "Waiting cost is FSD opportunity cost, not an assumed cash interest bill."
+        ],
+        "quantity_qtl": "20",
+        "saleable_quantity_qtl": "18.0",
+        "price_per_qtl": "120",
+        "trips": 2,
+        "revenue": "2160.00",
+        "costs": {
+          "transport": "40.00",
+          "commission": "43.20",
+          "market_fee": "21.60",
+          "labour": "54.00",
+          "storage": "80.00",
+          "storage_handling": "7.00",
+          "payment_finance": "0.00"
+        },
+        "waiting_opportunity_cost": "18.40",
+        "waiting_base": "1840.00",
+        "net_cash_return": "1914.20",
+        "net_return": "1895.80",
+        "minimum_initial_cash_required": "245.80",
+        "cash_events": [
+          {
+            "date": "2026-12-03",
+            "amount": "-80.00",
+            "kind": "storage"
+          },
+          {
+            "date": "2026-12-03",
+            "amount": "-54.00",
+            "kind": "labour"
+          },
+          {
+            "date": "2026-12-03",
+            "amount": "-43.20",
+            "kind": "commission"
+          },
+          {
+            "date": "2026-12-03",
+            "amount": "-40.00",
+            "kind": "transport"
+          },
+          {
+            "date": "2026-12-03",
+            "amount": "-21.60",
+            "kind": "market_fee"
+          },
+          {
+            "date": "2026-12-03",
+            "amount": "-7.00",
+            "kind": "storage_handling"
+          },
+          {
+            "date": "2027-01-03",
+            "amount": "2160.00",
+            "kind": "sale_receipt"
+          }
+        ],
+        "formulas": {
+          "saleable": "Q * (1 - loss_percent / 100)",
+          "revenue": "saleable_quantity * supported_price",
+          "transport": "ceil(saleable_quantity / vehicle_capacity) * one_way_km * rate * 2",
+          "storage": "original_quantity * monthly_storage_rate + handling (one month only)",
+          "waiting": "best feasible submitted sell-now net return * monthly waiting_percent / 100",
+          "net_return": "revenue - itemized cash costs - waiting opportunity cost"
+        },
+        "rank": 1
+      }
+    ],
+    "ranked_snapshot_ids": [
+      2,
+      1
+    ],
+    "best_submitted_sell_now_net_return": "1840.00",
+    "ranking_basis": "estimated_net_return_within_submitted_supported_candidates",
+    "recommendation_issued": false,
+    "profit_probability": null,
+    "explanation": "Ranking is not a storage safety recommendation. Profit probability and the FSD risk rule are not evaluated.",
+    "deferred": [
+      "partial_sales",
+      "residue_integration",
+      "learned_model_selector"
+    ]
+  }
+}

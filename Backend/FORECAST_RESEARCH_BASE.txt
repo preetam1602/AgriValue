@@ -1,0 +1,62 @@
+Research foundation: data inventory only (2026-12-03)
+
+Reference
+  Explainable AI-Based Crop Price Prediction Model for Robust Stakeholder
+  Decision-Making, IEEE IC2PCT 2026.
+  DOI: 10.1109/IC2PCT68894.2026.11584437
+  https://ieeexplore.ieee.org/abstract/document/11584437
+
+Evidence boundary
+  Only the abstract was available in this chat. Full-text access failed.
+  The abstract describes historical prices, agro-climatic variables, arrivals,
+  macroeconomic indicators, BiLSTM plus gradient boosting, explanations, and
+  a dashboard with prediction intervals/scenarios. It does not provide enough
+  detail to reproduce preprocessing, model coupling, architecture, training,
+  evaluation or intervals. It does not establish a crop selling/storage rule.
+  Do not label an independently chosen implementation as this paper's method.
+
+Implemented step
+  scripts/prepare_forecast_research.py is an offline data inventory utility.
+  It uses the existing standardized Karnataka bundle. Explicit commodity IDs
+  select records; source identities stay separate. It checks the directory and
+  observation file hashes against the local manifest before reading and again
+  after extraction, and reconciles selected row counts with the directory.
+  This does not revalidate the original publisher data or all bundle outputs.
+
+  observations.csv: every selected canonical row, including failed price checks,
+  original fields present in the canonical bundle, lineage and missing values.
+  series.csv: coverage and missing-metadata counts by existing source, market,
+  commodity, variety, grade, origin and price unit. Months count observed rows,
+  not valid training targets. Dates with multiple rows are reported, not resolved.
+  report.json: completion marker, input/output hashes, paper evidence boundary,
+  selection, counts and explicitly unimplemented model/recommendation status.
+
+  No source merging, date filling, price imputation, invented costs, model
+  training, forecasting, recommendation ranking, API or UI is introduced.
+  A failed run may leave partial files; consume only completed report.json runs.
+  Choose a new output directory for every run; existing artifacts are rejected.
+
+Run from the repository root (standard library only)
+  python scripts/prepare_forecast_research.py --bundle processed/karnataka --output processed/research-base-ragi-v1 --commodity-id cmd_9d583a0c8e7207ce9c9edf16510fd5beab19a4a15750ce0e9f2af82ff3bdc091 --commodity-id cmd_84b20f8850ba147f40091189da31b8db02f73c583e7821635fe7ea1ca745f32f --commodity-id cmd_6658db694ed07f66ebac4ebde02392615c4972ae4e7b79e058ab866c63f8c6d0
+
+  These IDs are separate directory entries labelled Ragi (Finger Millet) or
+  Ragi(Finger Millet). Selecting them does not approve their equivalence.
+  Ragi is the proposed pilot crop in the user stories, not a confirmed mandate.
+
+Check the extraction utility
+  python -m unittest discover -s scripts -p test_prepare_forecast_research.py
+  Test records are artificial parser fixtures, never research observations.
+
+Existing implementation
+  Backend/app/forecast_engine.py already implements monthly-v1 with last-price,
+  seasonal, SES and Holt-Winters methods. Its thresholds and models are existing
+  project choices, not verified methods from this paper. This step leaves them
+  unchanged. The saved audits/forecasts/karnataka-summary-v1.json reported no
+  eligible series under that policy. It is a historical run, not a fresh result.
+
+Next dependency
+  Obtain and review the full paper before implementing its forecasting method.
+  Map its actual features, horizon, split, architecture and metrics to the local
+  data. Establish availability and legitimate joins for any additional inputs.
+  A farmer-specific net-return decision layer would need a separately evidenced
+  design; do not claim the abstract specifies it. No model result is claimed here.

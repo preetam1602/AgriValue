@@ -1,0 +1,108 @@
+OFFLINE ONE-MONTH FORECASTING EXPERIMENT
+Adaptation protocol, 3 December 2026. No publication or recommendation output.
+
+Evidence boundary
+The supplied IEEE Access 2020 paper (DOI 10.1109/ACCESS.2020.2971591) compares
+ANN, SVR and ELM within a learned model-selection framework. This experiment
+compares those model families with last-price and seasonal benchmarks separately
+for each validated source-specific series. It does NOT implement RF/SVM selector
+learning, MRMR, the paper's feature vector, its repeated-run evaluation or its
+precise R implementations. See PAPER_REVIEW.txt for the actual paper and its
+unresolved feature/lag/split details. All settings below are explicit project
+adaptations for this experiment, not new production requirements or proven optima.
+
+Run from the repository root, always using a NEW output folder:
+  python scripts/experiment_one_month.py --coverage audits/forecast-coverage/karnataka-20261203-v1 --verification audits/forecast-coverage/verification.json --output audits/forecast-experiment/NEW_RUN
+Optional research dependencies (already installed in the reviewed environment):
+  python -m pip install -r scripts/forecast_experiment_requirements.txt
+No application requirements were changed and no packages needed installation.
+The direct research dependencies are NumPy and scikit-learn; SciPy/threadpoolctl
+are scikit-learn dependencies. Exact installed versions are recorded per run.
+
+Inputs and gates
+- Require a completed coverage report matching the independent verification
+  report's SHA-256. Reverify all seven exported checksums and their counts/lineage
+  relationships. Consume eligible_research_series.csv ONLY, never monthly_candidates
+  as a fallback. Input hash consistency is checked again before completion.
+- Preserve source, crop, market, variety, grade, origin and observed unit. No
+  cross-source or cross-crop training, inferred mappings, prices or units.
+- Existing data-history gate: >=36 calendar-span months, <=20% missing, known
+  grade/variety/unit and valid completed monthly targets. Each prediction origin
+  independently rechecks the existing history rule using prior months only.
+- Staleness does not turn a historical comparison into a current forecast.
+  Original raw hashes/lineage were validated upstream; this command verifies
+  derived artifacts, not all raw source bytes or publication-time vintages again.
+- If no series qualifies, finish with completed_no_eligible_series, no fitting,
+  zero predictions/intervals, header-only metric/prediction files and explicit
+  upstream exclusions. Do not lower gates or substitute synthetic observations.
+
+Calendar design and leakage prevention
+- Horizon is one calendar month. Predict observed monthly target y[t] using
+  y[t-1], y[t-2], y[t-3], y[t-12]. Lags are exact calendar offsets, not positions
+  in a compressed nonmissing list. They are fixed before comparison, not tuned.
+- Initial training prefix ends before validation. The final 12 calendar months
+  are test; the preceding 12 are validation. Earlier data is the initial training
+  prefix. Splits and all included/skipped dates are saved per series.
+- Use expanding one-step rolling origins. For target t, train only on supervised
+  samples with target month <t. Earlier validation/test actuals may enter later
+  folds after becoming available; the current/future target never enters fitting.
+  This evaluates updated one-step forecasts, not a fixed 12-step forecast.
+- Require all four lags and an observed positive actual. Never fill missing months
+  or missing lag inputs. Compute one common target set from data rules for all
+  configurations/families. Require at least nine scored dates in each window,
+  reusing the existing policy; insufficient windows cause no fitting.
+- Fit X StandardScaler and y mean/population-standard-deviation scaling on that
+  fold's supervised training rows ONLY. Constant y uses scale 1. No scaling across
+  series, full-data fitting, automatic validation split or shuffled validation.
+- Hyperparameters are chosen on validation MAE. Validation scores used for tuning
+  are selection scores, not unbiased evidence of generalisation. Freeze the best
+  setting per family and the best family before evaluating any test prediction.
+  Earlier test actuals may support refitting, never retuning or changing selection.
+
+Models and bounded tuning (ONE_MONTH_EXPERIMENT.json)
+- Last-price = y[t-1]; seasonal = y[t-12]. Neither is scaled or tuned.
+- ANN: scikit-learn MLPRegressor, one tanh hidden layer, L-BFGS, widths {12,24},
+  alpha 0.05, max_iter 300, max_fun 15,000, tol 0.0001; no early stopping/shuffle.
+  This is not the paper's R nnet/BFGS or an inferred interpretation of its hidden
+  layer wording. Library regularisation/solver semantics may differ.
+- SVR: RBF kernel, C {0.1,1,10}, gamma='scale', epsilon 0.1 in scaled-target units,
+  tol 0.001 and max_iter 10,000. This deliberately bounded grid is not the paper's
+  full 10^-3..10^3 search or a claim of exhaustive optimisation.
+- ELM: fixed random input weights and biases, uniform[-1,1], tanh hidden features,
+  widths {10,25,50}; Moore-Penrose output solution using NumPy pinv, rcond=1e-12.
+  No iterative input-weight training, regularised output variant or clipping.
+- Seed 1729 is fixed for ANN/ELM. One fixed-seed fit per fold/configuration; no
+  claim of the paper's ten-repeat averaged candidate results. Limit numerical
+  thread pools to one within fitting; record runtime/package/platform versions.
+- A nonconverged/nonfinite validation configuration is failed, not silently
+  scored on fewer dates. If a family has no successful configuration, comparison
+  is incomplete. A holdout failure aborts the entire series holdout comparison;
+  partial model holdout scores are discarded rather than compared on unequal dates.
+- Tie order is configuration order, then last-price, seasonal, ANN, SVR, ELM.
+  Lowest validation MAE selects the research winner; test rankings never replace it.
+
+Metrics, artifacts and limitations
+- Report MAE in each series' original price unit and MAPE as a percentage,
+  including n and MAPE n, separately for validation/test/model/series. Actuals
+  must be positive; no epsilon substitute for a zero denominator. Compare the
+  identical dates across all five families. Do not pool incompatible units.
+- Save configuration.json, series_results.json (splits, trials, errors, selected
+  parameters and per-fold training/scaling diagnostics), metrics.csv,
+  historical_predictions.csv and exclusions.csv. report.json is the completion
+  marker and contains input/output hashes, versions, policy and truthful status.
+- Outputs are historical held-out predictions only, not future sale prices or
+  trained production artifacts. No pickled models, future forecasts, prediction
+  intervals, P10/P50/P90, storage probabilities or recommendation ranks are saved.
+- Existing production code, gates, model registry and API/database remain unchanged.
+  A research validation winner is not eligible for publication by this command.
+  Accuracy, baseline-improvement, freshness and calibrated interval gates remain
+  required by the existing publication policy; this experiment cannot waive them.
+- Reporting-date retrospective revisions are not historical publication vintages.
+  Series/split endpoints come from the retrospective input snapshot; fold fitting
+  uses prior data, but this does not establish what a farmer actually knew then.
+  Numerical reproducibility is scoped to recorded versions/platform; cross-platform
+  bit-for-bit agreement is not promised. No crop metrics exist if eligibility is zero.
+
+Implementation references (library API, not parameter justification):
+https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPRegressor.html
+https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVR.html

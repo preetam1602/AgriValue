@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "series": 10848,
+  "observations": 709515,
+  "monthly_targets": 6461,
+  "eligible_monthly_rows": 0,
+  "contributing_observations": 93436,
+  "output_hashes": 7,
+  "report_sha256": "739fcea923bb593dad3c0ee5eebf2c7163b009881140faedc7045e5b1434b262",
+  "verifier_sha256": "a0b8a3288f4b9c86d9f7ee7289a4af05081ad109e2bc6603c97b0e930f92c6d0",
+  "pipeline_tests_passed": 19
+}

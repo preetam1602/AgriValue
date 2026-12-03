@@ -1,0 +1,70 @@
+RECOMMENDATION INPUT PREPARATION — 3 DECEMBER 2026
+
+Implemented
+- Reused existing Farm and Harvest records and authorization. Added only a
+  harvest-scoped, append-only recommendation-input snapshot and two protected
+  save/read endpoints. No changes to farm/harvest input contracts or UI.
+- Values support explicit crop/storage suitability and conditions, duration,
+  available own-storage space, monthly loss, storage/handling costs, commission,
+  market fee/labour, one-way distance/rate/capacity, payment delay and applicable
+  waiting rate. Decimal amounts, units, provenance and effective dates are kept.
+- Farmer input is attributed to the saving actor. Verified-reference values can
+  only come from operator configuration, with reviewer/date and source metadata;
+  clients cannot self-declare a verified reference. No default profiles or values
+  were added. Document worked examples were not promoted to operational rates.
+- Reference profiles require exact crop, variety, grade, farm, source and market
+  scope. No wildcard or label equivalence is applied. Invalid/ambiguous profiles
+  fail closed. Farmer overrides preserve both the quoted reference and own value.
+- Changed storage conditions invalidate inherited suitability/duration/loss/space/
+  storage-cost assumptions unless new evidence is explicitly supplied.
+- Missing essential values, out-of-period evidence, unsuitable storage, excessive
+  duration/quantity, unavailable space/capacity and exhaustive loss remain explicit
+  validation gaps. A zero cost is accepted only as an explicit evidenced input.
+- Sale/payment dates are derived from duration and declared payment delay; cash
+  amount coverage is not calculated. Applicable waiting costs retain their rate
+  but await the FSD best-sell-now net-return base, never an invented principal.
+- Snapshot validation is historical. Context/date/configuration changes flag
+  requires_revalidation without rewriting the saved farm/harvest, terms or values.
+
+Boundaries
+Input completeness NEVER marks an option evaluable. All options still await
+compatible verified market/crop mappings, current prices/freshness, radius/distance
+eligibility and future net-return/cash checks. Storage additionally awaits approved
+forecasts and storage-outperformance evidence. No ranking, price prediction,
+interest calculation, net return, source merge or recommendation is introduced.
+Declared capacities are not reservations and no concurrent allocation is performed.
+Straight-line distance remains an estimate, not a road quote.
+
+Remaining evidence gaps
+No operational crop suitability/loss/cost profiles were established by the supplied
+datasets or IEEE price-model paper. Effective tariffs, market charges, payment
+terms, crop/condition-specific losses, actual free space and waiting applicability
+still require reviewed references or farmer declarations. Reference metadata is
+operator attestation; this endpoint does not independently authenticate a document.
+There are still no approved source crop/variety/grade crosswalks or eligible
+forecasting series in the reviewed data audit. A verified statewide cultivation
+catalogue and warehouse availability data are also absent. External storage is
+not enabled by substituting capacity for the existing farm's own storage.
+
+Storage and migration
+Migration 0007 adds recommendation_input_snapshots with its primary key only. It
+seeds no values and alters no existing historical data. No live database or
+maintenance configuration was changed; apply the compatible migration chain
+through 0007 before using the new endpoints. Tests use isolated SQLite databases.
+Production PostgreSQL application of this migration was not performed here.
+
+Files
+Backend/app/recommendation_inputs.py
+Backend/migrations/versions/0007_recommendation_inputs.py
+Backend/app/main.py and Backend/migrations/env.py: route/metadata registration.
+Backend/RECOMMENDATION_INPUTS.txt and README.md: contract, units and remaining gaps.
+Backend/tests/test_recommendation_inputs.py: artificial fixtures, not default rates.
+
+Verification
+See verification.json for final test results and file hashes. Tests cover missing
+inputs, explicit zero, exact market/source scope, wrong units/amounts/provenance,
+storage suitability/duration/capacity/loss, payment dates, waiting applicability,
+reference versus farmer override, changed conditions, crop/farm separation,
+ambiguous configuration, historical preservation, ownership/advisor consent and
+isolated migration downgrade/upgrade. Frontend checks are unnecessary for this
+backend-only change; no UI code or consumers were changed.

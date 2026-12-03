@@ -1,0 +1,219 @@
+AGRIVALUE: FIRST-LEVEL FORECASTING AND FARMER RECOMMENDATIONS
+Scope review, 3 December 2026. Documentation only; no implementation authorized here.
+
+1. Scope and evidence boundary
+
+Cover multiple crops grown in Karnataka, with activation per evidenced series and
+horizon, not an unconditional promise of forecasts for every crop. First level
+means post-harvest price information and crop-selling decision support: compare
+eligible sell-now markets first, then evaluate storage and cash-driven split sales
+only where their additional inputs and evidence exist. It does not mean advice on
+which crop to plant, agronomy, yield prediction or guaranteed profit.
+
+No complete, verified inventory of all crops grown in Karnataka was found in the
+reviewed repository. The ten development crop choices and source commodity labels
+are not that inventory. A market record does not establish where a crop is grown.
+Complete crop coverage remains a documented data/catalogue dependency. An absent
+crop must be identified as unsupported, not assigned another crop's forecast.
+
+Retain source-specific market, crop, variety, grade, origin and unit identities.
+Map farmer crop choices to source categories only with documented verification;
+similar names, including the three research Ragi entries, do not prove equivalence.
+Cross-source pooling and training on mixed grades/units are outside this scope.
+
+Evidence reviewed:
+- Docs/AGENTS.md and SKILLS.md; FSD sections 4.3-4.4, 5.1-5.2, 7-8;
+  SDD sections 6-7; User Stories F5-F9, A1-A2 and rollout; implementation (1).md.
+- Backend/README.md, Backend/FORECAST_RESEARCH_BASE.txt; Backend/app files
+  forecast_engine.py, evaluate_forecasts.py, forecast_models.py, forecasts.py,
+  market_queries.py, models.py and config.py; Backend/tests/test_forecasts.py;
+  Frontend/README.md and src API/types/market screen.
+- Supplied IEEE Access model-selection PDF (full-text review; section 5).
+- audits/apmc/coverage_report.txt; audits/forecasts/karnataka-summary-v1.json;
+  audits/operations/RESULTS.txt; performance correctness/final verification reports.
+Paths are relative to the repository root.
+These are existing artifacts, not a fresh data evaluation or production audit.
+
+2. Inputs and outputs
+
+Forecast inputs:
+- Immutable raw rows, source verification and original-to-canonical lineage;
+  successful import appearances and their completion timestamps/run IDs;
+  reporting dates, min/modal/max prices, observed price/arrival units, and
+  source-specific series identifiers. Arrival volume is not currently a model
+  feature or a weight. Weather and macroeconomic covariates are not established
+  inputs: their availability, licensing, joins and publication times need review.
+- A reproducible input snapshot, evaluation date, engine hash, model versions and
+  versioned evaluation policy. Unknown dates/units and invalid records stay in the
+  archive but cannot become fabricated training values.
+
+Forecast outputs:
+- Coverage/quality and exclusion reasons even when no prediction qualifies.
+- For an approved series/horizon only: target month, point price and interval in
+  the observed unit, data-through/generation dates, model/version, source and
+  evaluation evidence. Preserve current not_evaluated, reevaluation_required,
+  withheld and available states; an empty result is a valid outcome.
+- Distinguish empirical interval coverage from a probability guarantee. Existing
+  point estimates are not established P50; bounds are not established P10/P90.
+
+Recommendation inputs:
+- Authorized harvest and farm: crop/variety/grade, quantity with a verified unit
+  conversion, harvest/latest-sale dates, location, storage/vehicle capacity, and
+  optional cash amount/deadline. Preserve ownership and active advisor consent.
+- Exact compatible current observations, price freshness, usable market location
+  and selected radius; independently eligible forecasts for storage periods.
+- Effective-dated, attributable transport, market commission/fees/labour, storage,
+  handling, interest and crop-specific loss values, plus explicitly labelled
+  farmer overrides. Availability/suitability of storage must be evidenced for
+  that crop; generic grain assumptions cannot enable every horticultural crop.
+  Missing costs or mappings are not zero or inferred defaults.
+
+Recommendation outputs (planned, not currently implemented):
+- Ranked feasible options by estimated net return; quantities, sale dates,
+  revenue, individual costs, constraints, exclusions and reasons. FSD 5.1 defines
+  revenue less transport, market, storage and waiting costs; round trips up by
+  vehicle capacity and account for storage loss. Evaluate split-sale legs and
+  cash timing separately. Keep full inputs, versions and cost overrides in the run.
+- Sell-now comparison may remain available without a forecast if its own price,
+  identity, costs and location gates pass. Storage remains not evaluated when
+  evidence is missing. If no option is feasible, return reasons rather than a
+  fabricated recommendation. Distinguish unavailable data from infeasibility.
+- Show estimates, data dates, assumptions and limitations in English/Kannada as
+  specified. Straight-line distance is not road distance or a verified freight
+  quotation. Do not call the highest gross price the best net-return option.
+
+3. Current evidence and activation criteria
+
+The saved 25 November assessment contains 708,964 source rows and 10,297 series:
+zero data-eligible series, evaluated horizons or published forecasts. Old-source
+series lack grades; new-source series have at most eight usable months; snapshot
+units are unknown. Error/interval performance was not evaluated, not zero error.
+The coverage audit also records a 173-day gap between the newer history and
+November snapshot. These findings do not prove that no Karnataka crop could ever
+be forecast; they show that this input snapshot failed the existing policy.
+
+Acceptance for forecasts preserves the current monthly-v1 policy, without claiming
+that its thresholds came from IEEE or have been validated for every crop:
+- Verified, compatible daily modal prices; exclude ambiguous days. Completed
+  month median with at least five reporting days; no target interpolation.
+- At least 36 calendar months of usable monthly history and at most 20% missing;
+  each training fold also meets the rule. Additional history is needed for gates.
+- Existing candidates: last-price, same-month-last-year, SES and additive
+  Holt-Winters; fixed parameters remain as recorded in forecast_engine.py/POLICY.
+  This scope adds no models or hyperparameters.
+- Chronological origins; common scored targets; 12-month selection before a
+  separate final 12-month holdout. At least nine scored targets in each period.
+  Select on MAE; challengers need 5% improvement over the selected baseline.
+- Empirical nominal 80% intervals require 20 matured calibration errors; at least
+  nine calibrated holdout intervals, WAPE <=25%, coverage >=70%, mean relative
+  width <=75%; challenger holdout/baseline and interval-score checks must pass.
+  Final positive/finite/bounded interval checks and freshness gates also apply.
+  The code remains the precise definition of existing gates, not this synopsis.
+- Publish each horizon 1-6 independently, ending in the latest completed month;
+  new successful imports/engine changes require reevaluation. Never fall back to
+  an old supported run after a newer completed run withholds the result.
+
+Acceptance for the planned recommendation layer:
+- FSD freshness: <=7 days current, 8-30 warning, >30 excluded. Exact radius and
+  compatible price identities must pass; missing coordinates remain excluded and
+  counted. No truncation to the first directory/price page when ranking options.
+- FSD options: sell now, storage 1-6 months, and 25/50/75% sell-now splits when a
+  cash need exists. Check capacity, sale deadline and net proceeds by cash date.
+- FSD storage preference requires >=3% gain and >=60% chance of beating the best
+  sell-now option; starred values are specification placeholders, not calibrated
+  crop parameters. An interval alone cannot establish that chance. Until an
+  approved probability method and relevant calibration exist, do not claim the
+  storage rule passes. No normal/uniform distribution is assumed here.
+- Replay FSD TS-06..13 and TS-22 for the relevant price/cost/decision behavior;
+  verify unknown costs, unsupported crops, consent and boundary cases separately.
+  TS-09's worked numbers are illustrative test fixtures, never operational rates.
+- Preserve raw data, lineage, source separation, conflicting winning versions,
+  corrections and genuine reverts. Select versions by completion time then run
+  ID before mutable geography filters. Failed/running/skipped runs publish no
+  changes; absence from a later import does not delete prior observations.
+- Retrospective price backtests do not prove farmer profit. Decision backtests
+  need costs and information actually available at each decision date; missing
+  publication vintages must be disclosed. Test data must remain labelled synthetic.
+
+4. Specification conflicts and proposed treatment
+
+Topic                   Existing difference / scope treatment
+Crop/region coverage    FSD/SDD v1 and stories use one crop/region (ragi proposed);
+                       latest request expands to Karnataka/multiple crops.
+                       Catalogue completeness and activation remain evidence gated.
+Target/intervals        SDD uses monthly average; FSD/SDD and implementation plan
+                       use P50/P10-P90. Current engine uses monthly median and
+                       empirical absolute-error intervals. Keep truthful labels;
+                       resolve specification amendments before changing semantics.
+Model selection         SDD lists SARIMA/boosting/optional LSTM and seasonal-only
+                       fallback; code adds last-price/SES and stricter independent
+                       publication gates. Do not silently substitute the paper or
+                       loosen gates to obtain results; reconcile before expansion.
+Import handling         Older plan says upsert/reject/remove duplicates. Current
+                       history preserves raw/invalid/conflicting versions and gates
+                       their use. Preserve history; do not implement destructive
+                       deduplication to match the older wording.
+Decision availability   FSD expects recommendations; current engine evaluates
+                       prices only. A recommendation layer, effective costs and
+                       probability method are separate unfinished work.
+API/scheduling          FSD has /forecasts and token-protected non-login routes;
+                       code has /market-data/forecasts and no auth dependency on
+                       those forecast routes. Evaluation is offline; SDD monthly
+                       worker scheduling is not installed. Resolve explicitly;
+                       this document changes no API or access behavior.
+Performance             FSD TS-24 targets 95/100 recommendations within 5 seconds.
+                       TEMP warm directory timings do not demonstrate that target
+                       or production end-to-end forecasting/recommendation latency.
+UI documentation       Frontend README describes forecast/quality screens, but
+                       current Markets.tsx has no forecast rendering; API helpers
+                       and types exist. English farmer screens also fall short
+                       of FSD TS-23 Kannada coverage. These remain release gaps;
+                       API/type declarations do not prove working UI behavior.
+
+Residue/buyer matching, combined crop-residue optimisation, FPO aggregation,
+routing, payments and new model infrastructure are deferred from this first-level
+slice. They remain broader specification work; this is not a claim of full v1
+completion. No new numeric defaults, accuracy targets or deployment deadlines
+are established by this scope.
+
+5. Paper methods versus project adaptations (corrected after full-text review)
+
+The supplied paper is Zhang, Chen, Ling and Xia (2020), Forecasting Agricultural
+Commodity Prices Using Model Selection Framework With Time Series Features and
+Forecast Horizons, IEEE Access 8, 28197-28209, DOI 10.1109/ACCESS.2020.2971591.
+Full local PDF: Docs/Forecasting_Agricultural_Commodity_Prices_Using_Model_Selection_Framework_With_Time_Series_Features_and_Forecast_Horizons.pdf
+PDF pages 1-13 were text-reviewed; tables on PDF pages 4, 5, 8 and 9 were visually
+checked. PAPER_REVIEW.txt records page references, results and limitations.
+
+Correction: the earlier scope used a different XAI/BiLSTM paper named in
+Backend/FORECAST_RESEARCH_BASE.txt. That note is separate historical evidence;
+its abstract and methods do not describe this supplied model-selection paper.
+The prior full-text-access blocker is resolved for this supplied PDF only.
+
+Paper method: extract 29 price-series features, add binary horizon indicators for
+1, 3, 6 and 12 months, and learn which of ANN, SVR and ELM performs best. RF/SVM
+are model selectors, not the candidate price forecasters. MRMR plus backward
+search reduces selector features. This is supervised meta-learning across series,
+not merely selecting the lowest backtest error separately for each local series.
+
+Project adaptations: preserve the source-separated monthly median target, current
+four-model baseline suite, chronological selection/holdout, empirical intervals,
+per-series withholding and 1-6 month product horizons unless explicitly revised.
+None of these is a reproduction of the paper. The paper's reported China results
+cannot establish accuracy or suitability for all Karnataka crops. Its 12-month
+experiment does not extend the existing six-month product/storage limit.
+
+A future research stage may compare horizon-aware selection against current
+baselines and simple averaging, conditional on adequate local labelled series.
+Fit feature scaling/reduction/selector tuning using training data only, and keep
+related series/horizon samples out of conflicting train/test partitions. The
+paper's five-fold classifier validation is not itself evidence of decision-time
+leakage protection for AgriValue. Exact feature accounting, lag construction,
+splits and missing-data treatment need a reproducible protocol before adoption.
+No new model, feature set or parameter is approved by this documentation.
+
+The paper does not establish calibrated prediction intervals, P10/P50/P90,
+storage-outperformance probabilities, crop losses, freight costs or farmer
+net-return rules. Those remain separate project requirements/evidence gates.
+Feature-selection relevance is not a farmer-specific selling explanation or
+causal evidence. Current data eligibility failures remain unchanged.

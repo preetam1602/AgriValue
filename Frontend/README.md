@@ -72,7 +72,35 @@ Market data must be imported into the configured application database. Local
 CSV bundles and standalone evaluation databases do not automatically appear in
 the frontend. Empty imports and missing evaluations show explicit empty states.
 See `Backend/README.md` for import and evaluation commands. Recommendations are
-not implemented; homepage recommendation previews remain labeled samples.
+not issued as probability-based storage advice; homepage recommendation previews remain labeled samples.
+
+### Harvest comparisons
+
+In **Harvests**, choose **Compare sale options** on a real harvest. Crop/harvest
+selection uses saved records; load older harvests to access additional recorded
+crops. Market choices require verified source mappings for the recorded variety
+and grade. Unsupported crops/grades remain explicit and no alternative is inferred.
+
+Choose a market and sell-now or one-month timing, then enter sourced costs and
+effective dates. Blank means unknown; an explicit zero means a known zero value.
+Verified references, when configured, are shown separately and are not reposted
+as farmer-verified values. Enter positive-cost payment dates and any relevant
+financing terms. Add independently quoted options, declare cash/budget constraints
+if applicable, then **Compare and save results**. The backend reads saved evaluated
+forecasts only; requests never train models. Unavailable forecasts or stale prices
+remain exclusions, while compatible sell-now alternatives can still be evaluated.
+
+Results show estimated ranks, itemized returns, quantities, sale/payment/reporting
+dates, source/quote evidence and reasons. A rank is not a profit probability or a
+storage recommendation. Saved comparisons reopen under their harvest; changed
+data/inputs mark them historical without rewriting amounts. Loading/errors keep
+entered values, async responses are scoped to the current view, and the panel uses
+the existing responsive cards, fields, buttons and expandable calculations.
+
+Apply backend migration **0008** (including required predecessors) before serving
+this workflow. It saves comparison history without fabricating earlier results.
+No demo crop/market/cost/forecast is seeded. Existing datasets still need approved
+crop-source mappings and sufficient history before more crops become eligible.
 
 ## Production routing
 

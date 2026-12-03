@@ -1,0 +1,102 @@
+KARNATAKA RESEARCH COVERAGE AND PREPARATION RULES
+3 December 2026. Data audit/preparation only; no models or recommendations.
+
+Reproduce from the repository root, using a NEW output directory:
+  python scripts/audit_forecast_coverage.py --output audits/forecast-coverage/NEW_RUN --as-of 2026-12-03
+  python -m unittest discover -s scripts -p "test_*.py"
+Consume only a run with completed=true in report.json. Failed/interrupted runs
+may contain partial artifacts. Existing outputs are rejected, never overwritten.
+
+Reuse and source verification
+- Existing audit_apmc/standardize_karnataka/verify_karnataka definitions and the
+  standardized bundle are reused, not replaced. All bundle output hashes and
+  every retained original-to-canonical numeric/lineage link are checked by the
+  existing independent verifier. Per-source/market/commodity/quality totals
+  reconcile to the bundle manifest and directories.
+- Original CSV, codebook and reference-PDF bytes are hashed against the existing
+  manifest and hashed again after this run. Unchanged bytes anchor the prior
+  all-state/raw-record inventory; this run does not reparse 26 million raw rows.
+  An added raw CSV is rejected until it has an audited source adapter.
+- Local completed download JSONL/CSV files are reconciled row-for-row, count to
+  expected_total, and collector digest. Collector digest hashes canonical JSON
+  with LF endings; file-byte SHA-256 may differ under Windows CRLF and is also
+  retained. No checksum is evidence of publisher accuracy or authenticated import.
+- Unmarked/partial downloads are counted in report.json, excluded from usable
+  observations. Each accepted local download gets a separate audit namespace,
+  explicitly NOT an application market/crop/provider mapping. Its original JSONL
+  path, file hash and 1-based line number are the raw-row lineage reference.
+- Previously derived research/evaluation/operations files are not new independent
+  price observations. Synthetic correction/recovery drills are not research data.
+  No application DB/API is read; these files do not establish import completion
+  history, current production winners or publication-time vintages. If multiple
+  import appearances are later used, apply the scope's completion-time/run-ID
+  version rules and preserve tied conflicts/reverts before preparing targets.
+
+Identity and coverage
+- Matrix grain is source x commodity ID x market ID x variety key x grade key x
+  price unit x origin key, reusing SERIES_FIELDS from prepare_forecast_research.
+  Raw name aliases, districts, variety/grade/origin/unit labels remain in matrix
+  JSON columns. Source IDs and original hash/record references are not collapsed.
+- Missing grade, unit, date and variety stay unknown. Origin is not grade.
+  Supplied NR/FAQ/Other labels stay supplied labels. A blank canonical value is
+  interpreted with original fields/flags, not an inferred zero or replacement.
+- Calendar gaps are intervals between observed dates, NOT missing trading days.
+  Report observed-month gaps, usable-month gaps and missing tail months through
+  the last completed month separately. These identify dates lacking evidence;
+  they do not assert that a market was open or should have reported that day.
+- Name equality is a review candidate only. Cross-source labels, market names
+  and development crop choices are not approved crop/variety/grade crosswalks.
+  No statewide list of missing grown crops can be enumerated without a verified
+  Karnataka cultivation catalogue. No exact label evidence is not crop absence.
+
+Monthly targets and missing data (existing monthly-v1 project policy)
+- Use MonthlySeries.add/finish from Backend/app/forecast_engine.py; do not call
+  evaluate_months, predict, training routines or recommendation code.
+- A target row needs passing existing source/price checks, known variety, grade
+  and unit, a valid reporting date and locally verified bundle lineage. Local
+  download provenance remains unverified for eligibility in this audit.
+- Exclude incomplete current/future months as of the explicit --as-of date.
+  Among otherwise eligible rows, multiple prices on one date exclude that day,
+  even if equal. Invalid/conflicting rows remain archived, never averaged away.
+- Monthly target = median of eligible daily modal prices, with at least five
+  distinct unambiguous reporting days in that completed month. Even-sized medians
+  average the two central observed daily values. No arrival weighting is used.
+- No interpolation, forward fill, zero substitution, calendar compression or
+  predicted-value filling. Months below five eligible days have no target.
+- Existing history policy: usable calendar span >=36 months, missing fraction
+  <=20%, known grade/variety/unit. Missing fraction is measured between the first
+  and last usable month, not across the source-wide first/last dates. Freshness
+  is reported separately; later forecast publication also requires latest-month
+  coverage and independent horizon/backtest/calibration gates.
+- Passing this data-history policy is NOT proof of forecast support or enough
+  data to train the paper's selector. Selection/holdout/calibration need more
+  history; winner-label learning needs independent, sufficiently evidenced tasks.
+
+Outputs
+- coverage_matrix.csv: every observed source-specific series, dates/gaps, quality,
+  observed and usable history, eligibility flags and input fingerprint.
+- monthly_candidates.csv: valid monthly aggregates including series that fail
+  the overall history gate. Diagnostic only, not a training-ready dataset.
+- eligible_research_series.csv: monthly rows only for series passing the existing
+  history gate; header-only is correct if no series qualifies. No training occurs.
+- monthly_lineage.csv.gz: every contributing daily observation for each valid
+  monthly target, retaining source/file hash/record number and raw reference.
+  Excluded records remain in the immutable source bundle; matrix exclusion counts
+  and flags explain their non-use. No source row is deleted.
+- series_missing_inputs.csv: each history/metadata failure, with observed identity
+  values and usable history. coverage_matrix supplies exact month-gap lists.
+- configured_crop_gaps.csv: exact-label candidates for development crop choices;
+  all mappings remain unresolved. This is not a full Karnataka crop inventory.
+- unresolved_label_candidates.csv: multiple-ID normalized-name groups to review,
+  including new local download identities; no equivalence is approved or applied.
+- report.json: completion, counts, download exclusions, input/output hashes,
+  missing global inputs and limitations. Output hashes exclude report.json itself.
+
+IEEE distinction
+The supplied Zhang et al. 2020 paper studies horizon-aware model selection on
+monthly series. This preparation uses AgriValue's median/quality/missing-data
+policy; it is not a reproduction of that paper's unspecified monthly construction.
+No ANN/SVR/ELM, RF/SVM, MRMR, feature scaling, horizon winner labels or model
+hyperparameters are generated. Feature-list/count, lag design and grouped/time
+validation ambiguities remain as documented in PAPER_REVIEW.txt. Weather and
+macro data are not prerequisites supplied by this paper and are not joined here.

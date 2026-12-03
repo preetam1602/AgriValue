@@ -1,0 +1,148 @@
+FULL-LOT CROP CALCULATOR — 3 DECEMBER 2026
+Sell now versus one calendar month of own storage. Estimates, not profit promises.
+
+POST /api/v1/harvests/{harvest_id}/crop-calculations
+Requires existing farmer ownership/advisor consent and write authorization.
+Reuse saved recommendation-input snapshots from migration 0007. No new
+application dependency, partial-sale or residue feature is introduced. The farmer
+workflow and history layer now additionally require migration 0008.
+
+Request contract
+options is a nonempty, distinct list of at most 500 objects, each with snapshot_id.
+radius_km is an explicit positive radius, up to the existing nearby limit of 500 km.
+Each option may additionally contain:
+  expense_dates: named PaymentDate terms for transport, commission, market_fee,
+    labour, storage, storage_handling and payment_finance. Each term has value
+    (ISO date), unit='date', and existing provenance/effective-date evidence.
+  payment_finance_applicable: existing boolean/evidence fact.
+  payment_finance_cost: existing Amount/evidence, unit='INR/lot'.
+The request may include available_cash and transport_budget, Amount/evidence in
+INR. These are current declared resources/constraints, not revenues or defaults.
+Client-supplied terms must be farmer_input; they cannot self-verify references.
+All synthetic test values are fixtures, never operational tariffs or crop profiles.
+
+Verified source mapping
+No mappings are populated by this implementation. An operator can configure
+CROPS[harvest.crop].recommendation_mappings as a list. A mapping contains exact
+harvest_variety, harvest_grade, source_id, market_id, commodity_id, variety_id,
+source_grade, origin, unit='INR/quintal', and verified_reference evidence with
+reviewer/date/locator/effective dates. It must match the requested market/source
+and harvest variety/grade. Commodity/source and variety/commodity references are
+checked in the database. Zero/multiple mappings or expired references exclude the
+option. No crop aliases, unknown units or market identities are inferred.
+This is trusted operator attestation, not an automatic document-verification tool.
+
+Data gates
+- Revalidate the input snapshot against current farm/harvest/configuration and IST
+  date; preserve original values and the reference/override provenance. Reject
+  partial quantities and storage durations other than zero/one. Reuse the prior
+  input/storage validation, including sale deadline, suitability, available own
+  storage, duration/loss/capacity and effective dates.
+- Verify unambiguous market coordinates and exact radius. Quoted one-way distance
+  cannot be below the straight-line distance, allowing 0.001 km for rounding.
+  Straight-line cost estimates remain explicitly labelled, never road quotations.
+- Use existing current_records/latest_series and original-row serialize checks.
+  Retain source separation, successful-import version selection and all surviving
+  winning conflicts; multiple latest rows exclude the option, even if equal.
+  No fallback to an older valid price behind an invalid/conflicting latest report.
+- Existing freshness rules apply: 0-7 days current, 8-30 warned, >30 excluded.
+  Grade/variety/unit, price checks and source lineage must pass.
+- Storage uses only the existing forecast publication endpoint's current approved
+  point for the exact source/market/crop/variety/grade/unit/origin and SALE MONTH.
+  Do not label a monthly point P50 or a sale-day guarantee. For example, when the
+  latest completed data month is November and the decision is in December,
+  one-month storage sells in January: an approved January point (horizon 2 from
+  November) is required. A horizon-1 December point cannot price a January sale.
+- Import watermark, latest completed forecast-run ID, context and configuration
+  are rechecked before returning. A change or date rollover cancels with HTTP 409
+  CALCULATION_STALE, not a completed calculation. No global DB settings change.
+
+Calculations
+Use Decimal arithmetic. Saleable quantity = original Q * (1 - monthly loss/100)
+for the one stored month; no loss is imposed on sell-now. Quantity is not filled,
+converted from an unknown unit or silently rounded up.
+  Revenue = saleable quantity * supported INR/qtl price.
+  Trips = ceiling(saleable quantity / positive vehicle capacity).
+  Transport = trips * one-way km * INR/vehicle-km rate * 2.
+  Commission and fee = revenue * their explicit percentages / 100, separately.
+  Labour = saleable quantity * INR/qtl labour rate.
+  Storage = original Q * monthly storage rate; handling is a separate lot charge.
+  Waiting opportunity cost = best feasible SUBMITTED sell-now net return * the
+    applicable evidenced monthly rate / 100. No baseline or a negative baseline
+    makes this valuation unevaluable; it is not clamped into an invented benefit.
+  Net cash return = revenue - all itemized cash costs, including applicable quoted
+    delayed-payment financing.
+  Net return = net cash return - waiting opportunity cost.
+Each revenue/cost line rounds to INR 0.01, half-up; totals use those lines. This
+documented estimate convention is not a claim about an actual market invoice.
+Non-applicable storage/waiting/delay costs are structurally zero; missing APPLICABLE
+costs are never replaced with zero. Explicit evidenced zero values are accepted.
+
+Payment and cash constraints
+Payment date = sale date + the evidenced payment delay. A positive delay needs
+explicit financing applicability; if applicable it needs a quoted financing cost.
+No interest rate is assumed. FSD waiting opportunity cost is noncash; actual
+financing belongs to the separate declared cash expense to avoid silently treating
+an opportunity valuation as a bank payment.
+Every positive cash cost needs an explicit payment date/evidence. Dates before
+the decision or outside the evidence period exclude the option. Zero costs need
+no invented payment date. Cash events are netted by calendar date; intraday
+priority/credit is not assessed.
+At a farmer cash deadline, only receipts actually due by that date count, less
+costs due by it and reserved known bills due later. Initial cash is NOT counted as
+crop-sale income. If proceeds arrive too late or do not cover the need, exclude
+the option. Add an affordable cash-need withdrawal to the dated cash-flow check.
+The largest negative cumulative balance determines required initial funding.
+If positive and available_cash is missing, the option is unevaluable; if supplied
+cash is too small, it is infeasible. Zero required funding needs no invented cash
+balance. An explicit transport budget is checked against total transport cost.
+No reservation or allocation across simultaneous alternatives is made.
+
+Ranking and exclusions
+Only feasible full-lot alternatives receive a rank: descending estimated net
+return, then duration, source ID, market ID and snapshot ID for deterministic ties.
+All excluded/unevaluable options retain reasons and available calculations and
+provenance. The comparison is restricted to submitted, individually quoted
+alternatives; it is not an all-market optimum or a multiple-harvest allocation.
+The output includes quantities, trips, prices/dates, itemized costs, formulas,
+cash events, required funding, assumptions, source evidence and input IDs.
+
+No profit probability, confidence tier, new interval or storage safety decision is
+invented. The FSD probability/threshold storage recommendation rule is unfulfilled;
+recommendation_issued=False, profit_probability=null even if storage ranks first.
+Forecast publication gates and the existing model registry remain unchanged.
+Partial sales, residue integration and the learned selector remain deferred.
+
+Output/audit boundary
+The calculator now saves its complete calculation snapshot atomically with its
+audit event: code version/hash, request, context, prices/forecasts and provenance,
+import watermark/forecast run, exclusions, amounts and calculation_digest. These
+are immutable evaluated comparisons, not probability-based storage recommendations.
+Migration 0008 creates crop_calculation_runs, without seeded results or inferred
+backfill of earlier stateless responses. No live migration was applied here.
+
+GET /api/v1/harvests/{id}/crop-comparison-context provides verified market choices
+and selected-market preflight for sell-now/storage. Only the selected market's
+prices/forecasts are checked; no model training or source-name substitution occurs.
+It reports unsupported crops, incompatible variety/grade, invalid mappings,
+price freshness, missing costs and unavailable approved forecasts explicitly.
+Market choices support limit/offset; source identity remains separate.
+
+GET /api/v1/harvests/{id}/crop-calculations lists saved runs, newest ID first.
+limit is bounded; next_before_id is the exclusive older-page boundary so a new
+run cannot repeat a previous record during older-page navigation.
+GET /api/v1/harvests/{id}/crop-calculations/{run_id} returns the immutable result.
+Both reauthorize current ownership/advisor consent. Cross-harvest IDs are rejected.
+Saved timestamps include UTC. Context/import/forecast/configuration/code/date
+changes set requires_recalculation without replacing old values or reranking.
+Inputs or results prevent deleting their harvest; no comparison lineage is cascaded
+away. Actual-sale outcomes, partial sales and a final risk-based recommendation
+remain outside this slice. No real-farm calculation was run during implementation.
+
+Current limitations and checks
+The reviewed local archive still has no eligible forecasts or approved farmer
+source crosswalks. No crop combinations are newly enabled by fixtures. Operator
+verified mappings and farmer/verified-reference costs must exist before options
+can pass. External warehouse storage, unknown price conversions and arbitrary
+future tax/fee rules are not inferred. See audits/crop-calculator for synthetic
+arithmetic evidence and final test results; no synthetic scores are crop outcomes.

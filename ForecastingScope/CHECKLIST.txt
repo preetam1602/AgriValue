@@ -1,0 +1,77 @@
+STAGED CHECKLIST — DOCUMENTATION PLAN, NOT IMPLEMENTATION
+Read SCOPE.txt for evidence, acceptance gates and specification conflicts.
+
+0. Establish the agreed contract
+[x] Read repository instructions, relevant specs, code and saved audits.
+[x] Review the supplied IEEE Access 2020 paper and separate it from the older
+    XAI reference; record method, horizons, evaluation and limits in PAPER_REVIEW.txt.
+[ ] Resolve feature-count/list ambiguities and unspecified preprocessing/lag/split
+    details before any reproduction. Do not infer missing parameters.
+[ ] Resolve SCOPE.txt conflicts: crop breadth, median/average, quantiles/intervals,
+    model suite, API/auth, scheduling and storage probability/placeholder rules.
+Exit: explicit decisions recorded before changing behavior; full-text review is
+complete, but reproducibility details and local suitability remain unresolved.
+
+1. Establish crop and input coverage
+[ ] Obtain a verified Karnataka crop catalogue and document its provenance and
+    gaps; distinguish crops grown from commodities merely traded in Karnataka.
+[ ] Map supported farmer choices to verified source crop/market/variety/grade/unit
+    identities; leave unsupported/ambiguous choices unmerged with clear reasons.
+[ ] Inventory all relevant series using verified snapshots, coverage/gaps, units,
+    missing metadata, ambiguous days and source quality. Do not fill missing data.
+[ ] Establish effective-dated costs, crop storage suitability/loss evidence and
+    legitimate covariate joins if considered; never copy example rates into data.
+Exit: reproducible coverage matrix; no claim that source labels cover all crops.
+
+2. Evaluate existing forecasts before selecting new models
+[ ] Use completed-import current versions and a pinned snapshot/engine/policy.
+[ ] Verify exclusions, monthly targets, fold timing and matured-error calibration.
+[ ] Evaluate multiple independent crop series/horizons against existing baselines;
+    report common-date counts, MAE/RMSE/WAPE and interval coverage/width/score.
+[ ] Record unsupported reasons and zero eligible outcomes honestly. Do not relax
+    gates because the saved audit had zero results. Any policy change needs its
+    own evidence and recorded specification decision.
+[ ] Only as a later research comparison: assess whether enough independent local
+    series and horizon-specific historical winner labels support a meta-selector.
+    Compare horizon-aware/no-horizon/reduced-feature selection and simple averaging
+    against project baselines; train preprocessing and MRMR inside validation.
+    Separate related series/horizon samples and final chronological holdout.
+    Do not copy the paper's parameters, 12-month horizon or results as requirements.
+Exit: per-series/horizon acceptance gates pass, or forecasts remain withheld.
+
+3. Define and validate sell-now recommendations
+[ ] Reauthorize harvest ownership/consent; verify exact crop/grade/unit matching.
+[ ] Enumerate all eligible radius markets across pagination; reject stale or
+    coordinate-ineligible options with reasons and preserve deterministic order.
+[ ] Apply verified costs and capacity/trip rules; rank net return and preserve the
+    full input/cost/version snapshot. Resolve tie behavior before implementation.
+[ ] Check FSD worked examples, missing costs, zero capacity, no markets, deadline
+    and cash constraints; never treat unknown costs as free service.
+Exit: auditable sell-now comparison; no fabricated option if none qualifies.
+
+4. Enable storage/splits only with additional evidence
+[ ] Require approved horizon forecasts, crop-appropriate storage/loss values,
+    capacity, sale dates and costs. Compute partial-sale legs and dated cash flows.
+[ ] Specify and calibrate the probability of beating sell-now; verify the FSD
+    preference rule without interpreting interval bounds as a distribution.
+[ ] Test thresholds and boundary dates, missing forecasts, perishable crops and
+    capacity limits. Retain sell-now when feasible and label storage unevaluated.
+Exit: no storage recommendation without both decision and forecast evidence.
+
+5. Verify and stage release
+[ ] Test multiple completed imports, corrections, reverts, conflicting winners,
+    failed/running/skipped imports, missing keys and unknown dates/units/metadata.
+[ ] Check import/engine invalidation, month rollover, partial horizon support and
+    no fallback to a superseded evaluation. Verify source and farmer permissions.
+[ ] Compare exact market IDs, date ranges, radius coverage/order and all pages;
+    do not equate label counts with physical market/crop counts.
+[ ] Run relevant backend/frontend tests, language/state checks and end-to-end
+    recommendation performance against FSD TS-24, separate from offline training.
+[ ] Report historical-vintage limitations; claim decision benefit only with valid
+    decision-time inputs/costs. Add actual-outcome comparison when available.
+Exit: evidence-backed activation by crop/series/horizon, with unsupported states
+still visible. No claim of statewide completeness or paper reproduction by default.
+
+This delivery performed document/source review only. It did not run training,
+re-evaluate the dataset, call the database, apply migrations or change application
+code. Earlier audit/test outcomes are cited evidence, not tests rerun here.

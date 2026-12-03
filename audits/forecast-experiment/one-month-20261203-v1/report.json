@@ -1,0 +1,104 @@
+{
+  "completed": true,
+  "status": "completed_no_eligible_series",
+  "adaptation": true,
+  "paper_doi": "10.1109/ACCESS.2020.2971591",
+  "learned_selector": false,
+  "eligible_series": 0,
+  "compared_series": 0,
+  "excluded_series": 10848,
+  "historical_predictions": 0,
+  "model_summaries": [
+    {
+      "model": "last_price",
+      "compared_series": 0
+    },
+    {
+      "model": "seasonal",
+      "compared_series": 0
+    },
+    {
+      "model": "ann",
+      "compared_series": 0
+    },
+    {
+      "model": "svr",
+      "compared_series": 0
+    },
+    {
+      "model": "elm",
+      "compared_series": 0
+    }
+  ],
+  "publication_status": "withheld_research_only",
+  "future_forecasts": 0,
+  "intervals": 0,
+  "data_verification": {
+    "verified": true,
+    "series": 10848,
+    "observations": 709515,
+    "monthly_targets": 6461,
+    "eligible_monthly_rows": 0,
+    "contributing_observations": 93436,
+    "output_hashes": 7
+  },
+  "policy": {
+    "min_train_months": 36,
+    "max_missing_fraction": 0.2,
+    "test_months": 12,
+    "selection_months": 12,
+    "min_scored_months": 9,
+    "min_calibration_errors": 20,
+    "nominal_coverage": 0.8,
+    "min_coverage": 0.7,
+    "max_relative_width": 0.75,
+    "max_wape": 0.25,
+    "challenger_improvement": 0.05,
+    "min_days_per_month": 5
+  },
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.4.0",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.16.3",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "input_hashes": {
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\audits\\forecast-coverage\\karnataka-20261203-v1\\report.json": "739fcea923bb593dad3c0ee5eebf2c7163b009881140faedc7045e5b1434b262",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\audits\\forecast-coverage\\verification.json": "53b11d574166f1614fdc6f83622735c43596f84e139f5d9ad47bcdc672405e90",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\ForecastingScope\\ONE_MONTH_EXPERIMENT.json": "7c966eaf26df2d326b94915b5449ae02eed7bc8abd4b19d3763c5ca52debdfc1",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\scripts\\experiment_one_month.py": "84a842b7d090954e5b8bb87920df42de2c17da137999b5714c98dcbdf263a6b4",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\Backend\\app\\forecast_engine.py": "fb27bbd71919e650b87689586c5c72f8b7b31d04909ee45d58417746c3677c08",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\scripts\\verify_forecast_coverage.py": "a0b8a3288f4b9c86d9f7ee7289a4af05081ad109e2bc6603c97b0e930f92c6d0",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\scripts\\audit_forecast_coverage.py": "e8e12909a60b2115c369acbe4b7edc88b0686d3035c605c625f73fe89b0c8232",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\scripts\\prepare_forecast_research.py": "ab5fae8c6a46a9bd8919075f483f3f066d2bca25d5bb3afe57c857ee9ebd93fe",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\ForecastingScope\\PAPER_REVIEW.txt": "e7b166ef0ef24688b189d36ac9a40c3ad52cc71ddc1c4eb3071203cb381006ca",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\scripts\\forecast_experiment_requirements.txt": "daf71d9377b59f3f5f85d7af7156642758c8d7e0aed59a4756a579566ca3102b",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\ForecastingScope\\ONE_MONTH_EXPERIMENT.txt": "f4c737e2536e1d84f712cbbcee683b904de66c542120a372037f5e1993e736c2",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\audits\\forecast-coverage\\karnataka-20261203-v1\\configured_crop_gaps.csv": "3ba80f2e1044a08c7db2f4ee12a894b90910aa706477c176713192d4af93515e",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\audits\\forecast-coverage\\karnataka-20261203-v1\\coverage_matrix.csv": "c716aad3f916145c6482f916a76a6f959c77c7b1ed847db6f6c36f826d9e79ab",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\audits\\forecast-coverage\\karnataka-20261203-v1\\eligible_research_series.csv": "e070ad37a66f4df12c9455452e66492d0794efe49eab59380bf0422304a2a611",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\audits\\forecast-coverage\\karnataka-20261203-v1\\monthly_candidates.csv": "c554e845ab2868df7e6bc07c89e802d9057ff8c43d4a18aa6a679f25dcd5e9c8",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\audits\\forecast-coverage\\karnataka-20261203-v1\\monthly_lineage.csv.gz": "5825d48f67190e67b66400a6030ba1cb38ef765106c33dedbfd1d8fb8ce7ab94",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\audits\\forecast-coverage\\karnataka-20261203-v1\\series_missing_inputs.csv": "c23491b3d722fda87f2501ff5b8f6f57a34fd8f8840921aab0f7856788578317",
+    "C:\\Users\\Preetam N Gowda\\OneDrive\\Desktop\\AgriValue\\audits\\forecast-coverage\\karnataka-20261203-v1\\unresolved_label_candidates.csv": "516e66cd80d4ece26d6ec6635707ed164147eec358c483bb40ac06009c0b7777"
+  },
+  "output_hashes": {
+    "configuration.json": "74746a47770180f3a71beec250a7738c623be147e3c8812aadafac0d6ec21642",
+    "exclusions.csv": "6b0490a7a145c807cdff917de42cd9d8cece999a76e0db489c694b1454880533",
+    "historical_predictions.csv": "cc1e82746928df6e5c75d61a8b269ac5b1dcedfe5f187a9aac654d4826841f14",
+    "metrics.csv": "3677cfdda380875ec3b7ecd4756db75ebf1ed77c8f89ac9320454395c87426f4",
+    "series_results.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+  },
+  "limitations": [
+    "No fitted models or empirical crop metrics when eligible_series is zero.",
+    "Retrospective reporting-date data; historical publication-time vintages unavailable.",
+    "Initial data snapshot/series eligibility is retrospective; each scored origin independently rechecks prior history.",
+    "Previous tests use labelled synthetic fixtures; they are not Karnataka observations.",
+    "Validation family selection, grids, lag inputs, scalers and ELM random map are project adaptations, not paper reproduction.",
+    "No publication gates changed or evaluated for these new model families; no database/API/interval/future forecast output."
+  ]
+}

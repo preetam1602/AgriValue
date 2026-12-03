@@ -1,0 +1,79 @@
+FARMER COMPARISON WORKFLOW — 3 DECEMBER 2026
+
+Connected flow
+Existing Home/Harvests/Markets/Profile navigation is preserved. A harvest's Compare
+sale options opens an inline panel with crop/harvest selection from real loaded
+records. It uses the existing farm, full-harvest quantity, grade and dates; older
+records remain accessible through existing pagination. No crop/grade is relabelled.
+
+Verified mapped market choices are paginated. Selected-market checks read source-
+verified current prices and saved, publication-gated forecasts; they never train.
+Unsupported crops, incompatible grades, missing mappings, expired/older prices,
+invalid radius/coordinates and absent sale-month forecasts have explicit states.
+No synthetic prices or unapproved source mappings are inserted to fill the screen.
+
+The farmer can supply attributed costs and dated terms, or use explicitly shown
+operator-verified references. Unknowns remain blank, explicit zero/false survive,
+and reference values are not copied back as caller-verified data. Every option is
+saved through the existing validated input endpoint. Separate quotes allow
+different markets/timings; positive expenses need payment dates and financing
+needs explicit applicability/costs. Cash availability/budget evidence stays separate.
+
+The comparison displays feasible ranks, itemized estimated returns, quantities,
+trips, funding needs, cash timing, assumptions, source/forecast/reporting dates,
+and all exclusions. Forecast points are not labelled guaranteed sale-day prices.
+Storage has no invented confidence or probability; a rank is not a recommendation.
+Partial sales, residue, outcomes, learned selection, admin interfaces and new
+top-level navigation were not added.
+
+Traceability and authorization
+Migration 0008 adds append-only crop_calculation_runs; complete calculation JSON
+and its original digest are committed with the actor audit event. Current context
+is captured from the verified read, never rebound to a later import watermark.
+Opening a saved run rechecks ownership/active advisor consent and marks changed
+context/imports/forecast/configuration/code/date as requiring recalculation. It
+does not rewrite old sources, values or ranks. UTC timestamps avoid browser-local
+misinterpretation. History pagination uses an exclusive older-ID boundary.
+Harvest deletion returns a clear 409 if input/result history exists, preserving
+lineage instead of cascading it away or raising an unhandled FK error.
+
+Repository conventions
+Read Docs/AGENTS.md and Docs/ui-design (1).md. Reused dashboard cards, controls,
+typography, palette, responsive grids, labeled form groups and expandable details.
+Opening the panel focuses its heading; errors have focus/status semantics. Busy
+states prevent duplicate writes, and request IDs/unmount cleanup discard outdated
+responses. Displayed harvest quantity is sent explicitly so unseen record changes
+cannot silently create a differently sized option.
+
+Checks
+- Full backend suite: 199 passed in 171.92 seconds.
+- Focused input/calculator/workflow checks: 50 passed.
+- Final workflow regression pass: 3 passed, including explicit no-training guards
+  around context, calculation and saved-history requests.
+- Frontend: 19 tests passed. Includes authenticated API forwarding, quote/date/
+  unit serialization, zero versus unknown, 7/8/30/31-day labels, and React-rendered
+  eligible/excluded/historical results with dates, itemization and escaped sources.
+- TypeScript and final Vite production build passed (40 modules).
+- The first build was blocked by sandbox parent-directory access; the permitted
+  outside-sandbox build succeeded. No application dependency was added.
+- git diff --check passed. Browser interaction/visual review was not performed;
+  the frontend checks were API/helper tests, React static rendering and build.
+
+Deployment and evidence limits
+No live database migration, source import or real-farm comparison was performed.
+Apply migration 0008 and compatible predecessors before enabling the deployed flow.
+The empty table intentionally cannot reconstruct earlier stateless responses.
+Source history/raw records and existing forecast publication gates are unchanged.
+The last reviewed archive still had zero eligible forecasts and no approved crop
+crosswalks. This integration exposes those gaps rather than enabling crops by
+assumption. Operational tariffs, crop loss/suitability and payment evidence still
+must come from verified configuration or users. Farmer screens remain English,
+matching the current application; full Kannada farmer-screen coverage remains
+the existing specification gap. Homepage examples remain labelled samples.
+
+Primary files
+Frontend/src/CropComparison.tsx, ComparisonResult.tsx, comparisonInputs.ts,
+comparisonTypes.ts; App.tsx/api.ts and scoped styles.
+Backend/app/crop_calculator.py, records.py, main.py; migration 0008 and registration.
+Backend/tests/test_comparison_workflow.py; frontend comparison/API tests.
+Final checksums and build metadata: verification.json.

@@ -1,0 +1,3 @@
+# Optional offline research only; application requirements remain unchanged.
+numpy==2.4.0
+scikit-learn==1.8.0

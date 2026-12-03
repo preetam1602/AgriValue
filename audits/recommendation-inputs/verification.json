@@ -1,0 +1,33 @@
+{
+  "verified": true,
+  "full_backend_suite": {
+    "passed": 175,
+    "seconds": 141.44,
+    "stage": "before removal of unused secondary snapshot index"
+  },
+  "final_recommendation_input_suite": {
+    "passed": 26,
+    "seconds": 16.04,
+    "stage": "after index removal"
+  },
+  "diff_check": "passed",
+  "live_migration_applied": false,
+  "operational_defaults_seeded": 0,
+  "ranking_implemented": false,
+  "ui_changed": false,
+  "dependencies_added": 0,
+  "limitations": [
+    "SQLite migration upgrade/downgrade tested; PostgreSQL application not performed.",
+    "Reference verification is trusted operator configuration; no operational references or rates populated.",
+    "All options remain unevaluated; price/source mapping and forecast gaps unchanged."
+  ],
+  "file_sha256": {
+    "Backend/app/recommendation_inputs.py": "9de9087892c993b311f8b9a836b430a8f0a45298dbb2ddf2ddf2eb80319fb63d",
+    "Backend/migrations/versions/0007_recommendation_inputs.py": "563a96ee6819255d37127f9c1ecc59ffdd35005168e1050069a45b47c4627d1a",
+    "Backend/tests/test_recommendation_inputs.py": "02ab899ba9c15d25c39c9c322f86c183561d1ffd277f646d3e895cc62f596b84",
+    "Backend/app/main.py": "75893209dddf41985ef3247d8bd216cce26195fed0db1dff355b34474722f6c8",
+    "Backend/migrations/env.py": "14306a34372b39b35c190b7e82721ad7160d76fb4641763d634f81cc3363b8e7",
+    "Backend/RECOMMENDATION_INPUTS.txt": "41353c58c346080a68e3451ee23136cefdb74006c54d179e5339d3f8c5e76b40",
+    "Backend/README.md": "68953c108db05f87a18639cda823a32462f23e3bed58babc0ec95727d534b451"
+  }
+}

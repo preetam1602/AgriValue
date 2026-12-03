@@ -14,6 +14,29 @@ async function loadClient() {
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}#${clientNumber++}`);
 }
 
+test('harvest comparison APIs keep quote bodies, saved IDs and scoped history boundaries', async () => {
+  globalThis.localStorage = memoryStorage(new Map([['agrivalue.session', JSON.stringify({ access_token: 'fixture-access', refresh_token: 'fixture-refresh', expires_in: 900 })]]));
+  globalThis.sessionStorage = memoryStorage(); globalThis.window = new EventTarget();
+  const originalFetch = globalThis.fetch; const requests = [];
+  globalThis.fetch = async (path, init) => { requests.push({ path, init }); return new Response(JSON.stringify({ items: [] })); };
+  try {
+    const { api } = await loadClient();
+    const quote = { source_id: 'source', market_id: 'm', values: { labour: { value: '0', unit: 'INR/qtl' } } };
+    await api.comparisonContext(7, { radius_km: '25', market_id: 'm', source_id: 'source', offset: 100 });
+    await api.saveComparisonInputs(7, quote);
+    await api.calculateCrop(7, { options: [{ snapshot_id: 9, expense_dates: {} }], radius_km: '25' });
+    await api.calculationHistory(7, 12);
+    await api.savedCalculation(7, 8);
+    assert.match(requests[0].path, /\/harvests\/7\/crop-comparison-context\?/);
+    assert.equal(new URL(requests[0].path, 'http://localhost').searchParams.get('radius_km'), '25');
+    assert.deepEqual(JSON.parse(requests[1].init.body), quote);
+    assert.equal(JSON.parse(requests[2].init.body).options[0].snapshot_id, 9);
+    assert.match(requests[3].path, /before_id=12/);
+    assert.equal(requests[4].path, '/api/v1/harvests/7/crop-calculations/8');
+    assert.ok(requests.every(r => r.init.headers.Authorization === 'Bearer fixture-access'));
+  } finally { globalThis.fetch = originalFetch; }
+});
+
 test('cursor APIs forward opaque continuations and keep page metadata', async () => {
   globalThis.localStorage = memoryStorage();
   globalThis.sessionStorage = memoryStorage();

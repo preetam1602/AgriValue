@@ -278,6 +278,16 @@ verification instructions are in `MARKET_DATASET_TESTING.md`.
 
 ## Monthly forecast evaluation
 
+Recommendation input snapshots are documented in [RECOMMENDATION_INPUTS.txt](RECOMMENDATION_INPUTS.txt).
+They reuse existing farms/harvests, require explicit provenance and effective dates,
+and report missing inputs without ranking or publishing an option. Migration 0007
+adds storage only; no operational crop/cost defaults are seeded.
+
+The [full-lot calculator](CROP_CALCULATOR.txt) compares supported sell-now and
+one-month storage inputs, with itemized net returns and dated cash constraints.
+It issues rankings only, with explicit exclusions and no profit probability or
+automatic storage recommendation.
+
 Forecast evaluation is an offline command. Apply migration `0004` with
 `python -m alembic upgrade head`, then run from `Backend`:
 

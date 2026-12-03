@@ -521,6 +521,23 @@ label, .card { overflow-wrap: anywhere; }
 .market-table th, .market-table td { padding: 16px 12px; border-bottom: 1px solid #dfe5dc; vertical-align: top; line-height: 1.6; }
 .market-table th { background: #f4f7ef; }
 .market-warning { color: #875013; }
+.crop-comparison { margin-bottom: 24px; }
+.comparison-content { padding: 24px; }
+.comparison-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px; border: 0; padding: 0; min-width: 0; }
+.comparison-fields label { display: flex; flex-direction: column; min-width: 0; }
+.crop-comparison input, .crop-comparison select { max-width: 100%; width: 100%; min-width: 0; }
+.comparison-fields .comparison-checkbox { flex-direction: row; align-items: center; gap: 10px; }
+.comparison-checkbox input { width: auto; }
+.crop-comparison fieldset { min-width: 0; border: 0; padding: 0; margin: 16px 0; }
+.crop-comparison summary { min-height: 48px; padding: 12px 0; cursor: pointer; font-weight: 600; }
+.crop-comparison button { min-height: 48px; margin: 8px 4px 8px 0; }
+.comparison-return strong { display: block; font-size: 28px; font-variant-numeric: tabular-nums; }
+.comparison-option-grid { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.comparison-amounts { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; font-variant-numeric: tabular-nums; }
+.comparison-amounts dd { margin: 0; text-align: right; }
+.comparison-amount-line { display: contents; }
+.comparison-results, .comparison-results details { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .comparison-content { padding: 16px; } }
 .market-results details { margin: 12px 0; }
 .market-results summary { cursor: pointer; font-weight: 600; }
 .market-results pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 380px; overflow: auto; background: #f5f7f2; padding: 12px; font-size: 12px; }

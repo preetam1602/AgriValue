@@ -1,10 +1,11 @@
 import type { Page, DirectoryEntry, MarketDirectory, MarketFilters, Prices, Forecasts, Evaluations } from './marketTypes';
+import type { ComparisonContext, CalculationRequest, CalculationResult, CalculationHistory, InputSnapshot } from './comparisonTypes';
 
 export type Language = 'en' | 'kn';
 type Tokens = { access_token: string; refresh_token: string; expires_in: number };
 export type Profile = { id: number; name: string | null; language: Language; role: string; status: string };
 export type Farm = { id: number; district: string; village: string; area_acres: string; latitude: string; longitude: string; vehicle_capacity_qtl: string; storage_capacity_qtl: string };
-export type Harvest = { id: number; farm_id: number; crop: string; variety: string; grade: string; quantity_qtl: string; harvest_date: string; latest_sale_date: string; warnings: string[] };
+export type Harvest = { id: number; farm_id: number; crop: string; variety: string; grade: string; quantity_qtl: string; harvest_date: string; latest_sale_date: string; warnings: string[]; cash_needed?: string | null; cash_needed_by?: string | null };
 export type ReferenceData = { pilot_districts: string[]; allow_manual_district?: boolean; crops: Record<string, { varieties: string[]; grades: string[]; bag_weight_kg: number | null }>; max_storage_months: number; max_farm_acres: number; date_limits?: { harvest_min: string; harvest_max: string; sale_min: string; sale_max: string } };
 
 const storageKey = 'agrivalue.session';
@@ -134,6 +135,11 @@ function queryString(params: Record<string, string | number | undefined>) {
 }
 
 export const api = {
+  comparisonContext: (harvestId: number, params: { radius_km: string; offset?: number; market_id?: string; source_id?: string }) => request<ComparisonContext>(`/harvests/${harvestId}/crop-comparison-context${queryString(params)}`),
+  saveComparisonInputs: (harvestId: number, body: unknown) => request<InputSnapshot>(`/harvests/${harvestId}/recommendation-inputs`, 'POST', body),
+  calculateCrop: (harvestId: number, body: CalculationRequest) => request<CalculationResult>(`/harvests/${harvestId}/crop-calculations`, 'POST', body),
+  calculationHistory: (harvestId: number, before_id?: number) => request<CalculationHistory>(`/harvests/${harvestId}/crop-calculations${queryString({ before_id })}`),
+  savedCalculation: (harvestId: number, runId: number) => request<CalculationResult>(`/harvests/${harvestId}/crop-calculations/${runId}`),
   markets: (params: { latitude?: number; longitude?: number; radius_km?: number; limit?: number; offset?: number } = {}) => request<MarketDirectory>(`/market-data/markets${queryString(params)}`),
   marketCrops: (market_id: string, offset = 0) => request<Page<DirectoryEntry>>(`/market-data/crops${queryString({ market_id, limit: 100, offset })}`),
   marketVarieties: (crop_id: string, market_id: string, offset = 0) => request<Page<DirectoryEntry>>(`/market-data/varieties${queryString({ crop_id, market_id, limit: 100, offset })}`),

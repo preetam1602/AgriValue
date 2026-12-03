@@ -1,0 +1,84 @@
+ONE-MONTH OFFLINE EXPERIMENT — 3 DECEMBER 2026
+
+Outcome
+The experiment runner is implemented and was run against the independently
+validated coverage artifact. The run completed as completed_no_eligible_series:
+  eligible series: 0
+  compared series: 0
+  empirical Karnataka MAE/MAPE values: unavailable, not zero error
+  validation-selected Karnataka models: none
+  historical model predictions: 0
+  future forecasts: 0
+  intervals: 0
+All 10,848 upstream source-specific series are listed in exclusions.csv. No
+monthly candidate, source merge, relaxed threshold or synthetic observation was
+substituted to make model comparisons appear possible.
+
+This completes the experiment infrastructure, not an empirical demonstration
+that ANN, SVR, ELM or either benchmark works for a Karnataka crop. Data acquisition
+and verified mappings/metadata remain necessary before a real comparison can run.
+
+Protocol and adaptation
+ForecastingScope/ONE_MONTH_EXPERIMENT.txt documents calendar lags 1/2/3/12,
+training-only scaling, expanding chronological origins, the 12-month validation
+and final 12-month test windows, bounded tuning grids and deterministic tie rules.
+ONE_MONTH_EXPERIMENT.json is snapshotted in the artifact directory.
+
+ANN, RBF SVR and ELM model families come from the supplied IEEE Access 2020 paper.
+Python implementations, lag design, tuning grids, fixed seed, scaling and split
+design are project adaptations. This is NOT the paper's learned RF/SVM selector,
+MRMR reduction or a reproduction of its reported China results. No model can be
+declared superior from this empty run.
+
+For future eligible inputs, the runner chooses configurations and model families
+on validation MAE only, then freezes choices before holdout scoring. All five
+families use identical calendar target sets. Missing targets/lags remain missing;
+no shuffled validation or full-data scaling occurs. The existing history rule is
+rechecked at every origin. Earlier observed test actuals may enter later rolling
+fits, but never hyperparameter/family reselection. Failed model folds do not
+produce a selectively shortened holdout comparison. Report MAE in original price
+units, MAPE in percent and sample counts independently per series/model/window.
+
+Artifacts
+audits/forecast-experiment/one-month-20261203-v1/
+  report.json: completion/status, upstream verification, policy, environment and
+    18 input / 5 output hashes.
+  configuration.json: exact experimental settings.
+  exclusions.csv: every ineligible series and upstream reasons.
+  metrics.csv, historical_predictions.csv: header-only because no series qualifies.
+  series_results.json: empty; no learned models or synthetic scores included.
+
+Inputs refer back to audits/forecast-coverage/karnataka-20261203-v1 and its
+independent verification.json. The upstream reasons remain missing old-source
+grades, insufficient usable newer-source history, unknown recent-snapshot units,
+unverified local download provenance and unresolved crop/variety/grade mappings.
+See audits/forecast-coverage/FINDINGS.txt for exact counts and data limitations.
+
+Dependency and publication boundaries
+Only optional offline NumPy/scikit-learn requirements were declared, pinned to
+the installed versions; no packages needed installation. SciPy/threadpoolctl
+versions are recorded as transitive dependencies. Application dependencies,
+forecast registry, production publication gates, database, API and UI are unchanged.
+No model serialization or current/future forecast output is added. New model
+families are research-only; existing freshness, baseline, error and interval gates
+are not waived by a validation win. No interval evaluation or publication is
+performed by this runner.
+
+Verification
+Result consistency and input/output checksum verification passed: 18 inputs,
+5 outputs, 10,848 exclusion rows, zero metric/prediction rows and zero intervals.
+Numerical model tests use explicitly labelled artificial fixtures, never crop data.
+Detailed final test results and report checksum are in verification.json.
+
+Reproduce
+From the repository root, choose a NEW output directory:
+  python scripts/experiment_one_month.py --coverage audits/forecast-coverage/karnataka-20261203-v1 --verification audits/forecast-coverage/verification.json --output audits/forecast-experiment/NEW_RUN
+  python -m unittest discover -s scripts -p "test_*.py"
+From Backend:
+  python -m pytest tests/test_forecasts.py -q
+
+Limitations
+Original raw files were verified by the upstream audit; this run rechecks derived
+artifacts and their counts/lineage, not all raw bytes again. Reporting-date
+revisions are not publication-time vintages. Cross-platform floating-point
+identity is not promised. No recommendation or profitability claims are made.

@@ -5,6 +5,8 @@ from app.config import settings
 from app.db import Base
 from app import market_models  # noqa: F401 - register market-data metadata
 from app import forecast_models  # noqa: F401
+from app import recommendation_inputs  # noqa: F401
+from app import crop_calculator  # noqa: F401
 from app import models  # noqa: F401 — register metadata
 
 if context.is_offline_mode():

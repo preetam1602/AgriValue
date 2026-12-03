@@ -1,0 +1,11 @@
+configured_crop,exact_label_candidates,approved_mapping,status
+Ragi,[],False,no_exact_label_evidence_not_proof_crop_absent
+Paddy,[],False,no_exact_label_evidence_not_proof_crop_absent
+Maize,"[{""id"":""cmd_43bee3026c60db90dbb96573a7d96da8f9995d7dbfc3f9acbe6901feee298ed5"",""source_id"":""snapshot"",""names"":[""Maize""]},{""id"":""cmd_490e0dfe705f57507c74371e81feaf240905544ef434cf3f9d5998c81dc2a6ee"",""source_id"":""new"",""names"":[""Maize""]},{""id"":""cmd_6faf0c9452463b41f51bc884cbae7301916a5c65116d6fa1cf73485f6e6a308e"",""source_id"":""old"",""names"":[""Maize""]},{""id"":""audit_cmd_ff9d11a651cf9a2df853889f5fcae5e08528bfdd6c56d436685b1de9cebcda60"",""source_id"":""local_download_b38e8d2c9f2361c3a9eb50e13d62ef3e6e899fd92436b5274599497c655c3e10"",""names"":[""Maize""]}]",False,unresolved_mapping
+Jowar,[],False,no_exact_label_evidence_not_proof_crop_absent
+Bajra,[],False,no_exact_label_evidence_not_proof_crop_absent
+Groundnut,"[{""id"":""cmd_8bdac1472088fb0f301b5d8353dd3c6d282940af5ab3b1cc805667ec4a8ae83f"",""source_id"":""old"",""names"":[""Groundnut""]},{""id"":""cmd_a5c159b1e2439f218b35107eef8ba024211201e78311493172bc8b3b62c8e4fd"",""source_id"":""snapshot"",""names"":[""Groundnut""]},{""id"":""cmd_df7a9cba58149b6ed47c7a708328c91bbf77984b8cc1294cce168d3cccba528e"",""source_id"":""new"",""names"":[""Groundnut""]},{""id"":""audit_cmd_2cfb6d0821b8d9e1cf112fa0221873ef12336154861ab6c31c48f72a3faa69af"",""source_id"":""local_download_b38e8d2c9f2361c3a9eb50e13d62ef3e6e899fd92436b5274599497c655c3e10"",""names"":[""Groundnut""]}]",False,unresolved_mapping
+Red gram,[],False,no_exact_label_evidence_not_proof_crop_absent
+Green gram,[],False,no_exact_label_evidence_not_proof_crop_absent
+Sunflower,"[{""id"":""cmd_f87cea2d19fff081e676408a09952e37a374f820cc9623c846bdc88275a0758a"",""source_id"":""old"",""names"":[""Sunflower""]}]",False,unresolved_mapping
+Sugarcane,[],False,no_exact_label_evidence_not_proof_crop_absent

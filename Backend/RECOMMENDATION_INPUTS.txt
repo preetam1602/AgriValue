@@ -1,0 +1,141 @@
+RECOMMENDATION INPUT PREPARATION — NO RANKING
+3 December 2026
+
+What is implemented
+An append-only input snapshot linked to an existing Harvest and its existing Farm.
+Neither farm nor harvest schemas changed. No crop, rate, loss, verified reference,
+warehouse, price, forecast, interval or recommendation is seeded. Development crop
+choices are not an approved statewide crop catalogue or market-data crosswalk.
+
+POST /api/v1/harvests/{harvest_id}/recommendation-inputs
+GET  /api/v1/harvests/{harvest_id}/recommendation-inputs/{snapshot_id}
+
+Both require authentication and current ownership/advisor consent. POST uses the
+existing write authorization; admin read-only access follows existing rules.
+Every save creates a new snapshot and an audit event in the same transaction.
+No update/delete/list endpoint or UI is added. Saved provenance, values, context
+and validation remain as-of that snapshot. GET flags requires_revalidation if
+farm/harvest/configuration changes or the server IST date advances; it never
+rewrites historical values to newer defaults.
+
+Option context
+storage_months=0 denotes sell-now; otherwise an integer 1-6, also bounded by the
+existing configured maximum. The sale date is the current IST date plus that
+many calendar months, reusing records.add_months. The harvest latest-sale date
+still bounds it. quantity_qtl defaults to the saved harvest quantity, or accepts
+a positive explicit amount not exceeding that quantity. No sale split is built.
+Source/market IDs must be supplied together and identify the same existing market.
+This is not verification of a harvest crop/variety/grade-to-source mapping.
+
+Every factual value has value, unit and evidence. Evidence requires:
+  kind: farmer_input or verified_reference
+  source: nonblank quote/reference description or locator
+  effective_from: date
+  effective_to: inclusive date or explicitly open-ended/null
+Verified references also require verified_by and verified_on. Caller-supplied
+values MUST be farmer_input; callers cannot claim reference verification.
+Server snapshot entered_by/created_at supplies the actor and capture timestamp.
+A farmer quote remains labelled farmer_input even if its description cites a
+publication. This endpoint does not independently authenticate documents/quotes.
+
+Required values and exact units
+All numeric amounts use finite nonnegative Decimal values with explicit units;
+there is no default zero, rate conversion or inferred free service.
+Field                  Unit                  Applies
+distance               km                    Every option, one-way distance
+transport_rate         INR/vehicle-km        Every option
+commission             percent/revenue       Every option
+market_fee             percent/revenue       Every option
+labour                 INR/qtl               Every option
+payment_delay          day                   Every option, nonnegative integer
+storage_suitable       boolean               Storage only, explicit True/False
+storage_conditions     description           Storage only, nonblank conditions
+storage_limit          month                 Storage only, evidenced crop duration
+available_storage      qtl                   Storage only, current own-store space
+loss_rate              percent/month         Storage only, FSD linear-loss basis
+storage_rate           INR/qtl/month         Storage only
+storage_handling       INR/lot               Storage only
+waiting_applicable     boolean               Storage only, explicit applicability
+waiting_rate           percent/month         When waiting_applicable is True
+vehicle_capacity       qtl                   Optional quote/override; otherwise
+                                             reuse saved farm vehicle capacity
+
+Percent loss, commission and fee values lie in 0-100; waiting rate is nonnegative
+without a new domain cap. A percent is supplied as percent, not decimal fraction.
+Boolean amounts, fractional day/month counts, NaN/Infinity, negative amounts,
+wrong units, blank provenance and reversed effective dates are rejected.
+An explicitly evidenced zero charge or zero loss is allowed and preserved.
+
+distance_basis is road_quote or straight_line_estimate and is required separately.
+Straight-line distance remains an estimate; no road distance is inferred. The
+transport rate is per vehicle-km, not per qtl; future costing would use the FSD
+round-trip/trip-count rule. This code computes neither trips nor costs.
+
+Storage validation is limited to own storage because the repository has no
+verified warehouse availability catalogue. Declared available space must not
+exceed the saved farm's total storage, and must cover the selected quantity.
+It is not assumed that total capacity is currently free. Suitability must refer
+to this harvest crop, conditions and evidenced duration; no generic grain profile
+enables a perishable crop. A false suitability, excessive duration or linear loss
+exhausting sale quantity makes the option unevaluable. No net return is computed.
+
+Effective dates
+Storage suitability/conditions/limit/availability, loss, storage charges and
+applicable waiting terms must cover the entire current-to-sale interval. Market
+charges, transport and payment terms must cover the sale date. Reference review
+cannot be dated after the snapshot date. Expired, future-only or missing essential
+values are saved as explicit input gaps rather than replaced with assumptions.
+
+Payment date is sale date plus the explicit payment delay. It is retained beside
+the existing harvest cash deadline, without assuming same-day cash or calculating
+whether proceeds cover the amount. Delayed payment financing is a separate pending
+dependency, not automatically free or charged. For applicable waiting costs the
+rate is captured; the FSD base is the best sell-now net return, which remains
+pending because there is no ranking/net-return engine here. A farmer-entered
+number is not silently substituted for a calculated best-sell-now baseline.
+
+Configurable references, no populated defaults
+An operator may add recommendation_input_profiles to each existing CROPS[crop]
+configuration. It is a list of profiles with exact crop, variety, grade, farm_id,
+source_id, market_id and values fields. All scope keys must match the candidate; no aliases,
+cross-source fallback or crop wildcard is used. In values, use the field/evidence
+schema above and verified_reference provenance, including reviewer/date and a
+reference locator/description. Configuration is trusted operator input; checking
+that the cited document actually supports a value is the operator's responsibility.
+Document worked examples are not verified operational references.
+
+There are currently NO such default profiles. Farmer inputs can override a matched
+reference field, remain labelled as farmer inputs, and both the reference and
+resolved value are retained. Changed storage conditions invalidate inherited
+suitability/duration/loss/space/storage-cost evidence unless explicitly resupplied.
+Farm scope prevents reusing another farm's distance or capacity quote. Malformed
+or multiply matching profiles fail closed
+with a configuration gap. No newest/cheapest profile or overlapping version is
+silently chosen. New snapshots capture changed effective-dated references; old
+snapshots retain original values. This is configuration reuse, not a new admin UI.
+
+Completeness is not evaluability
+validation.input_complete only means required input/storage checks have no gaps.
+validation.option_evaluable is ALWAYS False in this preparation stage.
+Missing values produce unevaluable_missing_inputs. Otherwise the status is
+unevaluated_dependencies_pending. Pending work is explicitly listed: verified
+crop/source mappings, compatible prices/freshness, radius/distance eligibility,
+net returns/cash coverage; storage additionally requires an approved horizon and
+storage-outperformance evidence, and any applicable waiting-cost base.
+No price/history import is changed and no forecast publication gate is bypassed.
+
+Migration and validation
+0007_recommendation_inputs adds the snapshot table with its primary key only.
+It seeds nothing and does not alter existing records. No live migration was applied
+by this work. Apply the repository migration chain through 0007 before using the
+new endpoints. Tests exercise isolated databases, including upgrade/downgrade.
+All numeric values in tests are labelled artificial fixtures, never defaults.
+
+Remaining data gaps
+The existing audit found no eligible forecasting series and no approved farmer
+crop/variety/grade crosswalks. Crop-specific storage evidence, operational loss
+rates, actual available capacity, effective tariffs/quotes, market charges, payment
+terms and waiting applicability still need verified sources or farmer declarations.
+There is no verified all-Karnataka cultivation catalogue or warehouse inventory.
+This implementation stores those inputs when provided; it does not invent them,
+approve source equivalences or declare any crop/option currently supported.

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import PublicHome from './PublicHome';
 import Markets from './Markets';
+import CropComparison from './CropComparison';
 import FarmLocation from './FarmLocation';
 import VehicleCapacity from './VehicleCapacity';
 import { storageOverflow } from './storageCapacity';
@@ -21,6 +22,7 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [farms, setFarms] = useState<Farm[]>([]);
   const [harvests, setHarvests] = useState<Harvest[]>([]);
+  const [comparisonHarvestId, setComparisonHarvestId] = useState<number | null>(null);
   const [farmNext, setFarmNext] = useState<string | null>(null);
   const [harvestNext, setHarvestNext] = useState<string | null>(null);
   const [moreBusy, setMoreBusy] = useState(false);
@@ -269,9 +271,11 @@ export default function App() {
           {notice && screen !== 'add-harvest' && <p className="status" role="status">{notice}</p>}
           <section className="screen" hidden={screen !== 'home'}><DashboardHome profile={profile} harvests={harvests} loading={loading} hasMore={Boolean(harvestNext)} /></section>
           <section className="screen" hidden={screen !== 'harvests'}><header className="dashboard-page-heading"><div><p className="eyebrow">YOUR CROP RECORDS</p><h1>Harvest records</h1><p>Your saved crop, quantity and sale details.</p></div><a className="button primary" href="#add-harvest"><DashboardIcon name="plus" />Add harvest</a></header>
+            {screen === 'harvests' && harvests.some(h => h.id === comparisonHarvestId) && <CropComparison key={comparisonHarvestId} harvest={harvests.find(h => h.id === comparisonHarvestId)!} harvests={harvests} selectHarvest={setComparisonHarvestId} close={() => setComparisonHarvestId(null)} />}
             {!loading && !harvests.length && <article className="dashboard-panel dashboard-empty"><span className="empty-crop"><DashboardIcon name="harvests" /></span><h2>No saved harvests yet</h2><p>Your crop records will appear here once you add a harvest.</p></article>}
             <div className="panel-grid harvest-record-grid">{[...harvests].sort((a, b) => b.id - a.id).map(harvest => <article className="card" key={harvest.id}><h2>{harvest.crop} / Harvest #{harvest.id}</h2><p>{harvest.variety} / {harvest.grade}</p><p>{harvest.quantity_qtl} quintals</p><p>Farm: {farms.find(farm => farm.id === harvest.farm_id)?.village ?? harvest.farm_id}</p><p>Harvested: {harvest.harvest_date}<br />Latest sale: {harvest.latest_sale_date}</p>
               {harvest.warnings.includes('QUANTITY_EXCEEDS_STORAGE') && <p className="storage-warning">This harvest exceeds the recorded farm storage capacity. Plan a sale or extra storage for the excess.</p>}
+              <button type="button" className="button" disabled={busy || loading} onClick={() => setComparisonHarvestId(harvest.id)}>Compare sale options</button>
               {deleteHarvestId === harvest.id ? <div role="group" aria-label={`Delete ${harvest.crop} harvest #${harvest.id}?`}><p>Delete this harvest and any straw records linked to it? This cannot be undone.</p><div className="session-actions"><button type="button" className="button" disabled={busy} onClick={() => setDeleteHarvestId(null)}>Keep harvest</button><button type="button" className="button danger" disabled={busy} aria-busy={busy} onClick={() => void deleteHarvest(harvest.id)}>{busy ? 'Deleting...' : 'Yes, delete'}</button></div></div> : <button type="button" className="button danger" disabled={busy || loading} aria-label={`Delete ${harvest.crop} harvest #${harvest.id}`} onClick={() => setDeleteHarvestId(harvest.id)}>Delete harvest</button>}
             </article>)}</div>
           <p className="field-help">{harvests.length} harvest records loaded{harvestNext ? '; more records are available.' : '.'}</p>

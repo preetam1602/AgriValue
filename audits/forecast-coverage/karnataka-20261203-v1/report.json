@@ -1,0 +1,279 @@
+{
+  "completed": true,
+  "stage": "coverage_and_preparation_only",
+  "as_of": "2026-12-03",
+  "paper": {
+    "doi": "10.1109/ACCESS.2020.2971591",
+    "reproduction": false
+  },
+  "policy": {
+    "min_train_months": 36,
+    "max_missing_fraction": 0.2,
+    "test_months": 12,
+    "selection_months": 12,
+    "min_scored_months": 9,
+    "min_calibration_errors": 20,
+    "nominal_coverage": 0.8,
+    "min_coverage": 0.7,
+    "max_relative_width": 0.75,
+    "max_wape": 0.25,
+    "challenger_improvement": 0.05,
+    "min_days_per_month": 5
+  },
+  "original_bundle_verification": {
+    "verified": true,
+    "rows": 708964,
+    "sources": {
+      "old": 603696,
+      "new": 104694,
+      "snapshot": 574
+    },
+    "numeric_values_preserved": true,
+    "lineage_one_to_one": true,
+    "directory_references_valid": true,
+    "output_hashes_verified": 11
+  },
+  "downloads": [
+    {
+      "path": "processed\\live-mandi\\karnataka-20261125T150149Z.jsonl",
+      "status": "locally_completed_not_import_verified",
+      "rows": 551,
+      "source_id": "local_download_b38e8d2c9f2361c3a9eb50e13d62ef3e6e899fd92436b5274599497c655c3e10",
+      "canonical_collector_sha256": "b38e8d2c9f2361c3a9eb50e13d62ef3e6e899fd92436b5274599497c655c3e10",
+      "file_sha256": "d56838f989bb94fc1c5558d87911d191f84ea81ed9fa2d7ca7be231c1ebcb9cb",
+      "publisher_authentication": "not established by local files"
+    },
+    {
+      "path": "processed\\live-mandi\\karnataka-20261125T150049Z.jsonl",
+      "status": "excluded_no_completion_marker",
+      "rows": 100,
+      "file_sha256": "f67b2e60a8073eeb5d7102d111a6bc249db74137c1cd29c01d7ef07a6e480582"
+    }
+  ],
+  "rows_by_source": {
+    "old": 603696,
+    "new": 104694,
+    "snapshot": 574,
+    "local_download_b38e8d2c9f2361c3a9eb50e13d62ef3e6e899fd92436b5274599497c655c3e10": 551
+  },
+  "total_rows": 709515,
+  "series": 10848,
+  "source_scoped_crop_ids": 482,
+  "source_scoped_market_ids": 589,
+  "usable_monthly_candidates": 6461,
+  "monthly_lineage_memberships": 93436,
+  "eligible_series_by_source": {
+    "local_download_b38e8d2c9f2361c3a9eb50e13d62ef3e6e899fd92436b5274599497c655c3e10": 0,
+    "new": 0,
+    "old": 0,
+    "snapshot": 0
+  },
+  "eligible_monthly_rows": 0,
+  "series_exclusion_counts": {
+    "unknown_unit": 1125,
+    "insufficient_monthly_history": 10848,
+    "too_many_missing_months": 9229,
+    "unknown_grade": 6150
+  },
+  "unresolved_label_groups": 350,
+  "configured_crops_without_exact_label_evidence": [
+    "Ragi",
+    "Paddy",
+    "Jowar",
+    "Bajra",
+    "Red gram",
+    "Green gram",
+    "Sugarcane"
+  ],
+  "statewide_missing_crops": "not determinable: verified inventory of crops grown in Karnataka absent",
+  "missing_global_inputs": [
+    "verified Karnataka grown-crop catalogue",
+    "approved farmer-to-source crop/variety/grade mappings",
+    "historical publication-time vintages",
+    "IEEE feature-count/list clarification and reproducible lag/split/missing-data protocol"
+  ],
+  "limitations": [
+    "Local archive, not live API or application DB import history; corrections/reverts cannot be reconstructed from these files.",
+    "Derived operations/research bundles are not additional independent observations; failed/unmarked downloads excluded.",
+    "Calendar gaps are not inferred trading-day absences. Unknown origin retained as its own identity; unknown grade/unit not filled.",
+    "Monthly candidates are diagnostic only; eligibility is existing data-history policy, not evaluated forecast support or paper selector readiness.",
+    "Raw byte hashes match prior manifests; historical raw row counts reused from that exact hashed inventory, not rescanned across all states.",
+    "No models, historical winner labels, forecast errors, intervals, recommendations or crop suitability scores generated."
+  ],
+  "input_hashes": [
+    {
+      "path": "Backend\\app\\development_crops.json",
+      "sha256": "1fef5280978681a078cd01205785ef89897e01b612c5e0657d19286541390048",
+      "unchanged": true
+    },
+    {
+      "path": "Backend\\app\\forecast_engine.py",
+      "sha256": "fb27bbd71919e650b87689586c5c72f8b7b31d04909ee45d58417746c3677c08",
+      "unchanged": true
+    },
+    {
+      "path": "Datasets\\9ef84268-d588-465a-a308-a864a43d0070 (1).csv",
+      "sha256": "20a59d6a846c7d8f8f4d3bc8707dbcec70bf6d870fd5ab71aa7c7deab3fee090",
+      "unchanged": true
+    },
+    {
+      "path": "Datasets\\APMC_Arrivals_And_Prices__New_Source_download\\apmc-arrivals-and-prices-new-source.csv",
+      "sha256": "f8a4372f3c4d532cc0a1a584933b9cfded8f71a6648e4724497976bcbc0025e3",
+      "unchanged": true
+    },
+    {
+      "path": "Datasets\\APMC_Arrivals_And_Prices__New_Source_download\\APMC_Arrivals_And_Prices__New_Source_codebook.xlsx",
+      "sha256": "95b335088d28d9722da6034dd720ad30e2dc36a7941ce99c9b33b816874ae9c4",
+      "unchanged": true
+    },
+    {
+      "path": "Datasets\\APMC_Arrivals_And_Prices__Old_Data_download\\apmc-arrivals-and-prices-old-data.csv",
+      "sha256": "2f833ccf541c8c157872c8eac631b9d556b6fe4588afd26b2ceef2dd9c262276",
+      "unchanged": true
+    },
+    {
+      "path": "Datasets\\APMC_Arrivals_And_Prices__Old_Data_download\\APMC_Arrivals_And_Prices__Old_Data_codebook.xlsx",
+      "sha256": "f572e9a645cddfd8574d13449432ac027ab2b05a1887d3c4aaf0e68ff7a56ac7",
+      "unchanged": true
+    },
+    {
+      "path": "Datasets\\doc_10300_20261029_11082501.pdf",
+      "sha256": "44f2f5fa402c34276ae419e3e73248352496e7de0a400a6bf1f4d057eb934872",
+      "unchanged": true
+    },
+    {
+      "path": "Datasets\\eNAM_Directory_20210720.pdf",
+      "sha256": "10bdc3e2e9619a99a49fdd91aededecc9c727d9cad74182ad71f8238cd304eaa",
+      "unchanged": true
+    },
+    {
+      "path": "Docs\\Forecasting_Agricultural_Commodity_Prices_Using_Model_Selection_Framework_With_Time_Series_Features_and_Forecast_Horizons.pdf",
+      "sha256": "efc4ce339fa7b310a8b02964ad9364ab289b88b3f4a4ac9016e6915856eb1445",
+      "unchanged": true
+    },
+    {
+      "path": "ForecastingScope\\PAPER_REVIEW.txt",
+      "sha256": "e7b166ef0ef24688b189d36ac9a40c3ad52cc71ddc1c4eb3071203cb381006ca",
+      "unchanged": true
+    },
+    {
+      "path": "ForecastingScope\\SCOPE.txt",
+      "sha256": "b9169fc2c133266575111c8a03db1ae6e920b68681e4103c42d1f03fd0b1a400",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\codebooks.json",
+      "sha256": "f154fe7fd1d5303eeaaf5ee075c04b78901f0acaad210d5eaad095ac5d9a0c30",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\commodity_crosswalk_candidates.csv",
+      "sha256": "6f2d3ae4f8718d9681b4b5df14e603fda60fbea5e1c2a8b3f2526084171dda1c",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\commodity_directory.csv",
+      "sha256": "98ead12a6b913606f1c38c31144e43dcaca594c311c3a2cc1452c518a3009139",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\manifest.json",
+      "sha256": "5c7eea9d7ec97b97b3827c6ee9d45c4a99000e3fb3eefb1ffa9ff4bd28885929",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\market_crosswalk_candidates.csv",
+      "sha256": "62fcaaf74fbecab3e9c62ea0f1102410d27b3d21ad3438a7fcaca03b3a52a192",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\market_directory.csv",
+      "sha256": "1b9cb235447ed307fa449a5cf604876b37a20be3741c5a066b821b199d82477a",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\observation_conflicts.csv",
+      "sha256": "ce3eaa9d235b683488d56ba3a4e594d6ff8d09c0dbcb1202652a7a1c55ff91ba",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\price_observations.csv.gz",
+      "sha256": "7fed042a9c32e0899cf787f909a82675c8f782ab1945c557107b6cac17ffde26",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\quality_issues.csv.gz",
+      "sha256": "d20b46ad1b59ff64eac67d4d6a3ad2961d6cd59cf06c14c4af4fc76a165f7627",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\rejected_records.csv.gz",
+      "sha256": "2b59172ab61b1cabe74f6bccba948a4bce33120be40e4194d2ca2b47f5ebb423",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\run_report.txt",
+      "sha256": "70f20ab8e31f9a20a57d58727c27be110ff408413c2c20afd9e07fb2e6f03150",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\karnataka\\source_rows.csv.gz",
+      "sha256": "6f6946ac3aa4e34a4da3701368719c05e0912e08986729fa1c1585784d2ca011",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\live-mandi\\karnataka-20261125T150049Z.jsonl",
+      "sha256": "f67b2e60a8073eeb5d7102d111a6bc249db74137c1cd29c01d7ef07a6e480582",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\live-mandi\\karnataka-20261125T150149Z.csv",
+      "sha256": "1cd816f3bd23329c57c31d668b4e9805d234a9db124d692ae1ec6675fb8a6548",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\live-mandi\\karnataka-20261125T150149Z.jsonl",
+      "sha256": "d56838f989bb94fc1c5558d87911d191f84ea81ed9fa2d7ca7be231c1ebcb9cb",
+      "unchanged": true
+    },
+    {
+      "path": "processed\\live-mandi\\karnataka-20261125T150149Z.summary.json",
+      "sha256": "cfad78dcacf8880b1975c3a5805f920942b8d57c3a8a1f2eb4a753dc5dadeebb",
+      "unchanged": true
+    },
+    {
+      "path": "scripts\\audit_apmc.py",
+      "sha256": "4194b9e96fa9f4551c3254b2cc7d0b78b90332e1ed7f1fdcf22637f712a70cf0",
+      "unchanged": true
+    },
+    {
+      "path": "scripts\\audit_forecast_coverage.py",
+      "sha256": "e8e12909a60b2115c369acbe4b7edc88b0686d3035c605c625f73fe89b0c8232",
+      "unchanged": true
+    },
+    {
+      "path": "scripts\\prepare_forecast_research.py",
+      "sha256": "ab5fae8c6a46a9bd8919075f483f3f066d2bca25d5bb3afe57c857ee9ebd93fe",
+      "unchanged": true
+    },
+    {
+      "path": "scripts\\standardize_karnataka.py",
+      "sha256": "222ed63c66aabfe7840e3cc18c357b665c2931bd14364dffe6defaa5f510d4fc",
+      "unchanged": true
+    },
+    {
+      "path": "scripts\\verify_karnataka.py",
+      "sha256": "6f48bb3217aadb2bc817018543c34f9485114aaab3d9f8423996ce793d362e8c",
+      "unchanged": true
+    }
+  ],
+  "output_hashes": {
+    "configured_crop_gaps.csv": "3ba80f2e1044a08c7db2f4ee12a894b90910aa706477c176713192d4af93515e",
+    "coverage_matrix.csv": "c716aad3f916145c6482f916a76a6f959c77c7b1ed847db6f6c36f826d9e79ab",
+    "eligible_research_series.csv": "e070ad37a66f4df12c9455452e66492d0794efe49eab59380bf0422304a2a611",
+    "monthly_candidates.csv": "c554e845ab2868df7e6bc07c89e802d9057ff8c43d4a18aa6a679f25dcd5e9c8",
+    "monthly_lineage.csv.gz": "5825d48f67190e67b66400a6030ba1cb38ef765106c33dedbfd1d8fb8ce7ab94",
+    "series_missing_inputs.csv": "c23491b3d722fda87f2501ff5b8f6f57a34fd8f8840921aab0f7856788578317",
+    "unresolved_label_candidates.csv": "516e66cd80d4ece26d6ec6635707ed164147eec358c483bb40ac06009c0b7777"
+  }
+}

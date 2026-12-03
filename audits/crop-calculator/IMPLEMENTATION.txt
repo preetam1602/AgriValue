@@ -1,0 +1,71 @@
+FULL-LOT SELL-NOW / ONE-MONTH CALCULATOR — 3 DECEMBER 2026
+
+Implemented
+Backend/app/crop_calculator.py separates Decimal calculation/ranking from the
+database adapter. POST /api/v1/harvests/{id}/crop-calculations reuses existing
+Farm/Harvest records, authorized input snapshots and prior input/storage checks.
+It requires reviewed exact source mappings and original-row verified prices;
+storage additionally needs the existing publication-gated forecast for its actual
+sale month. It never accepts client-supplied prices or approval booleans.
+
+It calculates saleable quantity, revenue, rounded invoice cost lines, rounded-up
+vehicle trips, itemized commission/fees/labour/transport/storage/handling/financing,
+applicable waiting opportunity cost and net return. Waiting uses the best feasible
+submitted sell-now base, not an invented principal or negative-cost benefit.
+All returned alternatives are full-lot and mutually exclusive; optional budgets
+and available cash are not pooled across alternatives.
+
+Expense dates and payment delay are explicit. The calculator excludes receipts
+after cash deadlines, reserves known later bills, and checks the largest dated
+cash shortfall against declared available funds. Missing necessary funding,
+financing declarations or payment dates remain unevaluable. Transport budgets,
+storage conditions/capacity, sale deadlines and source/radius limits are enforced.
+Unknown applicable costs are never zero-filled. Zero is accepted only when
+declared/evidenced or structurally non-applicable to that action.
+
+Feasible options rank by estimated net return with deterministic ties. Every
+excluded or unevaluable option retains reasons and any available calculations.
+No confidence, profit probability, prediction interval or safe-storage claim is
+invented. recommendation_issued remains False, including when storage ranks first.
+The FSD probability-based final storage recommendation is not implemented by a
+point-price ranking. No partial sale, residue integration or learned selector.
+
+Verification
+- Full backend suite: 196 passed (185.49 seconds).
+- Focused calculator suite: 21 passed. Covered itemized exact arithmetic, loss,
+  waiting base, trip rounding, explicit zero versus unknown costs, absent/insufficient
+  initial funding, missing payment dates, delayed payment financing, cash deadlines,
+  later-bill reservation, transport budget, zero capacity, storage suitability,
+  excessive loss/duration, partial-sale rejection and deterministic ties.
+- API fixtures used actual import/source verification and existing forecast
+  evaluator/publication logic. No mapping and conflicting winning prices stay
+  excluded. Freshness boundaries 7/8/30/31 days preserve current/warned/excluded
+  behavior. An approved forecast must match the sale month, not merely have
+  horizon_months=1. A new failed import leaves forecasts valid; a new completed
+  import invalidates them. Context changes/outsiders are rejected, and an import
+  change during the read cancels with 409 without a successful calculation audit.
+- SYNTHETIC_EXAMPLE.json is explicitly artificial. Its itemized totals were also
+  independently reconciled: INR 1,840.00 sell-now versus INR 1,895.80 storage.
+  These are calculator fixtures, not real crop returns, rates or source forecasts.
+- git diff --check passed. Existing forecasting engine hash matches the previous
+  verified coverage artifact; production publication code/policy is unchanged.
+
+Boundaries and outstanding gaps
+No new migration or dependency was required. Migration 0007 from input preparation
+must already be present for saved input snapshots; it was not applied live here.
+No live data, source files, market history, price/forecast models or UI were changed.
+The endpoint returns a complete calculation snapshot/digest and appends an audit
+event, but does not save or publish a final recommendation/outcome record. This
+stateless calculator slice does not claim the broader FSD recommendation history
+and risk-based recommendation workflow.
+
+The reviewed Karnataka archive still has zero eligible forecast series and no
+approved farmer/source mappings. No real combinations are newly enabled by test
+fixtures. Operational mappings, condition-specific crop losses, charges, transport
+quotes, financing terms and actual free space still require verified references
+or farmer declarations. Dates use calendar-day netting; intraday liquidity is not
+assessed. A monthly forecast is not a guaranteed sale-day price. Comparisons cover
+only submitted supported/quoted alternatives, not every Karnataka market.
+
+Contract, formulas, provenance and rounding: Backend/CROP_CALCULATOR.txt.
+Final code/artifact checksums: verification.json.

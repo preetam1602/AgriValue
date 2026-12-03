@@ -1,0 +1,42 @@
+{
+  "verified": true,
+  "backend_full_suite_passed": 199,
+  "backend_seconds": 171.92,
+  "backend_focused_checks_passed": 50,
+  "final_no_training_workflow_checks_passed": 3,
+  "frontend_tests_passed": 19,
+  "typecheck": "passed",
+  "production_build": "passed",
+  "vite_modules": 40,
+  "git_diff_check": "passed",
+  "interactive_browser_qa": "not performed",
+  "dependencies_added": 0,
+  "live_migrations_applied": false,
+  "pending_migration": "0008 and compatible predecessors",
+  "forecast_engine_unchanged": true,
+  "operational_defaults_seeded": 0,
+  "file_sha256": {
+    "Backend/app/crop_calculator.py": "dc4d461cb17757ea1013f1fc5b510d8f6d78ced5d3f09d1753254f938a4c380c",
+    "Backend/app/records.py": "fa9d2d3a2c92d99e9f56dce9a248bf5552a272fbe6a69a81759474f39f5303d6",
+    "Backend/app/main.py": "72056d01372d6a5388f449dc19d257c5223a1cea858c9840c16518033bcc30c0",
+    "Backend/migrations/env.py": "1ccea87abca3cdaf78301762b7c7520a863a1d5ecafadf8fcd4697964f791c9c",
+    "Backend/migrations/versions/0008_crop_calculation_history.py": "0b52453045da8ed78ad25bc975d05c328c82b359f2f67c50313dd7968788a2e3",
+    "Backend/tests/test_comparison_workflow.py": "fab43e742cbb5e5e7c416bfde4edf924b72fd12411940dca343b4ace25e45d3d",
+    "Frontend/src/App.tsx": "f4cf506a7f35177ccddb1e596a46d5816bec5bb263423b12932a1daa2b4348aa",
+    "Frontend/src/api.ts": "515e826f39370976f2cf4d0217d8ef29fda683c87058704c3e9f05e4c80acb5a",
+    "Frontend/src/CropComparison.tsx": "c22f57f74e71c5d03c00b15c09ea2799cd89fcd7e6a7e9f22ee397d3bf8e5d05",
+    "Frontend/src/ComparisonResult.tsx": "970f01ab310b52c25c05448645f752ec5ab9d440a69742abc0b1f1810fffba21",
+    "Frontend/src/comparisonInputs.ts": "94e78630227b264de6af9c9205af3e94de2e04ae58d837df9d4df9fd07d609d2",
+    "Frontend/src/comparisonTypes.ts": "93642a65789f36514806e00ae6b0c6392a17e7842300ef67aef34e20852c2601",
+    "Frontend/styles.css": "4bf40f9062e2a62de405c4b230a55e1bbfebe0a34eb37e35ecaf7dcbd99c1249",
+    "Frontend/tests/api.test.mjs": "85dd033c6e58285ae714710392f8373ab7be856e52c453baeebb19e81f9ccbe6",
+    "Frontend/tests/comparison.test.mjs": "9e00195d75fa39f436d15f5fbcba3b7f7a9dea0789c00af43890869cbbbac142"
+  },
+  "build_sha256": {
+    "Frontend\\dist\\index.html": "95666a086075ae7daecbf91d25e615142b4bb80895154d905f9eb437a7649ac0",
+    "Frontend\\dist\\assets\\index-bty3fAPP.css": "ea13312acff85ec51bfd4bf191bc9d3548364f6f883fefeabc0c5dbc65db5d94",
+    "Frontend\\dist\\assets\\index-uz4mTAyV.js": "67262c40954d5ae5f5dc21413740556cf77384410d86f3588dec0906a2d5eb53",
+    "Frontend\\dist\\images\\ragi-farmer.png": "458c1f9f07b889261ba1c41df2c77587d37ec038c235ce4217fd042a9df550c0",
+    "Frontend\\dist\\images\\README.md": "b20af553dc549d9efe695f69c7e6a9a64a59370a2ed201647112a6e0b8e221cb"
+  }
+}
