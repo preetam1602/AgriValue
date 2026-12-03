@@ -1,0 +1,62 @@
+FINAL IMPLEMENTATION VERIFICATION - STEP 6
+3 December 2026
+
+Scope: verification only. No application behavior, schema, indexes, global
+settings or application data changed. Added one exact-response regression test
+and a focused repeat-measurement script. Followed repository instructions and
+existing pytest / npm test / production-build commands. No dependencies added.
+
+Checks passed
+- Backend: 149 tests passed; one existing Starlette deprecation warning.
+- Frontend: 14 tests passed; production build and TypeScript check passed.
+- git diff --check passed.
+- Fresh PostgreSQL correctness replay: all 9 import/rebuild scenarios passed.
+- Fresh PostgreSQL cursor replay: 153 rows over 22 pages, 3 NULL dates, zero
+  duplicate IDs, exact legacy order and source verification. Import invalidation
+  and first-page replay passed. Private schemas were rolled back in full.
+
+Exact result comparison
+The added test compares the complete original-query and maintained-query market
+responses at each lifecycle stage: initial imports, correction, conflicting
+versions, skipped replay, failed import, and genuine revert. It includes source/
+district filters, nearby radius, page boundaries and equal-distance markets.
+Exact equality covers IDs, date ranges, metadata, coverage counts, distances,
+ordering and has_more; it does not merely compare row counts.
+
+The archive-size PostgreSQL repeat independently matched all 519 market IDs and
+date ranges. Nearby responses matched exactly: 519 candidate markets, 448 with
+coordinates, 71 without, and 18 returned in the same distance/ID order within
+50 km of (12.97,77.59). Ordered IDs are retained in the JSON artifact.
+
+Before / after timings
+Original reconstruction: first/fifth directory pages and nearby requests were
+CANCELED under the 60-second audit bound. Original directory EXPLAIN was later
+CANCELED at 90 seconds. These are not completed response times.
+After query-only step 1: directory first-page requests completed in 44.2-45.6 s;
+nearby all-source completed in 44.7 s (historical diagnostic artifacts).
+Current maintained-data repeat, three samples each:
+- Directory: 21.8-30.1 ms; median 24.9 ms.
+- Nearby: 76.3-139.1 ms; median 99.2 ms.
+
+Limitations
+These are warm, sequential, direct Python route measurements over TEMP
+availability, not deployed HTTP/p95/concurrency measurements. They include ORM
+and nearby Python processing, but exclude response JSON encoding and transport.
+The archive currently has one completed import, so successful membership is an
+exact shortcut for its winning set. Multiple-completion/correction/conflict/
+revert correctness is established separately by the synthetic lifecycle tests
+and PostgreSQL replay. TEMP summary population took 62.5 s;
+that is setup cost, NOT request latency or a production migration timing.
+Known slow/canceled baselines were not rerun just to spend time reproducing them.
+No exact speedup ratio or production latency guarantee is inferred.
+
+Interactive UI remains unverified: the previous computer-use check was blocked
+by browser URL-confidence policy. No new browser attempt was made in this step.
+The application database remains at migration 0004; pending 0005/0006 must
+still be applied through the documented cutover before deployment.
+
+Artifacts
+- final-directory-verification.json: exact archive comparison and fresh timings.
+- market-correctness-verification.json: fresh nine-stage PostgreSQL replay.
+- price-pagination-verification.json: fresh 22-page PostgreSQL cursor replay.
+- Backend/tests/test_final_market_equivalence.py: exact lifecycle responses.

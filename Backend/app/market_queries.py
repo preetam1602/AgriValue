@@ -1,24 +1,25 @@
 """Read-only Karnataka market browsing with source-scoped, unmerged series."""
 import json
 import math
-from datetime import date, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 
 from .clock import utcnow
 from .db import session
 from .import_market_data import latest_observations, normalized, prepared
-from .market_models import Commodity, ImportRunObservation, Market, MarketImportRun, PriceObservation, Variety
+from .market_models import Commodity, ImportRunObservation, Market, MarketAvailability, MarketCurrentObservation, MarketImportRun, MarketReadModelState, PriceObservation, Variety
 from .market_source import PROVIDER, RESOURCE_ID, ENDPOINT
+from .pagination import decode_cursor, encode_cursor, fail as cursor_error
 
 router = APIRouter(prefix='/market-data')
 PriceUnit = Literal['INR/quintal', 'INR/number', 'INR/unit', 'INR/bundle']
 
 
 def current_records(market_id=None, crop_id=None, variety_id=None, grade=None,
-                    unit=None, district=None, source_id=None):
+                    unit=None, district=None, source_id=None, maintained=False):
     p = PriceObservation
     conditions = []
     for column, value in ((p.market_id, market_id), (p.commodity_id, crop_id),
@@ -26,7 +27,7 @@ def current_records(market_id=None, crop_id=None, variety_id=None, grade=None,
                           (p.price_unit, unit), (p.source_id, source_id)):
         if value is not None:
             conditions.append(column == value)
-    if crop_id is not None and market_id is None:
+    if crop_id is not None and market_id is None and not maintained:
         # The existing index starts with market_id, then commodity_id. Find
         # matching markets through that narrow index before reading price JSON.
         observed_markets = (select(p.market_id).where(p.commodity_id == crop_id)
@@ -39,7 +40,9 @@ def current_records(market_id=None, crop_id=None, variety_id=None, grade=None,
     # Scope the ranking by immutable key fields to avoid re-ranking the full
     # archive for every market/crop lookup. Mutable district labels stay outside
     # the ranking so corrections cannot resurrect an obsolete district version.
-    query = latest_observations(*conditions).where(
+    query = (select(p).join(MarketCurrentObservation, MarketCurrentObservation.observation_id == p.id).where(*conditions)
+             if maintained else latest_observations(*conditions))
+    query = query.where(
         func.lower(func.trim(p.standardized_record['state_original'].as_string())) == 'karnataka')
     if district is not None:
         query = query.where(func.lower(func.trim(p.standardized_record['district_original'].as_string()))
@@ -49,6 +52,22 @@ def current_records(market_id=None, crop_id=None, variety_id=None, grade=None,
 
 def page(items, limit, offset):
     return dict(items=items[:limit], limit=limit, offset=offset, has_more=len(items) > limit)
+
+
+def directory_availability(column, *, market_id=None, crop_id=None, district=None, source_id=None):
+    """Read precomputed coverage; version selection happens at import commit."""
+    a = MarketAvailability
+    key = getattr(a, column.key)
+    coverage = select(key.label('id'), func.min(a.first_date).label('first_date'),
+                      func.max(a.last_date).label('last_date')).where(a.state_key == 'karnataka')
+    for field, value in ((a.market_id, market_id), (a.commodity_id, crop_id), (a.source_id, source_id)):
+        if value is not None:
+            coverage = coverage.where(field == value)
+    if source_id is not None:
+        coverage = coverage.where(a.market_id.in_(select(Market.id).where(Market.source_id == source_id)))
+    if district is not None:
+        coverage = coverage.where(a.district_key == normalized(district))
+    return coverage.group_by(key).subquery()
 
 
 def market_coordinates(details):
@@ -94,13 +113,12 @@ def markets(district: str | None = None, source_id: str | None = None,
             longitude: float | None = Query(None, ge=-180, le=180, allow_inf_nan=False),
             radius_km: float | None = Query(None, gt=0, le=50, allow_inf_nan=False), limit: int = Query(100, ge=1, le=500),
             offset: int = Query(0, ge=0), db=Depends(session)):
-    records = current_records(district=district, source_id=source_id, crop_id=crop_id).subquery()
-    availability = select(records.c.market_id, func.min(records.c.price_date).label('first_date'),
-                          func.max(records.c.price_date).label('last_date')).group_by(records.c.market_id).subquery()
+    availability = directory_availability(PriceObservation.market_id, district=district,
+                                          source_id=source_id, crop_id=crop_id)
     if (latitude is None) != (longitude is None) or (radius_km is not None and latitude is None):
         raise HTTPException(400, detail={'code': 'VALIDATION_ERROR'})
     statement = (select(Market, availability.c.first_date, availability.c.last_date)
-                      .join(availability, availability.c.market_id == Market.id)
+                      .join(availability, availability.c.id == Market.id)
                       .order_by(Market.id))
     coverage = {}
     if latitude is None:
@@ -123,10 +141,7 @@ def markets(district: str | None = None, source_id: str | None = None,
     return dict(result, **coverage)
 
 
-def available(db, model, column, query, limit, offset):
-    records = query.subquery()
-    availability = select(column(records).label('id'), func.min(records.c.price_date).label('first_date'),
-                          func.max(records.c.price_date).label('last_date')).group_by(column(records)).subquery()
+def available(db, model, availability, limit, offset):
     rows = db.execute(select(model, availability.c.first_date, availability.c.last_date)
                       .join(availability, availability.c.id == model.id)
                       .order_by(model.id).offset(offset).limit(limit + 1))
@@ -141,15 +156,15 @@ def available(db, model, column, query, limit, offset):
 @router.get('/crops')
 def crops(market_id: str | None = None, district: str | None = None, source_id: str | None = None,
           limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0), db=Depends(session)):
-    return available(db, Commodity, lambda r: r.c.commodity_id,
-                     current_records(market_id=market_id, district=district, source_id=source_id), limit, offset)
+    return available(db, Commodity, directory_availability(PriceObservation.commodity_id,
+                     market_id=market_id, district=district, source_id=source_id), limit, offset)
 
 
 @router.get('/varieties')
 def varieties(crop_id: str, market_id: str | None = None, limit: int = Query(100, ge=1, le=500),
               offset: int = Query(0, ge=0), db=Depends(session)):
-    return available(db, Variety, lambda r: r.c.variety_id,
-                     current_records(market_id=market_id, crop_id=crop_id), limit, offset)
+    return available(db, Variety, directory_availability(PriceObservation.variety_id,
+                     market_id=market_id, crop_id=crop_id), limit, offset)
 
 
 def latest_series(query):
@@ -196,7 +211,7 @@ def verify_source_observation(observation, membership, imported):
         return False
 
 
-def serialize(db, observations, stale_after_days):
+def serialize(db, observations, stale_after_days, as_of=None):
     """Recheck each returned value against its retained original source records."""
     if not observations:
         return []
@@ -212,7 +227,7 @@ def serialize(db, observations, stale_after_days):
     provenance = {}
     for membership, imported in memberships:
         provenance.setdefault(membership.observation_id, []).append((membership, imported))
-    today = (utcnow().replace(tzinfo=timezone.utc) + timedelta(hours=5, minutes=30)).date()
+    today = ((as_of or utcnow()).replace(tzinfo=timezone.utc) + timedelta(hours=5, minutes=30)).date()
     result = []
     for observation in observations:
         links = provenance.get(observation.id, [])
@@ -270,13 +285,63 @@ def serialize(db, observations, stale_after_days):
     return result
 
 
-def prices(db, query, limit, offset, stale_after_days):
+def price_generation(db):
+    row = db.execute(select(MarketReadModelState.generation, MarketReadModelState.updated_at)
+                     .where(MarketReadModelState.id == 1)).first()
+    if row is None:
+        cursor_error('PAGINATION_UNAVAILABLE', 503)
+    return [row.generation, row.updated_at.isoformat()]
+
+
+def prices(db, query, limit, offset, stale_after_days, *, pagination='offset', cursor=None, scope=None):
+    use_cursor = pagination == 'cursor' or cursor is not None
+    as_of = utcnow()
+    generation = None
+    boundary_values = None
+    if use_cursor:
+        if offset:
+            cursor_error()
+        scope = dict(scope or {}, limit=limit, stale_after_days=stale_after_days)
+        generation = price_generation(db)
+        if cursor:
+            payload = decode_cursor(cursor, scope)
+            if payload.get('generation') != generation:
+                cursor_error('CURSOR_STALE', 409)
+            try:
+                as_of = datetime.fromisoformat(payload['as_of'])
+                boundary_values = payload['last']
+                if boundary_values is not None:
+                    day, market, observation = boundary_values
+                    if not isinstance(market, str) or not isinstance(observation, str):
+                        raise ValueError()
+                    p = PriceObservation
+                    after_id = or_(p.market_id > market, and_(p.market_id == market, p.id > observation))
+                    if day is None:
+                        boundary = and_(p.price_date.is_(None), after_id)
+                    else:
+                        day = date.fromisoformat(day)
+                        boundary = or_(p.price_date < day, p.price_date.is_(None), and_(p.price_date == day, after_id))
+                    query = query.where(boundary)
+            except (KeyError, TypeError, ValueError):
+                cursor_error()
+    if not use_cursor:
+        query = query.offset(offset)
     observations = list(db.scalars(query.order_by(PriceObservation.price_date.desc().nullslast(),
-        PriceObservation.market_id, PriceObservation.id).offset(offset).limit(limit + 1)))
-    response = page(serialize(db, observations[:limit], stale_after_days), limit, offset)
+        PriceObservation.market_id, PriceObservation.id).limit(limit + 1)))
+    response = page(serialize(db, observations[:limit], stale_after_days, as_of=as_of), limit, offset)
     response['has_more'] = len(observations) > limit
     response['stale_after_days'] = stale_after_days
-    response['as_of'] = utcnow().replace(tzinfo=timezone.utc)
+    response['as_of'] = as_of.replace(tzinfo=timezone.utc)
+    if use_cursor:
+        if price_generation(db) != generation:
+            cursor_error('CURSOR_STALE', 409)
+        selected = observations[:limit]
+        last = selected[-1] if selected else None
+        response['next_cursor'] = encode_cursor(scope, generation=generation, as_of=as_of.isoformat(),
+            last=[last.price_date.isoformat() if last.price_date else None, last.market_id, last.id]) if response['has_more'] else None
+        response['page_cursor'] = encode_cursor(scope, generation=generation, as_of=as_of.isoformat(), last=boundary_values)
+        response['snapshot'] = generation
+        response['pagination'] = 'cursor'
     return response
 
 
@@ -285,41 +350,52 @@ def latest(market_id: str | None = None, crop_id: str | None = None, variety_id:
            grade: str | None = None, unit: PriceUnit | None = None,
            district: str | None = None, source_id: str | None = None,
            stale_after_days: int = Query(7, ge=0, le=3650),
-           limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0), db=Depends(session)):
+           limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0), pagination: Literal['offset', 'cursor'] = 'offset',
+           cursor: str | None = Query(None, max_length=4096), db=Depends(session)):
     return prices(db, latest_series(current_records(market_id, crop_id, variety_id, grade, unit,
-                                                    district, source_id)), limit, offset, stale_after_days)
+                                                    district, source_id, maintained=pagination == 'cursor' or cursor is not None)), limit, offset, stale_after_days, pagination=pagination, cursor=cursor,
+                  scope=dict(route='latest', market_id=market_id, crop_id=crop_id, variety_id=variety_id,
+                             grade=normalized(grade) if grade is not None else None, unit=unit,
+                             district=normalized(district) if district is not None else None, source_id=source_id))
 
 
 @router.get('/prices/history')
 def history(market_id: str, crop_id: str, variety_id: str, grade: str, unit: PriceUnit,
             start_date: date | None = None, end_date: date | None = None,
             stale_after_days: int = Query(7, ge=0, le=3650),
-            limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0), db=Depends(session)):
+            limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0), pagination: Literal['offset', 'cursor'] = 'offset',
+           cursor: str | None = Query(None, max_length=4096), db=Depends(session)):
     if start_date and end_date and start_date > end_date:
         raise HTTPException(400, detail={'code': 'VALIDATION_ERROR'})
-    query = current_records(market_id, crop_id, variety_id, grade, unit)
+    query = current_records(market_id, crop_id, variety_id, grade, unit, maintained=pagination == 'cursor' or cursor is not None)
     if start_date:
         query = query.where(PriceObservation.price_date >= start_date)
     if end_date:
         query = query.where(PriceObservation.price_date <= end_date)
-    return prices(db, query, limit, offset, stale_after_days)
+    return prices(db, query, limit, offset, stale_after_days, pagination=pagination, cursor=cursor,
+                  scope=dict(route='history', market_id=market_id, crop_id=crop_id, variety_id=variety_id,
+                             grade=normalized(grade), unit=unit, start_date=str(start_date), end_date=str(end_date)))
 
 
 @router.get('/prices/compare')
 def compare(crop_id: str, variety_id: str, grade: str = Query(min_length=1), unit: PriceUnit = Query(),
             origin: str = '', reporting_date: date | None = None,
             stale_after_days: int = Query(7, ge=0, le=3650),
-            limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0), db=Depends(session)):
+            limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0), pagination: Literal['offset', 'cursor'] = 'offset',
+           cursor: str | None = Query(None, max_length=4096), db=Depends(session)):
     # Required exact source-scoped IDs and categories prevent accidental cross-crop,
     # cross-variety, grade or unit aggregation. Origin is also held constant.
     if not normalized(grade) or normalized(grade) in {'na', 'n/a', 'nan', 'null', 'none'}:
         raise HTTPException(400, detail={'code': 'VALIDATION_ERROR'})
-    query = current_records(crop_id=crop_id, variety_id=variety_id, grade=grade, unit=unit).where(
+    query = current_records(crop_id=crop_id, variety_id=variety_id, grade=grade, unit=unit,
+                            maintained=pagination == 'cursor' or cursor is not None).where(
         PriceObservation.origin_key == normalized(origin))
     if reporting_date:
         query = query.where(PriceObservation.price_date == reporting_date)
     selected = latest_series(query)
-    response = prices(db, selected, limit, offset, stale_after_days)
+    response = prices(db, selected, limit, offset, stale_after_days, pagination=pagination, cursor=cursor,
+                      scope=dict(route='compare', crop_id=crop_id, variety_id=variety_id, grade=normalized(grade),
+                                 unit=unit, origin=normalized(origin), reporting_date=str(reporting_date)))
     candidates = selected.subquery()
     response['reporting_dates_differ'] = db.scalar(select(
         func.count(func.distinct(candidates.c.price_date)))) > 1
@@ -328,4 +404,6 @@ def compare(crop_id: str, variety_id: str, grade: str = Query(min_length=1), uni
     # Keep excluded records reviewable, but never rank or aggregate them as comparable prices.
     response['excluded'] = [r for r in response['items'] if not r['comparison_eligible']]
     response['items'] = [r for r in response['items'] if r['comparison_eligible']]
+    if 'snapshot' in response and price_generation(db) != response['snapshot']:
+        cursor_error('CURSOR_STALE', 409)
     return response

@@ -1,0 +1,132 @@
+STATISTICS AND INDEX VALIDATION - STEP 4
+3 December 2026
+
+Decision
+Keep the indexes introduced in migration 0005. Add no covering index, extended
+statistics object, partitioning or server-configuration change. Migration 0006
+initializes ordinary PostgreSQL statistics on market_import_runs,
+market_current_observations and market_availability. Successful publication and
+full rebuilds refresh those same table statistics; request handlers do not run
+maintenance. This sampling work adds ingestion/rebuild cost, not read-query work.
+
+Evidence
+market-index-validation.json captures 15 query shapes across five phases, with
+five sequential EXPLAIN (ANALYZE, BUFFERS) samples per case per phase:
+  existing indexes, no column statistics;
+  existing indexes after targeted ANALYZE;
+  analyzed tables with an experimental covering index;
+  existing indexes again after removing that index;
+  existing indexes with experimental extended statistics.
+Results were checked against the baseline after each case. These tests used
+session-local TEMP copies containing 708,964 current observations and 9,763
+availability groups, populated from a repeatable-read archive snapshot. With
+exactly one completed import, distinct successful memberships are precisely the
+winning versions; the script uses that exact shortcut only in that case. Other
+histories use the general rebuild. Public history was read, never written.
+
+Estimated versus actual rows at the maintained-table access node
+                                    Before estimate  Actual   After estimate
+All availability/state filter                    49   9,763            9,763
+Old-source availability                           1   6,150            6,150
+New-source availability                           1   3,039            3,039
+Snapshot-source availability                      1     574              574
+Popular crop                                      1     103              103
+Current-record key lookup                     3,545       1                1
+Sample affected-market current rows           3,545  18,838           18,693
+
+The slight affected-market estimate difference is normal sampling estimation.
+After analysis, the record-key lookup uses ix_current_record_key with a one-row
+estimate rather than planning for thousands of matches. Existing market/crop/
+variety and state/source/crop indexes remain useful for selective directory cases.
+Sequential scans remain reasonable when most of a small availability table is
+needed. An index not used for an all-row request is not inherently missing value.
+
+Median PostgreSQL execution time across five EXPLAIN samples (milliseconds)
+Query                        Unanalyzed    Analyzed     Analyzed, index removed
+Old source                      218.275      19.435                    19.556
+New source                       87.450      18.860                    11.550
+Snapshot                         23.160       3.703                     2.593
+Popular crop                      1.700       0.961                     0.961
+All markets                      11.291      29.994                    17.795
+Nearby candidate directory       21.323      21.319                    14.715
+
+These are server execution times with instrumentation, not end-to-end route
+latencies. Source-filtered plans changed from severe underestimation/nested-loop
+work to more appropriate set-based joins. Broad reads did NOT consistently get
+faster; one analyzed all-market median was slower than the original sample.
+Cache/host scheduling variation is visible even between phases with the same
+indexes. Do not claim a blanket speedup or a production/p95 guarantee.
+
+Covering-index candidate: REJECTED
+Tested (state_key,source_id,commodity_id,market_id) INCLUDE
+(variety_id,district_key,first_date,last_date) on availability. It required
+2,949,120 bytes (2.81 MiB), built in about 205 ms, and added a write-maintenance
+obligation. It was chosen for the popular-crop, rare-crop and crop-variety cases,
+but did not demonstrate a consistent latency reduction:
+  popular crop:       0.961 ms existing -> 1.110 ms candidate -> 0.961 removed
+  rare crop:          0.631 ms existing -> 0.741 ms candidate -> 0.637 removed
+  varieties by crop:  0.841 ms existing -> 0.894 ms candidate -> 1.016 removed
+It was not selected for the broad/source plans whose phase-to-phase times
+varied. Those changes therefore cannot be credited to the extra index.
+
+TEMP tables freshly populated in an open transaction do not demonstrate mature
+all-visible heap-free index-only performance. The candidate still needed heap
+fetches. A future, larger, vacuumed workload may behave differently; that is
+unmeasured and insufficient reason to ship this index now. No existing indexes
+were removed based merely on non-use in this limited workload.
+
+Extended-statistics candidate: REJECTED
+Tested dependencies/ndistinct/MCV statistics on source, crop, market and district,
+then analyzed again. The selected correlated filter still estimated one row and
+returned eight; no repeatable latency improvement justified a new schema object.
+The rare-crop estimate was nine versus one actual after normal analysis, and
+remained so with the candidate. Both selective queries were already sub-ms.
+No statistics targets or per-column storage settings were raised to chase these
+small residual errors.
+
+Import-run statistics: improved estimates, no demonstrated speedup
+import-run-statistics-validation.json separately compares a TEMP copy of the
+seven import attempts, with identical real price/lineage history read-only.
+Before analysis, the completed-history join estimated 5,453 rows versus 708,964
+actual. After analyzing the copied runs it estimated 101,266: materially better,
+but still about seven times too small. The nested-loop shape remained.
+Each phase had one query CANCELED under its 45-second statement timeout and one
+completed query: 43.711 seconds before, 43.168 seconds after. Canceled queries
+are not completed responses and supply no partial execution plan. The small
+difference between single completed samples is not evidence of an improvement.
+These copied-run plans were serial, unlike earlier public-history parallel plans;
+their wall times should not be substituted for those earlier measurements.
+Cross-table join selectivity remains a limitation. Ordinary statistics do not
+remove history reconstruction, which is why directory reads use maintained data.
+No additional history-table index was justified by this experiment.
+
+Implementation and verification
+Migration 0006 contains PostgreSQL-only targeted ANALYZE statements and introduces
+no index/schema objects. Its downgrade needs no schema/data reversal. Existing
+table/index definitions remain in migration 0005. The runtime helper executes
+only the same three fixed table-statistics commands after successful publication
+and rebuild. SQLite is unaffected. Isolated benchmarks can suppress automatic
+analysis and analyze only their verified TEMP copies, avoiding public maintenance.
+
+Real isolated PostgreSQL migration/import/rebuild tests assert initialized table
+row estimates against exact counts in the synthetic schema. Failure rollback and
+conflicting-version preservation continue to pass. Evidence:
+  maintained-directory-statistics-check.json
+Full backend suite: 137 passed, one existing Starlette deprecation warning.
+git diff --check passed.
+
+Boundaries
+All experimental indexes, statistics objects and copied tables were rolled back.
+No public table statistics were analyzed during the experiments. No public index,
+partitioning, global database setting or original market data was changed.
+The measured work_mem/shared_buffers/random_page_cost/effective_cache_size/
+parallel-worker settings matched before and after. Only transaction-local safety
+timeouts and snapshot isolation were set. No planner scan methods were forced.
+Migration 0006 is provided for deployment; the application database was not
+upgraded by this task. Apply migrations through the controlled cutover documented
+in Backend/MARKET_READ_MODEL.txt.
+
+Reproduction from Backend (temporary objects only):
+  .\.venv\Scripts\python.exe scripts/validate_market_indexes.py
+  .\.venv\Scripts\python.exe scripts/validate_import_run_statistics.py
+  .\.venv\Scripts\python.exe scripts/verify_market_read_model.py --output ../audits/performance/maintained-directory-statistics-check.json

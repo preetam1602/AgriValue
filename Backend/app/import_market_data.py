@@ -339,11 +339,25 @@ def import_bundle(factory, directory, batch_size=1000, progress=None):
             run.status, run.finished_at = 'completed', utcnow()
             run.rows_seen, run.inserted_versions, run.reused_versions = total, inserted, reused
             run.statistics = stats
+            # Publish winners and coverage in the same commit as the successful
+            # import. A refresh failure rolls back history and derived changes.
+            from .market_read_model import refresh_completed_run
+            db.flush()
+            refresh_completed_run(db.connection(), run_id)
         return dict(run_id=run_id, status='completed', rows=total, inserted_versions=inserted, reused_versions=reused, **stats)
     except Exception as exc:
-        # The entire data transaction rolls back. The attempt itself remains auditable.
+        # A commit can succeed before its acknowledgement raises an error. Resolve
+        # that outcome from a fresh transaction instead of unpublishing a committed
+        # run while its maintained winners/history are already visible.
         with factory.begin() as db:
             run = db.get(MarketImportRun, run_id)
+            if run.status == 'completed':
+                return dict(run_id=run.id, status='completed', rows=run.rows_seen,
+                            inserted_versions=run.inserted_versions, reused_versions=run.reused_versions,
+                            **run.statistics)
+            if run.status == 'skipped':
+                return dict(run_id=run.id, status='skipped', previous_run_id=run.previous_run_id)
+            # An uncommitted data transaction rolled back; retain its failed attempt.
             run.status, run.finished_at, run.error_type = 'failed', utcnow(), type(exc).__name__
             if isinstance(exc, (ValueError, KeyError, OSError)):
                 run.error_message = str(exc)[:300]

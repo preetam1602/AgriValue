@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-03T12:52:05.915668+00:00",
+  "checks": [
+    {
+      "scenario": "initial_and_unknown_unit_null_date",
+      "current_versions": 5,
+      "source_verified": true
+    },
+    {
+      "scenario": "correction_and_absent_keys_retained",
+      "current_versions": 5,
+      "source_verified": true
+    },
+    {
+      "scenario": "all_tied_conflicts_at_equal_completion_timestamp",
+      "current_versions": 6,
+      "source_verified": true
+    },
+    {
+      "scenario": "skipped_replay_does_not_publish",
+      "current_versions": 6,
+      "source_verified": true
+    },
+    {
+      "scenario": "genuine_revert",
+      "current_versions": 5,
+      "source_verified": true
+    },
+    {
+      "scenario": "higher_run_id_with_earlier_completion_does_not_replace",
+      "current_versions": 5,
+      "source_verified": true
+    },
+    {
+      "scenario": "postgresql_null_completion_ordering",
+      "current_versions": 5,
+      "source_verified": true
+    },
+    {
+      "scenario": "nonnull_completion_cannot_override_pg_null_first_winner",
+      "current_versions": 5,
+      "source_verified": true
+    },
+    {
+      "scenario": "rebuild_matches_incremental_winners_and_preserves_history",
+      "current_versions": 5,
+      "source_verified": true
+    }
+  ],
+  "status": "passed",
+  "cleanup": "Private schema, synthetic history and migration version rolled back; no public writes"
+}

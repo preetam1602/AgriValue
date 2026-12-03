@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-03T12:52:36.400418+00:00",
+  "temporary_summary_population_ms": 62454.44700002554,
+  "status": "passed",
+  "exact_market_ids_and_dates": true,
+  "markets": 519,
+  "exact_nearby_response": true,
+  "nearby_coverage": {
+    "total_markets": 519,
+    "markets_with_coordinates": 448,
+    "markets_without_coordinates": 71
+  },
+  "nearby_ids_in_order": [
+    "mkt_1706a66b1d5487ee79b8d634a6842dd2c87952807d4e7059fdf61b2a772114e2",
+    "mkt_dac9bf4442446f445cce1c1b5f2a72ba1e9f6bb204bb7bdbd2aa0ddf14f4e932",
+    "mkt_0dbe78393356c65a3df1400e054d8480cd4ce7afd5d0ef2df0f41ce25724a97d",
+    "mkt_2e8a970f64ec648c559d2049f13dba47de174954839f55579567ecc78e4fcbca",
+    "mkt_9759eeb28e96545bcbe82ce82dbcf903c6b35d5eba337041db198b2814e401ed",
+    "mkt_c739ec349d0ccc894594f064532817af67f65dea529ada98a3ddfc2d3de6d6cb",
+    "mkt_3f139b66ee902be9614594c36a655d422ca8195aefed61ef8c77654f6ff851f6",
+    "mkt_c15297d61070531f2b5ec0c4f6d793309ed16f32868a74cad74312522210c2cf",
+    "mkt_0fa1a541ea057fabba5573db08d30dcd44bdccf9a19af8d558b3e493510c32d8",
+    "mkt_d6d03b873ecb17a4066e278272282c078238313ab0afb50a6e2647085340a454",
+    "mkt_6b31d835c870ec91dfecde1ae49783e9d9d1e108ae85b71d32fee6c13363d5a9",
+    "mkt_c62c73c32fdaa8aff5c36256635bd5581e72272725a2fb6eadf9bf73a2ffbf11",
+    "mkt_3842d4fefa30b1fe4a9348ceb5499ad52203203e70904419c7d4af262800a125",
+    "mkt_768570b075143703d96c488d44aabce0061f8907db77df1ac385aa1c6b48c39c",
+    "mkt_a27f3391d91b75742d6e6c33207aa33c66d98bc9aa9839999b8c53327be5b815",
+    "mkt_791ba402a288dff8a14fba5de3c93a15c53bbcb8741c05e7dc69e3ebc7f8e07a",
+    "mkt_246a34eb51af0f09809d93005903b292ed8d4928882570f38e66a7095d506fee",
+    "mkt_537ec4859a832778c22b9c6eb19451e59f96611addee692cdd90150a0799912e"
+  ],
+  "timings": {
+    "markets": {
+      "samples_ms": [
+        24.93069999036379,
+        21.844300004886463,
+        30.098399991402403
+      ],
+      "median_ms": 24.93069999036379
+    },
+    "nearby": {
+      "samples_ms": [
+        76.33199999690987,
+        99.19429998262785,
+        139.11670001107268
+      ],
+      "median_ms": 99.19429998262785
+    }
+  },
+  "limitations": "TEMP availability, one-completed-import archive shortcut, warm sequential direct route calls; no HTTP/JSON encoding/concurrency benchmark. Historical slow/canceled baselines are reused, not rerun. Population is setup cost, not query latency.",
+  "checks": {
+    "backend_tests": 149,
+    "frontend_tests": 14,
+    "production_build": "passed",
+    "typecheck": "passed",
+    "public_migration": "0004"
+  }
+}

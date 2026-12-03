@@ -2,14 +2,16 @@ from .clock import utcnow
 import calendar
 from datetime import date, datetime
 from decimal import Decimal
+from typing import Literal
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy import delete, select
 from sqlalchemy.sql.sqltypes import Numeric
 
 from .config import settings
 from .db import session
 from .models import Consent, Farm, Harvest, Residue
+from .pagination import record_page
 from .schemas import FarmInput, HarvestInput, HarvestRecordInput, ResidueInput
 from .security import audit, authorize, current_user, fail
 
@@ -112,8 +114,11 @@ def create_farm(body: FarmInput, user=Depends(current_user), db=Depends(session)
 
 
 @router.get('/farms')
-def list_farms(user=Depends(current_user), db=Depends(session)):
-    return [output(f) for f in db.scalars(visible_farms(db, user).order_by(Farm.id))]
+def list_farms(response: Response, limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0),
+               pagination: Literal['offset', 'cursor'] = 'offset', cursor: str | None = Query(None, max_length=4096),
+               user=Depends(current_user), db=Depends(session)):
+    return record_page(db, response, Farm, visible_farms(db, user), lambda rows: [output(f) for f in rows],
+                       kind='farms', user=user, limit=limit, offset=offset, pagination=pagination, cursor=cursor)
 
 
 @router.get('/farms/{farm_id}')
@@ -228,9 +233,17 @@ def create_harvest(body: HarvestInput, user=Depends(current_user), db=Depends(se
 
 
 @router.get('/harvests')
-def list_harvests(user=Depends(current_user), db=Depends(session)):
+def list_harvests(response: Response, limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0),
+                  pagination: Literal['offset', 'cursor'] = 'offset', cursor: str | None = Query(None, max_length=4096),
+                  user=Depends(current_user), db=Depends(session)):
     farm_ids = visible_farms(db, user).with_only_columns(Farm.id)
-    return [harvest_output(db, h) for h in db.scalars(select(Harvest).where(Harvest.farm_id.in_(farm_ids)).order_by(Harvest.id))]
+    def serialize(rows):
+        capacities = dict(db.execute(select(Farm.id, Farm.storage_capacity_qtl).where(
+            Farm.id.in_({h.farm_id for h in rows}))).all()) if rows else {}
+        return [output(h, ['QUANTITY_EXCEEDS_STORAGE'] if h.quantity_qtl > capacities[h.farm_id] else []) for h in rows]
+    return record_page(db, response, Harvest, select(Harvest).where(Harvest.farm_id.in_(farm_ids)), serialize,
+                       kind='harvests', user=user, limit=limit, offset=offset, pagination=pagination, cursor=cursor,
+                       descending=True)
 
 
 def accessible_harvest(db, user, harvest_id, write=False):
@@ -279,9 +292,13 @@ def create_residue(harvest_id: int, body: ResidueInput, user=Depends(current_use
 
 
 @router.get('/harvests/{harvest_id}/residues')
-def list_residues(harvest_id: int, user=Depends(current_user), db=Depends(session)):
+def list_residues(harvest_id: int, response: Response, limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0),
+                  pagination: Literal['offset', 'cursor'] = 'offset', cursor: str | None = Query(None, max_length=4096),
+                  user=Depends(current_user), db=Depends(session)):
     accessible_harvest(db, user, harvest_id)
-    return [output(r) for r in db.scalars(select(Residue).where(Residue.harvest_id == harvest_id).order_by(Residue.id))]
+    return record_page(db, response, Residue, select(Residue).where(Residue.harvest_id == harvest_id),
+                       lambda rows: [output(r) for r in rows], kind=f'harvests/{harvest_id}/residues',
+                       user=user, limit=limit, offset=offset, pagination=pagination, cursor=cursor)
 
 
 @router.get('/residues/{residue_id}')

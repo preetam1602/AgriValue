@@ -4,11 +4,12 @@ from datetime import datetime
 
 import pytest
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from app.import_market_data import import_bundle
-from app.market_models import ImportRunObservation, PriceObservation
-from app.market_queries import market_coordinates, market_distance
+from app.market_models import ImportRunObservation, MarketImportRun, PriceObservation
+from app.market_queries import current_records, directory_availability, market_coordinates, market_distance
+from app.market_read_model import rebuild_on_connection
 from test_market_import import bundle, source_row
 
 PREFIX = '/api/v1/market-data'
@@ -313,3 +314,96 @@ def test_scoped_queries_do_not_resurrect_an_obsolete_district_version(api, tmp_p
     assert get(client, '/prices/latest', source_id='old', district='D')['items'] == []
     corrected = get(client, '/prices/latest', source_id='old', district='Changed district')['items']
     assert len(corrected) == 1 and corrected[0]['source_verified']
+    assert get(client, '/markets', source_id='old', district='D')['items'] == []
+    assert get(client, '/crops', source_id='old', district='D')['items'] == []
+    assert len(get(client, '/markets', source_id='old', district='Changed district')['items']) == 1
+
+
+def assert_directory_coverage_matches_original(factory):
+    """Compare optimized aggregates with the original current-version query."""
+    with factory() as db:
+        samples = list(db.execute(select(PriceObservation.market_id, PriceObservation.commodity_id).distinct()))
+        scopes = [{}, {'source_id': 'old'}, {'source_id': 'new'}, {'source_id': 'snapshot'},
+                  {'source_id': 'missing'}, {'district': ' d '}, {'district': 'Changed'},
+                  {'district': 'Left'}, {'district': 'Right'}, {'district': 'missing'}]
+        for column, extras in [
+            (PriceObservation.market_id, [{'crop_id': c} for _, c in samples]),
+            (PriceObservation.commodity_id, [{'market_id': m} for m, _ in samples]),
+            (PriceObservation.variety_id, [{'market_id': m, 'crop_id': c} for m, c in samples]),
+        ]:
+            for scope in scopes + extras:
+                records = current_records(**scope).subquery()
+                key = records.c[column.key]
+                original = select(key, func.min(records.c.price_date), func.max(records.c.price_date)).group_by(key)
+                optimized = directory_availability(column, **scope)
+                assert list(db.execute(select(optimized).order_by(optimized.c.id))) == list(db.execute(original.order_by(key)))
+
+
+def test_directory_coverage_preserves_corrections_conflicts_reverts_and_null_dates(api, tmp_path):
+    client, factory = api
+    first = bundle(tmp_path / 'first', [source_row('old'),
+        source_row('old', id='2', market_code='002', market_center='No date', report_date='', price_unit='')])
+    import_bundle(factory, first)
+    assert_directory_coverage_matches_original(factory)
+    no_date = next(m for m in get(client, '/markets', source_id='old')['items'] if m['names'] == ['No date'])
+    assert no_date['first_reporting_date'] is None and no_date['latest_reporting_date'] is None
+    import_bundle(factory, bundle(tmp_path / 'correction', [source_row('old', district_name='Changed', modal_price='22')]))
+    assert_directory_coverage_matches_original(factory)
+    import_bundle(factory, bundle(tmp_path / 'conflict', [
+        source_row('old', district_name='Left', modal_price='23'),
+        source_row('old', district_name='Left', modal_price='23', id='2'),
+        source_row('old', district_name='Right', modal_price='24', id='3')]))
+    # Same completion time selects the larger run ID, retaining BOTH tied versions
+    # (and harmless repeated memberships of one version) in that winning run.
+    with factory.begin() as db:
+        for run in db.scalars(select(MarketImportRun)):
+            run.finished_at = datetime(2026, 11, 25)
+        db.flush()
+        rebuild_on_connection(db.connection())
+    assert_directory_coverage_matches_original(factory)
+    left = get(client, '/markets', source_id='old', district='Left')['items']
+    right = get(client, '/markets', source_id='old', district='Right')['items']
+    assert len(left) == len(right) == 1 and left[0]['id'] == right[0]['id']
+    assert get(client, '/markets', source_id='old', district='Changed')['items'] == []
+    # Completion order, rather than MAX(run ID), remains authoritative.
+    with factory.begin() as db:
+        db.get(MarketImportRun, 2).finished_at = datetime(2026, 11, 26)
+        db.flush()
+        rebuild_on_connection(db.connection())
+    assert_directory_coverage_matches_original(factory)
+    assert len(get(client, '/markets', source_id='old', district='Changed')['items']) == 1
+    for status in ['running', 'failed']:
+        with factory.begin() as db:
+            db.get(MarketImportRun, 2).status = status
+            db.flush()
+            rebuild_on_connection(db.connection())
+        assert_directory_coverage_matches_original(factory)
+        assert len(get(client, '/markets', source_id='old', district='Left')['items']) == 1
+    assert import_bundle(factory, first)['status'] == 'skipped'
+    assert_directory_coverage_matches_original(factory)
+    # A new bundle can revert to a retained old version, without deleting history.
+    import_bundle(factory, bundle(tmp_path / 'revert', [source_row('old', id='99')]))
+    assert_directory_coverage_matches_original(factory)
+    assert get(client, '/markets', source_id='old', district='Left')['items'] == []
+    with factory() as db:
+        assert db.scalar(select(func.count()).select_from(PriceObservation).where(PriceObservation.source_id == 'old')) == 5
+        assert db.scalar(select(func.count()).select_from(ImportRunObservation).where(ImportRunObservation.source_id == 'old')) == 7
+
+
+def test_directory_state_filter_follows_version_selection(api, tmp_path):
+    _, factory = api
+    import_bundle(factory, bundle(tmp_path / 'first'))
+    import_bundle(factory, bundle(tmp_path / 'correction', [source_row('old', modal_price='22')]))
+    # Controlled stored-state fixture: ensure a nonmatching latest state cannot
+    # resurrect an older matching version. Real bundles otherwise scope markets
+    # by state as part of their identity, making this boundary hard to exercise.
+    with factory.begin() as db:
+        corrected = db.scalar(select(PriceObservation).where(PriceObservation.source_id == 'old',
+                                                            PriceObservation.modal_price == 22))
+        corrected.standardized_record = dict(corrected.standardized_record, state_original='Other state')
+        db.flush()
+        rebuild_on_connection(db.connection())
+    assert_directory_coverage_matches_original(factory)
+    with factory() as db:
+        availability = directory_availability(PriceObservation.market_id, source_id='old')
+        assert list(db.execute(select(availability))) == []

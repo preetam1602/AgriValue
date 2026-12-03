@@ -1,0 +1,287 @@
+AGRIVALUE MARKET DIRECTORY BOTTLENECK INVESTIGATION
+3 December 2026
+
+Finding
+The directory repeatedly rebuilds current price observations from import history
+before it can produce a small list of markets. PostgreSQL badly underestimates
+how many rows survive this reconstruction. It makes hundreds of thousands of
+indexed lookups, sorts history, spills intermediates to temporary files, then
+looks up selected prices a second time. The existing indexes are used, but the
+chosen access pattern is expensive. Python distance calculations are minor at
+the present 519-market scale.
+
+Evidence and boundaries
+This extends RETRIEVAL_REVIEW.txt and retrieval-audit.json from 3 December.
+directory-diagnostics.json retains SQL, measured JSON execution plans, buffers,
+catalog statistics and repeated request timings. All SQL ran in READ ONLY
+transactions with per-statement timeouts (10-90 seconds), a two-second lock guard
+on plan diagnostics, and rollback. No data, application behavior, schema, indexes
+or maintenance/planner settings were changed. Only diagnostic files were added.
+The transaction-local timeout guards expire on rollback.
+
+Server: PostgreSQL 18.4. There are 708,964 prices and lineage links, 519 markets,
+and seven import attempts; only run 7 completed, containing all 708,964 rows.
+This is not a history containing many completed corrections. Repeated imports
+will increase lineage work further; that growth is a hypothesis, not a benchmark
+on this database. No concurrent application sessions were visible in the initial
+activity sample. This does not establish that the entire investigation was idle.
+
+Measurements are sequential, local diagnostics with uncontrolled caches, not
+production load tests or p95 estimates. EXPLAIN ANALYZE adds instrumentation
+overhead; individual stage times come from separate queries and are not additive.
+Node timings include child work. Parallel node row/time values are per loop;
+multiply rows by loops for total rows, but do not sum parallel wall times.
+track_io_timing was off and was left off. Buffer reads are PostgreSQL buffer
+misses and may be served by the operating-system cache; physical-disk versus
+CPU time cannot be apportioned from these results.
+
+Measured PostgreSQL execution times (not client stopwatch)
+  Completed-lineage join/count:                       0.946 s
+  Add price identity join:                           24.961 s
+  Ranking only, retaining dense_rank=1:              32.426 s
+  Current-ID selection including IN/dedup/outer join: 58.020 s
+  Current observations plus state filter/count:      CANCELED at 60 s bound
+  Original directory, limit 101:                      CANCELED at 90 s bound
+  Same directory with known completed-run predicate: CANCELED at 90 s bound
+  Snapshot-only original directory (68 markets):      26.337 s
+  New-source original directory (101 rows returned):  35.452 s
+  Direct read/sort of 519 market metadata rows:        0.00446 s
+
+The earlier audit's first and fifth directory pages and nearby directory were
+canceled at the 60-second bound. None is a completed 60/90-second response.
+PostgreSQL does not return a partial EXPLAIN ANALYZE plan when statement_timeout
+cancels it. The full original directory's exact completion time and final-node
+actual row counts therefore remain unknown.
+
+1. Reconstruction and joins are substantial measured costs
+latest_observations() joins price_observations -> market_import_rows -> completed
+market_import_runs, ranks by record_key and (finished_at DESC, run_id DESC),
+keeps all dense_rank=1 ties, then returns prices whose IDs are in those results.
+current_records() applies state/district conditions after version selection.
+markets() groups these rows for MIN/MAX reporting dates and joins market metadata.
+
+The lineage-only count used an index-only scan of market_import_rows_pkey with a
+merge join and took 0.946 s. Adding price identity required 708,964 primary-key
+index scans and took 24.961 s. That identity plan registered 3,193,423 shared
+buffer hits and 430,114 reads (about 3.28 GiB of read-block traffic, not unique
+bytes or proven physical disk reads). The lineage scan/join itself was around
+one second per worker; repeated price lookups were the large downstream cost.
+
+The current-ID plan made another 708,964 index-only price-PK lookups after ID
+deduplication. Its outer nested loop completed at 57.626 s, versus 34.582 s for
+its completed outer-input deduplication subtree. This identifies substantial
+second-pass work within that completed serial plan; it is not a percentage of
+the canceled full-directory query. Total current-ID execution was 58.020 s.
+
+2. Row-count estimates are very wrong
+The completed-import join estimated 5,453 total lineage rows; actually 708,964
+flowed through it (about 130 times more). Parallel plans show 2,272 estimated
+versus 236,321 actual rows per loop across three loops.
+The current-ID rank filter/dedup expected only 27 IDs, but produced 708,964
+(about 26,258 times more). dense_rank filtering does not narrow this one-import
+archive at all. The snapshot directory expected one output market and returned
+68. Directory GroupAggregate estimates of one row are not actual full-directory
+market counts.
+
+Large-table row estimates are present: pg_class reports approximately 708,966
+prices and 708,861 lineage rows. pg_stats shows one run_id value in lineage,
+record_key/id uniqueness estimates, and three sources. However, import_runs has
+reltuples=-1 and no column statistics. The all-zero pg_stat_user_tables counters
+alone do not prove missing statistics on every table. The state JSON expression
+also has no directly matching expression statistics: an isolated state-filtered
+scan estimated 1,477 rows per worker and processed 236,321, removing zero rows.
+The exact contribution of each estimate error to full-query latency cannot be
+established without further experiments, including maintenance expressly deferred
+by the user.
+
+A read-only comparison added the observed completed ID (7) while retaining the
+completed-status check. The identity join changed from price-PK nested loops to
+a parallel hash join, improved its row estimate to 295,359 per worker, and
+completed in 7.694 s. Its shared read blocks fell to 246,813. This shows a better
+join plan is available without another index. Cache differences prevent treating
+the 24.961/7.694 ratio as a guaranteed improvement. The same extra predicate did
+not make the whole directory finish within 90 seconds. Hard-coding run 7 or
+selecting only the globally newest import is not a valid application fix.
+
+3. Sorts, dense_rank and aggregation
+In the current-ID plan, each worker used an external merge sort, with roughly
+34-35 MiB on disk. ID deduplication expected 27 rows but hashed 708,964 IDs,
+using 21 batches and approximately 95.5 MiB of disk space. Total temporary
+traffic was 34,097 blocks read and 43,261 written (about 266/338 MiB).
+The configured work_mem was 4 MB; no setting was changed.
+
+In the separate ranking-only plan, Gather Merge finished emitting at 30.607 s
+and WindowAgg at 31.948 s. Its upstream price-identity nested loop took about
+22.196 s per parallel loop, and the external-sort subtree completed at about
+28.172 s per loop. Ranking's comparisons alone are not the whole 32-second cost;
+fetching and ordering its input are expensive. These are inclusive node times.
+
+Diagnostic lower bounds deliberately removed version reconstruction. A simple
+market/date MIN/MAX query used ix_price_market_commodity_date as an index-only
+scan with zero heap fetches and returned 101 market groups in 7.541 s; it consumed
+281,772 input rows before stopping. Adding the state JSON filter changed the
+plan to a parallel price-table scan plus spilling sort, taking 13.347 s and
+reading all 708,964 prices. These are not application-correct replacements in
+the presence of historical versions. The different plans and input counts mean
+their time difference is not an isolated measurement of JSON parsing cost.
+
+4. Index effectiveness
+All inspected indexes were valid. Price identity lookups use the primary key;
+the lineage count uses its primary key; completed-run selection uses the partial
+completed-bundle index. The market/commodity/date index is effective for its
+matching index-only baseline, but cannot supply the cross-table ordering by
+record_key, completion time and run ID required by the window. Existing
+observation/run and record-key indexes cannot themselves eliminate ranking.
+
+The snapshot filter is a particularly clear access-path problem. Even though
+only 574 prices match, its plan inspected all 708,964 lineage rows and performed
+708,964 price-PK probes, filtering source_id at those probes. The markets/source
+subquery did not cause PostgreSQL to start with a small candidate-price set.
+This is measured evidence that the existing source-scoping workaround is not
+effective in this PostgreSQL plan.
+
+The price heap is about 1.35 GiB with 1.02 GiB of indexes; lineage is about
+615 MiB with 424 MiB of indexes. shared_buffers is 128 MB. This and the measured
+buffer traffic explain why reducing page visits matters; they do not prove disk
+hardware saturation or index bloat. No new covering index was benchmarked.
+
+5. Pagination and Python
+LIMIT 101 implements a 100-row page plus has_more. Before LIMIT, the original
+directory reconstructs current IDs, filters state/district and groups dates.
+OFFSET 400 does not avoid this work. Nearby requests omit SQL LIMIT entirely,
+retrieve candidate availability for every market in scope, then calculate
+distance, count coverage, filter radius, sort by distance/id and slice in Python.
+
+Two actual nearby route calls for source=snapshot took 27.645 and 21.504 s,
+of which driver execute accounted for 27.607 and 21.487 s. source=new took
+41.029 and 34.797 s, with 40.998 and 34.770 s in execute. Thus only 17-38 ms
+remained outside execute in these samples. Driver execute includes server and
+driver transfer/buffering work; it is not precisely PostgreSQL-only time.
+The calls used latitude 12.97, longitude 77.59, radius 50 km, limit 100, offset 0.
+
+A local replay of the unchanged nearby route using the actual 519 market metadata
+objects took 17.9-28.4 ms across five runs. Reporting dates were placeholders;
+this isolates processing after availability retrieval and is not a full response
+benchmark. It processed 448 unambiguous coordinates and returned 18 markets.
+Fetching/hydrating those ORM objects took about 60 ms separately. HTTP transport,
+JSON response encoding, browser work and pool contention were not measured.
+Directory routes do not invoke the price-page source-verification serializer;
+that verification is not the cause of these directory timeouts.
+
+Priorities and design constraints
+1. Query shape and estimates: first avoid the redundant ID-dedup/second price
+   lookup for directory-only MIN/MAX aggregation. Keep ranking over immutable
+   identity predicates and apply mutable state/district labels after selecting
+   winners. Investigate candidate materialization for source-scoped requests so
+   a 574-row scope does not trigger 708,964 price probes. After separately
+   authorized maintenance, refresh import-run statistics and evaluate expression
+   statistics or typed normalized state/district fields. Retest estimates and
+   plans; statistics alone will not remove full-history ranking or guarantee
+   useful dense_rank-filter estimates.
+2. Maintain current observations AND market availability if low, predictable
+   request latency is required. A current-ID table alone still leaves 708,964
+   rows to group on every broad request. Availability for 519 markets can make
+   the common directory request small, as the measured direct metadata read
+   demonstrates, although that read is not a benchmark of a future design.
+   Support source/crop/district filters with appropriate scoped summaries or
+   indexed current rows; a global market summary cannot answer every filter.
+3. Add targeted indexes only after the revised queries are benchmarked. A
+   source-leading price index may help selective source requests; an index on
+   narrow candidate identity/projection columns could reduce heap reads. Typed
+   state/district predicates may permit useful indexing/statistics. Avoid putting
+   raw JSON payloads into covering indexes. The large unfiltered request still
+   needs all winners; adding another ordinary index will not make that tiny.
+   Compare read gains with import cost and storage before choosing a migration.
+4. Pagination: cursors help large price/record result lists, but cannot solve
+   the full reconstruction that precedes this 519-market directory. A directory
+   cursor or smaller page alone addresses little measured work. Nearby paging
+   must still preserve full-scope coverage counts and exact radius/distance/id
+   ordering; paging arbitrary candidates before radius filtering is incorrect.
+5. Partitioning is low priority here. These broad directory queries have no
+   reporting-date restriction, so date partitioning cannot prune most history.
+   Source partitioning could help source-scoped reads, but broad browsing still
+   visits all sources. Partitioning does not remove latest-per-key ranking,
+   semijoin deduplication or estimate errors, and complicates uniqueness/lineage
+   constraints. Revisit for retention or substantially larger history only with
+   measured pruning benefits. Work-memory tuning is also secondary: spills are
+   real, but extra memory cannot remove the measured redundant indexed probes;
+   per-worker/concurrent memory costs need separate assessment.
+
+Any maintained state must publish atomically with completed imports or expose a
+validated watermark, retain all versions tied in the winning completed run, and
+keep source-scoped keys separate. Order by completion timestamp and run ID, not
+max(run ID) alone. Preserve corrections, genuine reverts to earlier versions,
+raw lineage, original-source verification, conflicting observations and duplicate
+source memberships. Failed/running/skipped imports must not publish changes;
+absence from a newer import is not deletion. Keep invalid/unknown-unit and
+NULL-date observations browsable, and preserve min/max NULL behavior. Mutable
+district/state corrections must not resurrect old versions through early filters.
+Do not replace dense_rank with row_number or DISTINCT ON choosing one arbitrary
+version. Directory-only MIN/MAX can tolerate repeated membership rows; generic
+price-list serialization cannot silently introduce those duplicates.
+
+Follow-up acceptance
+Repeat representative all-source, source, crop and district requests against
+multiple completed imports, including conflicting corrections and reverts.
+Validate exact market IDs/date ranges and nearby coverage/order, not just counts.
+Record warm/cold-ish repeats without flushing shared caches, end-to-end HTTP
+timings and concurrent behavior. No production latency target is claimed here.
+The diagnostic query comparisons below are experiments, not deployed fixes.
+
+Query-only comparison details
+The unmaterialized single-pass directory prototype keeps dense_rank over the same
+record keys and completed-run ordering, applies the state filter afterwards, and
+aggregates MIN/MAX directly from ranked rows. It eliminates the IN/ID dedup and
+second price lookup for this aggregate. It returned all 519 markets in 45.438 s
+of PostgreSQL execution, but its inlined projection carried wide price JSON
+through the window sort. The plan registered about 1.88 GiB of temporary blocks
+read and written separately. Merely combining query steps has tradeoffs.
+
+The materialized-candidate prototype extracts only ID, record_key, market_id,
+price_date and state text into a CTE, then joins/ranks and aggregates. Its first
+all-market execution returned 519 rows in 40.393 s. It used a hash join instead
+of 708,964 price-PK probes and reduced wide-row temporary traffic, but still
+scanned every price and rebuilt history. Its candidate scan took 12.591 s; the
+hash-join subtree completed at 19.850 s, ranking-input sort at 33.313 s,
+WindowAgg at 34.504 s, and the final market sort at 39.952 s. The MIN/MAX
+aggregate completed at 40.209 s. These inclusive times show that input reading,
+joining and sorting consume most of this completed alternative; the final
+MIN/MAX calculation over already sorted rows adds much less. They do not give
+the same breakdown for the original canceled directory.
+
+For the snapshot scope, candidate materialization changed the plan from 708,964
+price probes to a single source-filtered parallel price scan, 574 index-only
+lineage seeks using ix_import_observation_run, and 68 final market lookups.
+The first execution completed in 3.037 s with no temporary blocks. Approximately
+2.584 s were spent constructing the candidates; the existing lineage index was
+effective once the query started with the small candidate set. A source-leading
+price index is therefore a plausible further improvement for this access path,
+but its benefit and write/storage cost are unmeasured.
+
+A bidirectional EXCEPT comparison of the original snapshot directory and the
+materialized prototype found 68 market IDs/date ranges on each side and ZERO
+mismatches. It completed in 17.603 s of client elapsed time. This checks the
+present snapshot data only. It does not validate a future implementation against
+multiple completed corrections, conflicting versions, failed imports or every
+district/crop filter; those cases must be added before changing behavior.
+
+Repeated PostgreSQL execution of the materialized comparisons measured 43.784 s
+for all 519 markets and 3.651 s for the snapshot scope. Thus completed ranges
+were 40.393-43.784 s and 3.037-3.651 s respectively, with the same query structure
+and existing indexes. The completed-import catalog was reread at the end and
+remained unchanged. These repeats support the access-path findings without
+establishing cold-cache performance or a precise speedup for the canceled query.
+
+Reproduction
+From Backend, using the existing environment:
+  .\.venv\Scripts\python.exe scripts/diagnose_directory.py
+collects bounded catalog metadata. Examples of individual plan cases:
+  .\.venv\Scripts\python.exe scripts/diagnose_directory.py --case identity_join
+  .\.venv\Scripts\python.exe scripts/diagnose_directory.py --case current_ids
+  .\.venv\Scripts\python.exe scripts/diagnose_directory.py --case directory_full
+  .\.venv\Scripts\python.exe scripts/diagnose_directory.py --case directory_materialized_all
+  .\.venv\Scripts\python.exe scripts/diagnose_directory.py --case profile
+Completed case names are skipped unless --repeat is provided. Canceled cases
+are retained as diagnostic outcomes and likewise require --repeat to rerun.
+Each completion is saved immediately; the script resumes without rerunning
+recorded cases. Run it from one process at a time against the artifact file.

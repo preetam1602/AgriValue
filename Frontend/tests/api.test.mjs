@@ -14,6 +14,49 @@ async function loadClient() {
   return import(`data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}#${clientNumber++}`);
 }
 
+test('cursor APIs forward opaque continuations and keep page metadata', async () => {
+  globalThis.localStorage = memoryStorage();
+  globalThis.sessionStorage = memoryStorage();
+  globalThis.window = new EventTarget();
+  const originalFetch = globalThis.fetch;
+  const requests = [];
+  const cursor = 'opaque+/page=token.signature';
+  globalThis.fetch = async path => {
+    requests.push(new URL(path, 'http://localhost'));
+    return new Response(JSON.stringify({ items: [], has_more: true, next_cursor: cursor, page_cursor: 'first.signature', limit: 100, offset: 0 }));
+  };
+  try {
+    const { api } = await loadClient();
+    const first = await api.marketPrices('latest', { market_id: 'm1', limit: 100, pagination: 'cursor' });
+    await api.marketPrices('latest', { market_id: 'm1', limit: 100, pagination: 'cursor', cursor: first.next_cursor });
+    await api.farmsPage(cursor);
+    await api.harvestsPage(cursor);
+    await api.residuesPage(7, cursor);
+    await api.consentsPage(cursor);
+    assert.equal(first.page_cursor, 'first.signature');
+    assert.equal(first.has_more, true);
+    for (const url of requests.slice(1)) {
+      assert.equal(url.searchParams.get('cursor'), cursor);
+      assert.equal(url.searchParams.get('pagination'), 'cursor');
+      assert.equal(url.searchParams.has('offset'), false);
+    }
+    assert.deepEqual(requests.slice(2).map(url => url.pathname), [
+      '/api/v1/farms', '/api/v1/harvests', '/api/v1/harvests/7/residues', '/api/v1/me/consents',
+    ]);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test('market cursor invalidation remains a typed reload error', async () => {
+  globalThis.localStorage = memoryStorage(); globalThis.sessionStorage = memoryStorage(); globalThis.window = new EventTarget();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ code: 'CURSOR_STALE', message: 'Market data changed. Reload reports to start again.' }), { status: 409 });
+  try {
+    const { api, ApiError } = await loadClient();
+    await assert.rejects(api.marketPrices('latest', { pagination: 'cursor', cursor: 'old.signature' }),
+      error => error instanceof ApiError && error.code === 'CURSOR_STALE' && error.status === 409);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
 test('market radius and current coordinates reach the backend without affecting all-market browsing', async () => {
   globalThis.localStorage = memoryStorage();
   globalThis.sessionStorage = memoryStorage();

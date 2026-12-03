@@ -1,0 +1,45 @@
+PAGINATION IMPLEMENTATION - STEP 5
+3 December 2026
+
+Implemented signed/scoped cursor pagination for price latest/history/comparison,
+including stable complete sort keys, NULL-date continuation, replay tokens for
+Previous, frozen freshness time, and explicit 409 invalidation on completed
+imports/rebuilds. Offset requests retain their existing price API envelope.
+Cursor reads use maintained winners; source/provenance verification remains live.
+Comparison has_more and continuation operate on raw candidates before exclusion.
+
+Farms, harvests, residues and consents now have bounded pages. Legacy array bodies
+remain arrays with continuation headers; default 100/max 500 replaces unbounded
+results. The frontend uses page envelopes and explicit load-more controls, with
+partial count labels. Authorization is recomputed for every page. Harvest storage
+warnings are calculated using a batch capacity read for the selected page.
+
+The frontend adds actual next/previous price request wiring, an indicator,
+loading/error/reload states and filter-change resets. The first page has its own
+replay cursor, so Previous does not silently begin a new post-import walk.
+
+See Backend/PAGINATION.txt for the full compatibility/concurrency contract,
+including ID-fenced live record views and limitations under late commits or
+authorization changes. No long-lived database snapshot is held across requests.
+
+Evidence
+  Backend/tests/test_pagination.py: 11 passed.
+  Full backend suite: 148 passed, one existing Starlette deprecation warning.
+  Frontend npm test: 14 passed, including cursor forwarding and typed 409 errors.
+  TypeScript typecheck and production Vite build passed.
+  PostgreSQL replay: 153 rows / 22 pages, zero duplicate IDs, three NULL dates,
+  legacy ordering matched, source verification passed, first-page replay stable,
+  completed import invalidated continuation, and no OFFSET/import ranking window
+  in cursor history candidate SQL.
+  audits/performance/price-pagination-verification.json retains that replay.
+
+Interactive UI limitation
+Browser-based control was unavailable. A native-browser attempt was then stopped
+by computer-use policy because the current browser URL could not be determined
+confidently. No interactive click-through or visual QA is claimed. The isolated
+synthetic UI fixture/server is provided under Frontend/tests for manual review;
+it accesses no database or upstream feed. The fixture server was stopped.
+
+No production data/schema or global database settings were changed. Existing
+pending migrations 0005/0006 must be applied through the documented cutover before
+using the maintained cursor price path. No new pagination migration is needed.

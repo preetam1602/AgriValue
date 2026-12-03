@@ -1,0 +1,83 @@
+MARKET CORRECTNESS - STEP 3
+3 December 2026
+
+Outcome
+The maintained read model retains the requested semantics. Added focused
+regressions and a real PostgreSQL replay, and fixed one failure-handling edge:
+an exception after commit could previously mark an already-published completed
+or skipped import as failed. That made maintained winners inconsistent with
+their import status. Both bundle and live imports now re-read the committed
+outcome and return it, rather than downgrading a published run. Real pre-commit
+failures still roll back data and derived changes and retain a failed attempt.
+
+This was reproduced by four failing tests before the fix (both import paths,
+both completed/skipped outcomes), then all four passed. The injection uses
+SQLAlchemy's after_commit event; it simulates a lost commit acknowledgement or
+post-commit error, not a physical network outage.
+
+Contract and evidence
+1. Source separation: tests use similarly named old/new/snapshot markets and
+   assert disjoint IDs and source-scoped directory responses. Source remains
+   part of record identity and availability dimensions; no label-based merging.
+2. Conflicting winners: all versions in the latest successful appearance remain
+   current. A duplicated source row retains two original memberships while its
+   version is counted once. Tests assert both conflicting prices, all raw
+   memberships, correct winning run IDs and conflict flags/source verification.
+3. Completion ordering: equal timestamps use run ID as tie-breaker. Higher-ID
+   earlier completions cannot replace later completions; lower-ID later
+   completions can win. SQLite and PostgreSQL NULL completion behavior matches
+   each backend's existing descending-order query. No row_number/DISTINCT ON
+   choice discards conflicting versions.
+4. Corrections and genuine reverts: corrected payloads append versions; a newly
+   imported genuine revert references the original retained version with NEW
+   winning lineage. Exact replay is skipped and cannot undo a correction.
+5. Failed/running/skipped runs: direct refresh attempts are rejected before any
+   derived writes. Existing atomicity tests inject refresh failure into bundle
+   and live ingestion and verify unchanged committed history and derived data.
+   Skipped replays do not increment read-model publication generation. Operational
+   attempt/collection logs may still record a skipped attempt.
+6. Absence is not deletion: a new partial bundle omitting an earlier date and
+   an undated market retains both. Directory first/last dates and price history
+   still include the retained observations. Rebuild produces the same projection.
+7. Unknown units and NULL dates: these versions remain browsable, source-verified
+   and represented in current observations and coverage. An all-NULL-date market
+   remains present with NULL min/max. Unknown units are not converted or made
+   comparison-eligible by availability maintenance.
+8. Source verification: after corrections, conflicts, duplicates, reverts and
+   rebuilds, returned prices reconstruct against retained original source rows.
+   Genuine-revert provenance points to the newly successful run, while historical
+   raw memberships remain retained. Existing tamper-detection tests still pass.
+9. Nearby behavior: filtered coverage counts include ALL matching markets before
+   radius filtering and pagination. Tests include unknown coordinates, ambiguous
+   coordinates, an outside-radius market, same-distance markets, another crop
+   and another district. Counts remain 5 total / 3 located / 2 unavailable on
+   every page for that fixture. Equal-distance rows sort by ID. The exact radius
+   boundary is included, while the immediately smaller representable float
+   excludes it. Pages and coverage match exactly before and after rebuild.
+
+Verification
+New tests: Backend/tests/test_market_correctness.py - 10 passed.
+Full backend suite: 137 passed, one existing Starlette deprecation warning.
+git diff --check passed.
+
+The PostgreSQL script creates a private synthetic schema with no public search
+path fallback, applies migrations only there, then rolls back that entire schema.
+It compares both (observation ID, winning run ID) pairs and directory coverage
+against the original authoritative completed-history ranking at each of nine
+stages: initial unknown-unit/NULL-date rows, correction with absent keys, tied
+conflicts, skipped replay, genuine revert, earlier completion with higher ID,
+PostgreSQL NULL completion ordering, subsequent non-NULL completion, and rebuild.
+All returned source rows pass verification at every stage. Rebuild preserves
+the full synthetic observation and lineage table contents.
+
+Reproduction from Backend:
+  .\.venv\Scripts\python.exe -m pytest tests/test_market_correctness.py -q
+  .\.venv\Scripts\python.exe scripts/verify_market_correctness.py
+Machine-readable PostgreSQL replay:
+  audits/performance/market-correctness-verification.json
+
+Scope
+No migration, index, public-schema data or maintenance setting was changed in
+this step. No performance benchmark was rerun: this step changed failure handling
+and correctness coverage, not the directory query. The configured application
+still requires migration 0005 before deploying the maintained-directory version.

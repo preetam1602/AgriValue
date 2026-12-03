@@ -1,0 +1,127 @@
+MAINTAINED MARKET DIRECTORY - MIGRATIONS 0005 AND 0006
+
+What is stored
+market_current_observations references each winning immutable price version and
+the completed run in which it last won. All competing versions in that run remain
+current. Duplicate original rows still have all their lineage memberships, but
+contribute one row per observation version to the maintained table.
+
+market_availability stores MIN/MAX reporting dates and the winning-version count
+for each (source, market, crop, variety, state, district) group. State/district
+keys use the same database lower(trim(JSON-label)) expression as the former read
+query. NULL and empty labels remain distinct. NULL dates do not make a market
+disappear. Invalid prices/unknown units are not removed from directory coverage.
+
+The surrogate availability ID is internal, not an API identity. A locked writer
+replaces all groups for an affected market using one GROUP BY; users should not
+insert into derived tables directly. A single source-scoped market may have
+several crops, districts or conflicting winning versions. Directory queries
+filter these groups and aggregate coverage; a global per-market date range alone
+would not answer district/crop filters correctly.
+
+market_read_model_state records generation, last update/rebuild time, and the
+run that triggered the latest incremental refresh (not the globally winning run
+or MAX(import ID)). It is operational metadata, not a replacement for provenance.
+
+Cutover for an existing database
+1. Stop old historical import and scheduled live collector processes. Take the
+   normal database backup. Keep old writers stopped until deployment completes.
+2. From Backend with the existing environment configured:
+     .\.venv\Scripts\python.exe -m alembic upgrade head
+   Migration 0005 creates only the three derived tables and their indexes, then
+   backfills from all completed import history. No reimport or deletion of source
+   observations/lineage is performed. Large archives need a backfill window; this
+   is the only full-history reconstruction required for initial deployment.
+   Migration 0006 then initializes PostgreSQL planner statistics on import runs,
+   maintained observations and availability with targeted ANALYZE statements.
+3. Inspect:
+     .\.venv\Scripts\python.exe -m app.market_read_model status
+   Check current_observations, availability_groups and generation. Current counts
+   need not equal historical version or raw-row counts when corrections or
+   duplicates exist. Do not treat these differences as data loss.
+4. Start the updated application and import/collector workers. Old writer builds
+   do not refresh derived data and must not continue after this cutover.
+
+Imports and atomicity
+Historical bundles and live-feed ingestion hold transaction advisory lock
+739118422 in PostgreSQL; SQLite uses its immediate write transaction. The same
+lock is used by migration/backfill and public rebuild commands.
+
+At successful completion the importer flushes its final status/timestamp, updates
+winning versions only for record keys in that run, and replaces coverage groups
+for affected markets. It compares completion timestamp and run ID with the
+existing winners, preserving backend DESC/NULL ordering. A higher-ID import that
+completed earlier cannot undo a later completion; all same-run conflicting ties
+survive. A genuine revert updates membership to the retained earlier version.
+Absence of a key in a later import is not a tombstone. Skipped exact replays do
+not republish current state. Failed/running runs do not supply current winners.
+
+History, directories, completion status, maintained winners and availability
+commit together. Any refresh failure rolls the entire import data transaction
+back; the pre-existing failure handler retains a failed attempt. Readers of a
+single directory statement see its old or new committed snapshot. No request
+re-ranks import history or tries to repair missing derived data on demand.
+
+After a successful publication, targeted PostgreSQL ANALYZE refreshes statistics
+for import runs, maintained observations and availability. Rebuilds do the same.
+This adds sampling work to imports/rebuilds, not directory requests. Use a role
+allowed to analyze these tables (the existing historical importer already
+analyzes its price/lineage tables). No statistics targets or global server settings
+are changed. No additional covering index or extended-statistics object was
+justified by the archive-size A/B measurements; existing indexes are retained.
+
+If an exception occurs after commit, both import paths re-read the persisted
+outcome before handling it as a failure. A confirmed completed/skipped import is
+returned with that committed status, rather than being downgraded to failed while
+its data is already published. Regression tests inject errors after commit for
+both statuses and both import paths.
+
+Full rebuild/recovery
+Run after manual historical corrections/status repairs, or to recover derived
+tables that have been accidentally edited. Do not manually edit immutable
+observations to update ordinary market prices; use the existing import paths.
+From Backend:
+  .\.venv\Scripts\python.exe -m app.market_read_model rebuild --timeout-seconds 600
+
+The command takes the same writer lock and recomputes all winners and groups
+from retained completed history in ONE transaction. DELETE (not TRUNCATE) is used
+only on derived tables. PostgreSQL readers retain access to the old committed
+generation until commit. Imports wait for that writer lock; the command waits at
+most ten seconds for PostgreSQL locks. --timeout-seconds (1..3600, default 600)
+limits each PostgreSQL statement; it is transaction-local, not a permanent server
+setting. Allow temporary space and a write/WAL budget for a complete replacement.
+Failure or interruption before commit rolls all replacement work back. Retrying
+is safe. A missing singleton state row is repaired by a successful rebuild.
+
+Deploy code and migration together. If rolling back to 0004, first restore a
+compatible application/writer version; the new application requires the derived
+tables. The downgrade drops derived tables only, preserving all source history,
+raw records and lineage. A later upgrade backfills them again.
+
+Validation
+Tests compare maintained coverage/current IDs with the original authoritative
+history query across corrections, conflicts, duplicates, reverts, source/crop/
+district scopes, NULL dates/labels, completion ordering and skipped imports.
+They also test migration backfill, idempotent rebuilds, failed rebuild/import
+rollback and a separate connection observing the old generation before commit.
+
+PostgreSQL integration and optional archive-size benchmarking:
+  .\.venv\Scripts\python.exe scripts/verify_market_read_model.py --full-scale
+Run in development. Synthetic migration/import checks use an isolated schema
+without a public search-path fallback, then roll back the entire schema. The
+archive-size benchmark writes session-local TEMP derived tables and rolls them
+back. It never upgrades the configured application's Alembic version or alters
+its history/data/schema. Temporary benchmark tables intentionally omit foreign
+keys; real migration constraints are checked in the isolated schema.
+
+The report under audits/performance/maintained-directory-verification.json makes
+that distinction explicit. These are local sequential measurements, with
+uncontrolled caches, not production/concurrency/p95 latency guarantees.
+
+Additional correctness coverage:
+  .\.venv\Scripts\python.exe -m pytest tests/test_market_correctness.py -q
+  .\.venv\Scripts\python.exe scripts/verify_market_correctness.py
+The PostgreSQL correctness replay is synthetic and rolled back in its entirety.
+It checks current IDs AND winning run IDs against the authoritative ranking,
+source verification across every replay stage, and PostgreSQL NULL completion
+ordering. It does not modify public-schema history or apply migration 0005.

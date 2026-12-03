@@ -116,6 +116,56 @@ class ImportRunObservation(Base):
     conflicting_in_run: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
+class MarketCurrentObservation(Base):
+    """One row per winning version; a record key may have conflicting winners."""
+    __tablename__ = 'market_current_observations'
+    __table_args__ = (
+        Index('ix_current_record_key', 'record_key'),
+        Index('ix_current_market_crop_variety', 'market_id', 'commodity_id', 'variety_id'),
+    )
+    observation_id: Mapped[str] = mapped_column(ForeignKey('price_observations.id'), primary_key=True)
+    record_key: Mapped[str] = mapped_column(String(64))
+    run_id: Mapped[int] = mapped_column(ForeignKey('market_import_runs.id'))
+    source_id: Mapped[str] = mapped_column(String(32))
+    market_id: Mapped[str] = mapped_column(ForeignKey('markets.id'))
+    commodity_id: Mapped[str] = mapped_column(ForeignKey('commodities.id'))
+    variety_id: Mapped[str] = mapped_column(ForeignKey('varieties.id'))
+    price_date: Mapped[date | None] = mapped_column(Date)
+    state_key: Mapped[str | None] = mapped_column(Text)
+    district_key: Mapped[str | None] = mapped_column(Text)
+
+
+class MarketAvailability(Base):
+    """Coverage by all directory filter dimensions, including NULL labels/dates."""
+    __tablename__ = 'market_availability'
+    __table_args__ = (
+        Index('ix_availability_state_source_crop', 'state_key', 'source_id', 'commodity_id', 'market_id'),
+        Index('ix_availability_market_crop_variety', 'market_id', 'commodity_id', 'variety_id'),
+        Index('ix_availability_crop_market', 'commodity_id', 'market_id'),
+        Index('ix_availability_state_district', 'state_key', 'district_key', 'source_id', 'market_id'),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    source_id: Mapped[str] = mapped_column(String(32))
+    market_id: Mapped[str] = mapped_column(ForeignKey('markets.id'))
+    commodity_id: Mapped[str] = mapped_column(ForeignKey('commodities.id'))
+    variety_id: Mapped[str] = mapped_column(ForeignKey('varieties.id'))
+    state_key: Mapped[str | None] = mapped_column(Text)
+    district_key: Mapped[str | None] = mapped_column(Text)
+    first_date: Mapped[date | None] = mapped_column(Date)
+    last_date: Mapped[date | None] = mapped_column(Date)
+    observation_count: Mapped[int] = mapped_column(Integer)
+
+
+class MarketReadModelState(Base):
+    __tablename__ = 'market_read_model_state'
+    __table_args__ = (CheckConstraint('id = 1', name='ck_market_read_model_singleton'),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    generation: Mapped[int] = mapped_column(Integer)
+    updated_at: Mapped[datetime] = mapped_column(DateTime)
+    rebuilt_at: Mapped[datetime] = mapped_column(DateTime)
+    last_refresh_run_id: Mapped[int | None] = mapped_column(ForeignKey('market_import_runs.id'))
+
+
 class MarketCollectionRun(Base):
     __tablename__ = 'market_collection_runs'
     __table_args__ = (

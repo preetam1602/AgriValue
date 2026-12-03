@@ -3,7 +3,9 @@ import secrets
 from datetime import datetime, timedelta, timezone
 
 import httpx
-from fastapi import APIRouter, Depends
+from typing import Literal
+
+from fastapi import APIRouter, Depends, Response, Query
 from sqlalchemy import select, text
 
 from .config import settings
@@ -11,6 +13,8 @@ from .db import session
 from .models import Consent, OTPState, RefreshToken, User
 from .schemas import ConsentInput, OTPRequest, OTPVerify, Profile, RefreshInput
 from .security import audit, current_user, decrypt, digest, encrypt, fail, tokens
+
+from .pagination import record_page
 
 router = APIRouter()
 
@@ -168,9 +172,12 @@ def grant_consent(body: ConsentInput, user=Depends(current_user), db=Depends(ses
 
 
 @router.get('/me/consents')
-def list_consents(user=Depends(current_user), db=Depends(session)):
-    return [{'id': c.id, 'advisor_id': c.advisor_id, 'expires_at': c.expires_at, 'revoked': c.revoked}
-            for c in db.scalars(select(Consent).where(Consent.owner_id == user.id))]
+def list_consents(response: Response, limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0),
+                  pagination: Literal['offset', 'cursor'] = 'offset', cursor: str | None = Query(None, max_length=4096),
+                  user=Depends(current_user), db=Depends(session)):
+    return record_page(db, response, Consent, select(Consent).where(Consent.owner_id == user.id),
+                       lambda rows: [dict(id=c.id, advisor_id=c.advisor_id, expires_at=c.expires_at, revoked=c.revoked) for c in rows],
+                       kind='me/consents', user=user, limit=limit, offset=offset, pagination=pagination, cursor=cursor)
 
 
 @router.delete('/me/consents/{consent_id}', status_code=204)

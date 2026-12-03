@@ -408,3 +408,53 @@ Nearby responses include `distance_km` on items and `radius_km`, `total_markets`
 matching district/source/crop filters. These distinguish missing imports, missing
 coordinates and no markets in range. Location search uses stored metadata only;
 it does not call a third-party geocoder.
+
+### Maintained directory availability
+
+Migration `0005` adds `market_current_observations`, `market_availability` and
+`market_read_model_state`, and backfills existing successful import history.
+Migration `0006` initializes PostgreSQL statistics for import runs, maintained
+observations and availability. Successful imports and rebuilds refresh those
+statistics; request handlers do not run maintenance. Existing indexes are retained
+because the measured covering-index candidate showed no consistent benefit.
+Market/crop/variety directories read the compact availability table, avoiding
+history ranking and JSON reads on each request. Coverage is grouped by source,
+market, crop, variety, state and district; NULL labels/dates remain distinct.
+Only the latest successful appearance of each record key contributes, retaining
+all conflicting versions tied in its winning run. State and district filtering
+therefore cannot resurrect obsolete versions.
+
+Both historical imports and live collection publish winners and availability
+atomically with successful completion. Missing keys in a newer import remain
+current, skipped replays do not republish, and genuine reverts reuse retained
+versions. Imports refresh only touched record keys and affected market summaries.
+Price lists and original-source verification keep their existing retrieval path.
+Historical observations and raw lineage are never deleted by read-model upkeep.
+
+Before deploying this application version, stop old import/collector writers,
+back up the database, then run from `Backend`:
+
+```powershell
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe -m app.market_read_model status
+```
+
+The migration includes the backfill; no reimport is needed. Start the updated
+application and writers after it succeeds. Do not leave old writer processes
+running after migration: they do not maintain these new tables. Allow a rollout
+window for the one-time full-history backfill. See
+[MARKET_READ_MODEL.txt](MARKET_READ_MODEL.txt) for rebuild, locking, rollback and
+validation details. PostgreSQL evidence is under `audits/performance/`.
+
+### Pagination
+
+Price latest/history/comparison endpoints retain limit/offset compatibility and
+also accept `pagination=cursor`. Continue with `next_cursor`; keep `page_cursor`
+tokens for Previous. Completed imports/rebuilds invalidate outstanding market
+cursors with `409 CURSOR_STALE`; reload to start a new walk.
+
+Farms, harvests, residues and consents now default to bounded 100-row pages
+(maximum 500). Legacy array responses expose continuation headers; cursor mode
+returns an envelope. The frontend uses those envelopes and explicit navigation
+or load-more controls. See [PAGINATION.txt](PAGINATION.txt) for ordering,
+authorization, compatibility and import-boundary behavior.

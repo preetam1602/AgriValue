@@ -1,0 +1,172 @@
+AGRIVALUE DATABASE RETRIEVAL REVIEW - 3 DECEMBER 2026
+
+Assessment
+The market directory needs performance work before expanding usage. Its first
+and fifth pages both exceeded a 60-second per-statement audit timeout on the
+configured PostgreSQL database. Returning only 100 rows does not limit the
+history ranking and aggregation performed before pagination.
+
+Fresh PostgreSQL measurements (100-row page request)
+  Market directory offset 0:       canceled at 60.244 s
+  Market directory offset 400:     canceled at 60.241 s
+  Nearby directory, 50 km radius:  canceled at 60.331 s
+  Crops for sample market:          2.030 s, 19 rows, 1 SELECT
+  Varieties for sample crop:        3.839 s, 4 rows, 1 SELECT
+  Market-only history offset 0:     4.002 s, 100 rows, 2 SELECTs
+  Market-only history offset 1000:  3.211 s, 100 rows, 2 SELECTs
+  Latest prices for sample market:  1.018 s, 20 rows, 2 SELECTs
+The later history sample being faster does not establish that OFFSET scales
+well: caches were uncontrolled and only one sample was collected per case.
+
+Scope and evidence
+Reviewed database models, migrations, market/forecast/account queries, and the
+market UI. Verified PostgreSQL 18.4, migration 0004, and installed indexes using
+read-only transactions. Actual counts: 708,964 price observations, 708,964
+lineage links, 7 import runs, 519 markets, 386 crops, 909 varieties, 2 farms,
+1 harvest, and zero forecast runs/evaluations/points.
+
+retrieval-audit.json contains fresh timings, counts, installed indexes and
+estimated query plans. The benchmark invokes Python route functions/helpers
+directly: SQL, ORM hydration and price-source verification are included;
+HTTP transport, JSON encoding, browser rendering and network latency are excluded.
+Each case has one sample with uncontrolled cache state. These are diagnostic
+measurements, not p95/p99 latency or concurrency results. OperationalError at
+approximately 60 seconds represents a query canceled by the audit timeout;
+it is not a successful 60-second response. The application itself does not
+currently configure this timeout in app/db.py.
+
+The history_market cases exercise the shared price retrieval helper filtered
+only by market, deliberately broader than the public history endpoint, which
+also requires crop, variety, grade and unit. Do not label these measurements as
+the exact public /prices/history latency. latest_market uses the same query
+and serialization path as /prices/latest with a market filter. A sample market
+is selected from stored observations; this does not cover all market sizes.
+
+Pagination findings
+1. Market directory, crops, varieties, prices, comparisons and forecast routes
+   accept limit/offset; default 100, maximum 500. limit+1 detects has_more without
+   an extra full COUNT query. Orders include stable IDs or unique series keys.
+2. Market directory and availability dropdowns first derive current observations
+   using dense_rank across successful import appearances. Directory date coverage
+   then groups those observations. LIMIT/OFFSET occurs after this work.
+   Evidence: market_queries.py:20,92,126 and import_market_data.py:353.
+3. Nearby markets execute the full directory aggregation, load candidate markets,
+   calculate distances, filter and sort in Python, then slice the page. SQL
+   pagination does not bound candidate loading. At 519 markets the directory is
+   small; reconstructing it from the observation archive is the larger concern.
+   Evidence: market_queries.py:109.
+4. Every paginated route uses OFFSET, with no cursor alternative or maximum offset.
+   Later pages still process skipped candidates; ranking costs remain even with
+   a cursor unless the query/data layout also changes. Concurrent imports can
+   shift records between independent page requests; no snapshot token exists.
+5. Farms, harvests, residues and consents return unbounded lists. The admin farm
+   and harvest views have the broadest scope. Add pagination before these grow.
+   Evidence: records.py:115,231,282; accounts.py:171.
+6. Harvest serialization calls db.get(Farm, ...) for each harvest's storage warning.
+   This can cause repeated farm reads; the session identity map is not an explicit
+   batch-loading strategy. Fetch the required capacity in the list query or batch
+   load farms. Current data is too small to measure the growth impact.
+   Evidence: records.py:53,233.
+7. The frontend pages markets, but price loading always requests offset=0 and only
+   displays a note when more reports exist. Users cannot navigate those later
+   price pages in this view. Evidence: Frontend/src/Markets.tsx:64,130.
+8. Comparison eligibility and forecast gates can remove rows after SQL pagination.
+   A page can contain fewer eligible items while has_more still reflects raw
+   candidates. Cursor/UI work must preserve or explicitly revise that contract.
+
+Index findings
+Installed and useful:
+- price_observations(market_id, commodity_id, price_date)
+- price_observations(record_key) and UNIQUE(record_key, version_hash)
+- market_import_rows(observation_id, run_id)
+- markets(source_id), commodities(source_id), varieties(commodity_id)
+- farms(owner_id), harvests(farm_id), residues(harvest_id)
+- forecast_evaluations UNIQUE(run_id, series_key)
+- forecast_points UNIQUE(evaluation_id, horizon_months)
+- Primary/unique keys support ID lookups, phone lookup and token lookup.
+
+Measured query-plan concern:
+The broad directory plan scans lineage rows, joins observation IDs, sorts by
+record_key/import completion order, runs WindowAgg/dense_rank, and aggregates
+before LIMIT. It estimates roughly 5,453 rows entering the window and 27 latest
+IDs, despite the archive containing 708,964 observations and lineage links.
+This is an estimate, not measured actual rows. Nested-loop/index probes and the
+large sort are investigation targets; EXPLAIN without ANALYZE cannot establish
+their individual elapsed times or prove which dominates.
+
+Statistics nuance:
+pg_stat_user_tables initially reported zero n_live_tup and null analyze timestamps
+for every table. That view alone was misleading: pg_class had approximately
+708,966 estimated prices and 708,861 lineage rows, and pg_stats had column
+statistics for both. market_import_runs had reltuples=-1 and no column statistics.
+track_counts was on. Check statistics freshness for all joined tables, especially
+import-run status, and inspect actual versus estimated cardinalities. Do not
+claim that all table statistics are absent. The importer already ANALYZEs the
+two large tables after PostgreSQL imports (import_market_data.py:329).
+
+Index candidates to validate, not automatically create:
+- Crop-first browsing/comparison: (commodity_id, market_id, price_date), potentially
+  with variety/grade/unit keys according to measured selectivity and query shape.
+  The existing index begins with market_id. current_records uses a market lookup
+  subquery as a workaround for crop-only queries; measure its cost before replacing.
+- Exact-series history: a composite beginning with market_id, commodity_id,
+  variety_id, grade_key, price_unit and ending with date/ID ordering. Choose a
+  narrower version if plans show later fields add little benefit.
+- Forecast filtered browsing: promote frequently queried JSON series keys into
+  typed columns or test expression indexes with run_id and series_key. Current
+  indexes support run/order but do not index those JSON equality predicates.
+- Latest forecast run: a completed-run index ordered by generated_at/id if the
+  run table grows. No forecast data exists here, so no forecast speed claim.
+- Consent owner/advisor access: indexes on owner_id and the active advisor access
+  predicate if volume justifies them. Current consent table has only its PK.
+- ix_price_record_key overlaps the leading column of the unique version index.
+  Compare size and usage before considering removal; it may be useful as a
+  smaller index. Do not remove it based on overlap alone.
+
+Payload and retrieval work
+Price pages perform a batch provenance query rather than a per-price provenance
+query, then reconstruct and verify retained source rows in Python. This protects
+integrity, but raw-record/manifest JSON and original source payloads can make even
+100-row responses heavy. Measure SQL, verification CPU and response bytes
+separately. Keep source verification and conflicting-version visibility intact.
+Forecast ORM reads load monthly_data even where responses only need series,
+eligibility and horizons; select needed columns if those documents become large.
+
+Recommended implementation order
+1. Capture bounded EXPLAIN (ANALYZE, BUFFERS) on representative queries and check
+   import-run statistics. Establish repeatable warm/cold and concurrent baselines.
+2. Stop rebuilding the full market availability directory on every request.
+   Evaluate a transactionally refreshed current-observation/availability read
+   model with suitable indexes. Preserve latest successful appearance, corrections,
+   reverts, all conflicting ties, district corrections and source separation.
+3. Validate targeted price indexes against the revised query plans. Avoid adding
+   several wide indexes without demonstrating benefit and import/storage cost.
+4. Add cursor pagination to price/history and growing record lists. Use the exact
+   complete order tuple, handle NULL reporting dates, and define import/snapshot
+   behavior. Add next/previous price navigation to the UI.
+5. Optimize nearby filtering after directory retrieval is cheap. If scale requires
+   spatial indexing, use validated typed coordinates and preserve ambiguous or
+   missing-coordinate behavior and coverage counts.
+
+Suggested acceptance targets (proposals, not observed results)
+Market and price reads: p95 below 500 ms on representative data and agreed load;
+deep cursor pages should avoid steadily growing scan cost. Track DB time, rows
+visited, buffer reads, verification CPU, response bytes and connection-pool waits.
+Use representative small/large markets and crops, early/deep pages, comparison,
+nearby radius and multiple import versions. Require correctness tests for source
+corrections, conflicts, pagination boundaries and authorization to remain passing.
+
+Validation and limitations
+python -m pytest tests/test_market_queries.py -q: 30 passed, one existing Starlette
+deprecation warning. These isolated SQLite tests verify behavior, not PostgreSQL
+performance. Earlier audits/operations/api-smoke-v2.json measured an isolated
+SQLite archive on 25 November: markets 41.193 s, varieties 8.442 s, latest prices
+0.851 s, comparison 1.771 s. Those older single smoke samples used different
+filters/page sizes and must not be compared as equivalent PostgreSQL benchmarks.
+
+No application query, migration, index, data or database maintenance setting was
+changed during this review. Added only the audit script and review artifacts.
+To rerun from Backend:
+  .\.venv\Scripts\python.exe scripts/audit_retrieval.py --database configured
+Use --resume to retain completed cases after interruption. An optional --database
+archive mode audits the existing historical SQLite file in read-only mode.

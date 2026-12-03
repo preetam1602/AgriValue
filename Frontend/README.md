@@ -97,3 +97,19 @@ are excluded from nearby results. No geocoding or database migration is needed.
 Import the historical bundle into the application database first; the presence
 of CSV files alone does not populate the API. Restart the backend after applying
 the nearby-search fix.
+## Pagination
+
+Market reports use signed backend cursors with Next/Previous controls. When an
+import invalidates a walk, Reload reports starts again. Farm/harvest lists load
+bounded pages, expose load-more controls, and mark incomplete counts with `+`.
+
+A synthetic navigation fixture is available for manual UI review:
+
+```powershell
+node tests/pagination-ui-server.mjs
+```
+
+Open `http://127.0.0.1:5179/pagination-qa`, select the synthetic market, and load
+reports. Check Next, Previous, then Simulate completed import followed by Next
+and Reload reports. The fixture uses no database or upstream requests. Stop it
+with Ctrl+C. It is not part of the production entry point.

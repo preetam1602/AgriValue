@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-03T11:47:15.050111+00:00",
+  "isolated_postgresql_checks": {
+    "status": "passed",
+    "migration_backfill": true,
+    "rebuild_idempotent": true,
+    "conflicting_winners_preserved": true,
+    "failed_import_publication_rolled_back": true,
+    "targeted_statistics_initialized": true,
+    "cleanup": "Entire schema, synthetic records and Alembic version rolled back in outer transaction"
+  }
+}

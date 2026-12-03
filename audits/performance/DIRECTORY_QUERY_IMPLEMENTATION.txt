@@ -1,0 +1,96 @@
+DIRECTORY QUERY OPTIMIZATION - STEP 1
+Implementation of the 3 December 2026 bottleneck investigation
+
+Implemented
+Market, crop and variety directory coverage now uses directory_availability()
+in Backend/app/market_queries.py. The PostgreSQL query materializes a narrow
+candidate projection: observation ID, record key, directory grouping ID, reporting
+date and normalized state. District text is projected only when it is requested.
+Full standardized JSON and raw source records are not carried through the rank
+sort. Source/market/crop predicates restrict candidates before joining lineage.
+
+The selected versions feed MIN/MAX coverage directly. This removes the directory
+path's observation-ID IN/deduplication and second price-table lookup. Duplicate
+memberships cannot change those aggregates. dense_rank still retains every tied
+version from the winning completed run, ordered by finished_at and run ID.
+State and district predicates remain after version selection. Computing their
+normalized text in the candidate projection does not filter out older/newer
+versions before ranking.
+
+Boundaries
+Historical observations, raw source JSON, lineage, source separation, imports,
+price retrieval and original-source verification were not modified. The original
+current_records()/latest_observations() path remains in place for price pages.
+No migrations, new indexes, persistent availability tables, cache, maintenance
+commands or partition changes were introduced. Nearby distance filtering,
+coverage counts, ordering and pagination retain their existing behavior.
+Final read-only counts still match the investigation: 708,964 price observations,
+708,964 lineage rows and seven import attempts. No live import or write was run.
+
+Correctness verification
+python -m pytest tests/test_market_queries.py -q: 32 passed.
+python -m pytest -q: 118 passed, one existing Starlette deprecation warning.
+git diff --check: passed.
+
+The added tests compare all three optimized coverage aggregates with the
+original current-record query across imported corrections, conflicting versions,
+duplicate memberships, genuine reverts, skipped replays, running/failed attempts,
+equal completion times and lower-ID runs completing later. They cover source,
+market, crop and district scopes, missing IDs, NULL dates, and unknown price units.
+A controlled isolated state-field fixture checks that filtering cannot resurrect
+an older matching state. Tests use migrated isolated SQLite databases; they do
+not write to the configured PostgreSQL database. Existing nearby pagination and
+source-verification regression tests continue to pass.
+
+PostgreSQL verification
+directory-optimization.json records direct implemented route measurements and
+EXPLAIN (ANALYZE, BUFFERS) plans in read-only transactions. Each statement has a
+60-second bound and two-second lock guard. Measurements include SQL, driver
+buffering and Python route processing; HTTP/response JSON encoding is excluded.
+Caches were uncontrolled; these samples are not production load/p95 results.
+
+The first two broad requests overlapped the full regression suite and were
+CANCELED at the 60-second bound (about 60.6/60.4 seconds client elapsed). They
+remain in the artifact as canceled samples, not completed responses. Concurrent
+tests are a confounder, not a proven sole cause of the cancellations.
+
+Subsequent completed measurements after regression testing:
+  Market first page, idle:     45.599 / 44.223 s, 100 items, has_more=true
+  Market page offset 400:       51.588 s, 100 items, has_more=true
+  Nearby all-source directory: 44.696 s, 519 candidates, 18 returned within 50 km
+  Snapshot source directory:    2.624 / 4.038 s, 68 items
+  New-source directory:        11.462 / 10.917 s, 100 items, has_more=true
+  Nearby snapshot scope:        2.599 s, 68 candidates, no unambiguous coordinates
+  Nearby new-source scope:     13.460 s, 160 candidates, 6 within 50 km
+
+The last two nearby requests use the same coordinates, radius and source scopes
+as the earlier investigation's repeated snapshot (21.5-27.6 s) and new-source
+(34.8-41.0 s) requests. The new nearby samples are single measurements; no precise
+speedup or production latency guarantee is inferred from uncontrolled caches.
+
+The snapshot EXPLAIN completed in 3.333 seconds and shows 574 index-only lineage
+lookups using ix_import_observation_run, with zero heap fetches, instead of the
+original plan's 708,964 price-PK probes. This confirms the selective-candidate
+access path on the actual implementation, not just the earlier prototype.
+The first-page EXPLAIN completed in 48.979 seconds. It reads the price table
+once (one sequential scan of 708,964 rows); the redundant price-PK lookup pass
+is gone. The broad window still processes all 708,964 rows, explaining why
+this first query-only step leaves substantial work.
+
+The earlier investigation recorded the original broad directory canceled at a
+90-second diagnostic bound, and the original nearby all-source request canceled
+at 60 seconds. Do not divide these bounds by the completed new timings to claim
+an exact speedup. Source-scoped original request timings and prototype timings
+are retained in the earlier reports rather than overwritten.
+
+Remaining limitation
+Broad directory requests still scan/rank current history and spill intermediate
+data. This step improves query shape and selective access; it does not deliver
+subsecond all-source browsing. Maintained availability/current observations,
+statistics and targeted indexes remain separate work for subsequent steps.
+
+Reproduce from Backend:
+  .\.venv\Scripts\python.exe scripts/verify_directory_optimization.py
+The script preserves recorded case names and skips them on later runs. Separate
+idle case names allow controlled repeats without overwriting canceled samples.
+Original diagnostic artifacts are left intact.

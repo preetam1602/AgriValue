@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { api, errorMessage } from './api';
+import { api, ApiError, errorMessage } from './api';
 import type { MarketDirectory, Prices } from './marketTypes';
 
 export default function Markets() {
@@ -9,6 +9,10 @@ export default function Markets() {
   const [directory, setDirectory] = useState<MarketDirectory | null>(null);
   const [market, setMarket] = useState('');
   const [result, setResult] = useState<Prices | null>(null);
+  const [priceCursors, setPriceCursors] = useState<(string | undefined)[]>([undefined]);
+  const [pricePage, setPricePage] = useState(0);
+  const [priceError, setPriceError] = useState('');
+  const [priceStale, setPriceStale] = useState(false);
   const [error, setError] = useState('');
   const [locationError, setLocationError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -23,7 +27,7 @@ export default function Markets() {
   useEffect(() => {
     let cancelled = false;
     priceRequest.current += 1;
-    setBusy(true); setPricesBusy(false); setError(''); setResult(null); setDirectory(null); setMarket('');
+    setBusy(true); setPricesBusy(false); setError(''); setResult(null); setDirectory(null); setMarket(''); setPriceCursors([undefined]); setPricePage(0); setPriceError(''); setPriceStale(false);
     const params = location ? { latitude: location.latitude, longitude: location.longitude, radius_km: radius } : {};
     void api.markets({ ...params, limit: 100, offset }).then(page => {
       if (!cancelled) setDirectory(page);
@@ -56,16 +60,25 @@ export default function Markets() {
     locationRequest.current += 1;
     setLocating(false); setLocationError(''); setLocation(null); setOffset(0);
   }
-  async function load() {
-    if (!market) return;
+  async function load(cursor?: string, targetPage = 0) {
+    if (!market || pricesBusy) return;
     const request = ++priceRequest.current;
-    setPricesBusy(true); setError(''); setResult(null);
+    setPricesBusy(true); setPriceError('');
     try {
-      const prices = await api.marketPrices('latest', { market_id: market, limit: 100, offset: 0 });
-      if (request === priceRequest.current) setResult(prices);
-    } catch (error) { if (request === priceRequest.current) setError(errorMessage(error)); }
-    finally { if (request === priceRequest.current) setPricesBusy(false); }
+      const prices = await api.marketPrices('latest', { market_id: market, limit: 100, pagination: 'cursor', cursor });
+      if (request === priceRequest.current) {
+        setResult(prices); setPriceStale(false); setPricePage(targetPage);
+        setPriceCursors(previous => targetPage === 0 ? [prices.page_cursor]
+          : [...previous.slice(0, targetPage), prices.page_cursor ?? cursor]);
+      }
+    } catch (error) {
+      if (request === priceRequest.current) {
+        setPriceError(errorMessage(error));
+        if (error instanceof ApiError && ['CURSOR_STALE', 'CURSOR_INVALID'].includes(error.code)) setPriceStale(true);
+      }
+    } finally { if (request === priceRequest.current) setPricesBusy(false); }
   }
+
   return <>
     <header className="dashboard-page-heading"><div><h1>Markets near you</h1><p>Find reported markets within a straight-line distance of your current location.</p></div></header>
     <section className="dashboard-panel market-filters">
@@ -79,7 +92,7 @@ export default function Markets() {
         <div><label htmlFor="nearby-radius">Search radius</label><select id="nearby-radius" value={radius} disabled={!location || locating} onChange={event => { setRadius(Number(event.target.value)); setOffset(0); }}>
           {[5, 10, 25, 50].map(km => <option key={km} value={km}>{km} km</option>)}
         </select></div>
-        <div><label htmlFor="nearby-market">Market</label><select id="nearby-market" value={market} disabled={busy || locating} onChange={event => { priceRequest.current += 1; setMarket(event.target.value); setResult(null); setPricesBusy(false); }}>
+        <div><label htmlFor="nearby-market">Market</label><select id="nearby-market" value={market} disabled={busy || locating} onChange={event => { priceRequest.current += 1; setMarket(event.target.value); setResult(null); setPricesBusy(false); setPriceCursors([undefined]); setPricePage(0); setPriceError(''); setPriceStale(false); }}>
           <option value="">Choose market</option>
           {directory?.items.map(item => <option key={item.id} value={item.id}>{item.names.join(' / ')} ({item.source_id}){item.distance_km != null ? ` ? ${item.distance_km.toFixed(1)} km` : ''}</option>)}
         </select></div>
@@ -103,6 +116,7 @@ export default function Markets() {
         </div>
       </div>
     </section>
+    {priceError && <p role="alert">{priceError} <button className="button" disabled={pricesBusy || !market} onClick={() => void load()}>Reload reports</button></p>}
     {result && <section className="dashboard-panel market-results" aria-labelledby="market-results-heading">
       <div className="market-results-intro">
         <div>
@@ -127,7 +141,11 @@ export default function Markets() {
           {price.comparison_eligible && price.modal_price && quantity > 0 && costs[price.observation_id] && <p className="market-earnings">Estimated earnings: INR {(Number(price.modal_price) * quantity - Math.max(0, Number(costs[price.observation_id]))).toFixed(2)}</p>}
         </div>
       </article>)}
-      {result.has_more && <p className="market-results-note">More reports are available for this market.</p>}
+      <div className="session-actions market-pagination" aria-label="Price report pages">
+        <button className="button" disabled={pricePage === 0 || pricesBusy || priceStale} onClick={() => void load(priceCursors[pricePage - 1], pricePage - 1)}>Previous reports</button>
+        <span role="status">Page {pricePage + 1}{pricesBusy ? ' ? loading...' : ''}</span>
+        <button className="button" disabled={!result.has_more || !result.next_cursor || pricesBusy || priceStale} onClick={() => void load(result.next_cursor ?? undefined, pricePage + 1)}>Next reports</button>
+      </div>
     </section>}
   </>;
 }

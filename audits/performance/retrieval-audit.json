@@ -1,0 +1,1127 @@
+{
+  "generated_at": "2026-12-03T09:39:26.652091+00:00",
+  "method": "Sequential direct Python route calls; includes SQL, ORM hydration and source verification; excludes HTTP/JSON encoding/network. One sample per case, cache uncontrolled; not p95 or load testing.",
+  "databases": {
+    "configured_application": {
+      "dialect": "postgresql",
+      "cases": [
+        {
+          "name": "markets_page_1",
+          "elapsed_ms": 60243.73,
+          "error": "OperationalError",
+          "first_select_plan": [
+            [
+              "Limit  (cost=88478.66..88538.37 rows=1 width=694)"
+            ],
+            [
+              "  ->  Nested Loop  (cost=88478.66..88538.37 rows=1 width=694)"
+            ],
+            [
+              "        Join Filter: ((markets.id)::text = (price_observations.market_id)::text)"
+            ],
+            [
+              "        ->  GroupAggregate  (cost=88478.66..88478.69 rows=1 width=77)"
+            ],
+            [
+              "              Group Key: price_observations.market_id"
+            ],
+            [
+              "              ->  Sort  (cost=88478.66..88478.67 rows=1 width=73)"
+            ],
+            [
+              "                    Sort Key: price_observations.market_id"
+            ],
+            [
+              "                    ->  Nested Loop  (cost=88247.22..88478.65 rows=1 width=73)"
+            ],
+            [
+              "                          ->  HashAggregate  (cost=88246.67..88246.94 rows=27 width=65)"
+            ],
+            [
+              "                                Group Key: (anon_3.observation_id)::text"
+            ],
+            [
+              "                                ->  Subquery Scan on anon_3  (cost=87434.29..88246.60 rows=27 width=65)"
+            ],
+            [
+              "                                      Filter: (anon_3.\"position\" = 1)"
+            ],
+            [
+              "                                      ->  WindowAgg  (cost=87434.29..88178.44 rows=5453 width=150)"
+            ],
+            [
+              "                                            Window: w1 AS (PARTITION BY price_observations_1.record_key ORDER BY market_import_runs.finished_at, market_import_runs.id ROWS UNBOUNDED PRECEDING)"
+            ],
+            [
+              "                                            Run Condition: (dense_rank() OVER w1 <= 1)"
+            ],
+            [
+              "                                            ->  Gather Merge  (cost=87434.29..88069.38 rows=5453 width=142)"
+            ],
+            [
+              "                                                  Workers Planned: 2"
+            ],
+            [
+              "                                                  ->  Sort  (cost=86434.26..86439.94 rows=2272 width=142)"
+            ],
+            [
+              "                                                        Sort Key: price_observations_1.record_key, market_import_runs.finished_at DESC, market_import_runs.id DESC"
+            ],
+            [
+              "                                                        ->  Nested Loop  (cost=8.72..86307.60 rows=2272 width=142)"
+            ],
+            [
+              "                                                              ->  Hash Join  (cost=8.17..82469.35 rows=2272 width=77)"
+            ],
+            [
+              "                                                                    Hash Cond: (market_import_rows.run_id = market_import_runs.id)"
+            ],
+            [
+              "                                                                    ->  Parallel Seq Scan on market_import_rows  (cost=0.00..81660.59 rows=295359 width=69)"
+            ],
+            [
+              "                                                                    ->  Hash  (cost=8.15..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                                          ->  Index Scan using uq_market_import_completed_bundle on market_import_runs  (cost=0.14..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                              ->  Index Scan using price_observations_pkey on price_observations price_observations_1  (cost=0.55..1.69 rows=1 width=130)"
+            ],
+            [
+              "                                                                    Index Cond: ((id)::text = (market_import_rows.observation_id)::text)"
+            ],
+            [
+              "                          ->  Index Scan using price_observations_pkey on price_observations  (cost=0.55..8.58 rows=1 width=138)"
+            ],
+            [
+              "                                Index Cond: ((id)::text = (anon_3.observation_id)::text)"
+            ],
+            [
+              "                                Filter: (lower(TRIM(BOTH FROM (standardized_record ->> 'state_original'::text))) = 'karnataka'::text)"
+            ],
+            [
+              "        ->  Seq Scan on markets  (cost=0.00..53.19 rows=519 width=686)"
+            ]
+          ]
+        },
+        {
+          "name": "markets_page_5",
+          "elapsed_ms": 60241.37,
+          "error": "OperationalError",
+          "first_select_plan": [
+            [
+              "Limit  (cost=88538.37..88598.08 rows=1 width=694)"
+            ],
+            [
+              "  ->  Nested Loop  (cost=88478.66..88538.37 rows=1 width=694)"
+            ],
+            [
+              "        Join Filter: ((markets.id)::text = (price_observations.market_id)::text)"
+            ],
+            [
+              "        ->  GroupAggregate  (cost=88478.66..88478.69 rows=1 width=77)"
+            ],
+            [
+              "              Group Key: price_observations.market_id"
+            ],
+            [
+              "              ->  Sort  (cost=88478.66..88478.67 rows=1 width=73)"
+            ],
+            [
+              "                    Sort Key: price_observations.market_id"
+            ],
+            [
+              "                    ->  Nested Loop  (cost=88247.22..88478.65 rows=1 width=73)"
+            ],
+            [
+              "                          ->  HashAggregate  (cost=88246.67..88246.94 rows=27 width=65)"
+            ],
+            [
+              "                                Group Key: (anon_3.observation_id)::text"
+            ],
+            [
+              "                                ->  Subquery Scan on anon_3  (cost=87434.29..88246.60 rows=27 width=65)"
+            ],
+            [
+              "                                      Filter: (anon_3.\"position\" = 1)"
+            ],
+            [
+              "                                      ->  WindowAgg  (cost=87434.29..88178.44 rows=5453 width=150)"
+            ],
+            [
+              "                                            Window: w1 AS (PARTITION BY price_observations_1.record_key ORDER BY market_import_runs.finished_at, market_import_runs.id ROWS UNBOUNDED PRECEDING)"
+            ],
+            [
+              "                                            Run Condition: (dense_rank() OVER w1 <= 1)"
+            ],
+            [
+              "                                            ->  Gather Merge  (cost=87434.29..88069.38 rows=5453 width=142)"
+            ],
+            [
+              "                                                  Workers Planned: 2"
+            ],
+            [
+              "                                                  ->  Sort  (cost=86434.26..86439.94 rows=2272 width=142)"
+            ],
+            [
+              "                                                        Sort Key: price_observations_1.record_key, market_import_runs.finished_at DESC, market_import_runs.id DESC"
+            ],
+            [
+              "                                                        ->  Nested Loop  (cost=8.72..86307.60 rows=2272 width=142)"
+            ],
+            [
+              "                                                              ->  Hash Join  (cost=8.17..82469.35 rows=2272 width=77)"
+            ],
+            [
+              "                                                                    Hash Cond: (market_import_rows.run_id = market_import_runs.id)"
+            ],
+            [
+              "                                                                    ->  Parallel Seq Scan on market_import_rows  (cost=0.00..81660.59 rows=295359 width=69)"
+            ],
+            [
+              "                                                                    ->  Hash  (cost=8.15..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                                          ->  Index Scan using uq_market_import_completed_bundle on market_import_runs  (cost=0.14..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                              ->  Index Scan using price_observations_pkey on price_observations price_observations_1  (cost=0.55..1.69 rows=1 width=130)"
+            ],
+            [
+              "                                                                    Index Cond: ((id)::text = (market_import_rows.observation_id)::text)"
+            ],
+            [
+              "                          ->  Index Scan using price_observations_pkey on price_observations  (cost=0.55..8.58 rows=1 width=138)"
+            ],
+            [
+              "                                Index Cond: ((id)::text = (anon_3.observation_id)::text)"
+            ],
+            [
+              "                                Filter: (lower(TRIM(BOTH FROM (standardized_record ->> 'state_original'::text))) = 'karnataka'::text)"
+            ],
+            [
+              "        ->  Seq Scan on markets  (cost=0.00..53.19 rows=519 width=686)"
+            ]
+          ]
+        },
+        {
+          "name": "nearby_markets",
+          "elapsed_ms": 60330.86,
+          "error": "OperationalError",
+          "sqlstate": "57014",
+          "first_select_plan": [
+            [
+              "Nested Loop  (cost=88478.94..88487.02 rows=1 width=694)"
+            ],
+            [
+              "  ->  GroupAggregate  (cost=88478.66..88478.69 rows=1 width=77)"
+            ],
+            [
+              "        Group Key: price_observations.market_id"
+            ],
+            [
+              "        ->  Sort  (cost=88478.66..88478.67 rows=1 width=73)"
+            ],
+            [
+              "              Sort Key: price_observations.market_id"
+            ],
+            [
+              "              ->  Nested Loop  (cost=88247.22..88478.65 rows=1 width=73)"
+            ],
+            [
+              "                    ->  HashAggregate  (cost=88246.67..88246.94 rows=27 width=65)"
+            ],
+            [
+              "                          Group Key: (anon_3.observation_id)::text"
+            ],
+            [
+              "                          ->  Subquery Scan on anon_3  (cost=87434.29..88246.60 rows=27 width=65)"
+            ],
+            [
+              "                                Filter: (anon_3.\"position\" = 1)"
+            ],
+            [
+              "                                ->  WindowAgg  (cost=87434.29..88178.44 rows=5453 width=150)"
+            ],
+            [
+              "                                      Window: w1 AS (PARTITION BY price_observations_1.record_key ORDER BY market_import_runs.finished_at, market_import_runs.id ROWS UNBOUNDED PRECEDING)"
+            ],
+            [
+              "                                      Run Condition: (dense_rank() OVER w1 <= 1)"
+            ],
+            [
+              "                                      ->  Gather Merge  (cost=87434.29..88069.38 rows=5453 width=142)"
+            ],
+            [
+              "                                            Workers Planned: 2"
+            ],
+            [
+              "                                            ->  Sort  (cost=86434.26..86439.94 rows=2272 width=142)"
+            ],
+            [
+              "                                                  Sort Key: price_observations_1.record_key, market_import_runs.finished_at DESC, market_import_runs.id DESC"
+            ],
+            [
+              "                                                  ->  Nested Loop  (cost=8.72..86307.60 rows=2272 width=142)"
+            ],
+            [
+              "                                                        ->  Hash Join  (cost=8.17..82469.35 rows=2272 width=77)"
+            ],
+            [
+              "                                                              Hash Cond: (market_import_rows.run_id = market_import_runs.id)"
+            ],
+            [
+              "                                                              ->  Parallel Seq Scan on market_import_rows  (cost=0.00..81660.59 rows=295359 width=69)"
+            ],
+            [
+              "                                                              ->  Hash  (cost=8.15..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                                    ->  Index Scan using uq_market_import_completed_bundle on market_import_runs  (cost=0.14..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                        ->  Index Scan using price_observations_pkey on price_observations price_observations_1  (cost=0.55..1.69 rows=1 width=130)"
+            ],
+            [
+              "                                                              Index Cond: ((id)::text = (market_import_rows.observation_id)::text)"
+            ],
+            [
+              "                    ->  Index Scan using price_observations_pkey on price_observations  (cost=0.55..8.58 rows=1 width=138)"
+            ],
+            [
+              "                          Index Cond: ((id)::text = (anon_3.observation_id)::text)"
+            ],
+            [
+              "                          Filter: (lower(TRIM(BOTH FROM (standardized_record ->> 'state_original'::text))) = 'karnataka'::text)"
+            ],
+            [
+              "  ->  Index Scan using markets_pkey on markets  (cost=0.28..8.29 rows=1 width=686)"
+            ],
+            [
+              "        Index Cond: ((id)::text = (price_observations.market_id)::text)"
+            ]
+          ]
+        },
+        {
+          "name": "crops_market",
+          "elapsed_ms": 2029.59,
+          "returned": 19,
+          "has_more": false,
+          "select_count": 1,
+          "first_select_plan": [
+            [
+              "Limit  (cost=15842.64..15884.35 rows=1 width=626)"
+            ],
+            [
+              "  ->  Nested Loop  (cost=15842.64..15884.35 rows=1 width=626)"
+            ],
+            [
+              "        Join Filter: ((commodities.id)::text = (price_observations.commodity_id)::text)"
+            ],
+            [
+              "        ->  GroupAggregate  (cost=15842.64..15842.66 rows=1 width=77)"
+            ],
+            [
+              "              Group Key: price_observations.commodity_id"
+            ],
+            [
+              "              ->  Sort  (cost=15842.64..15842.64 rows=1 width=73)"
+            ],
+            [
+              "                    Sort Key: price_observations.commodity_id"
+            ],
+            [
+              "                    ->  Nested Loop  (cost=15834.58..15842.63 rows=1 width=73)"
+            ],
+            [
+              "                          ->  HashAggregate  (cost=15834.03..15834.04 rows=1 width=65)"
+            ],
+            [
+              "                                Group Key: (anon_3.observation_id)::text"
+            ],
+            [
+              "                                ->  Subquery Scan on anon_3  (cost=15833.44..15834.03 rows=1 width=65)"
+            ],
+            [
+              "                                      Filter: (anon_3.\"position\" = 1)"
+            ],
+            [
+              "                                      ->  WindowAgg  (cost=15833.44..15833.82 rows=17 width=150)"
+            ],
+            [
+              "                                            Window: w1 AS (PARTITION BY price_observations_1.record_key ORDER BY market_import_runs.finished_at, market_import_runs.id ROWS UNBOUNDED PRECEDING)"
+            ],
+            [
+              "                                            Run Condition: (dense_rank() OVER w1 <= 1)"
+            ],
+            [
+              "                                            ->  Sort  (cost=15833.44..15833.48 rows=17 width=142)"
+            ],
+            [
+              "                                                  Sort Key: price_observations_1.record_key, market_import_runs.finished_at DESC, market_import_runs.id DESC"
+            ],
+            [
+              "                                                  ->  Gather  (cost=1690.85..15833.09 rows=17 width=142)"
+            ],
+            [
+              "                                                        Workers Planned: 1"
+            ],
+            [
+              "                                                        ->  Hash Join  (cost=690.85..14831.39 rows=10 width=142)"
+            ],
+            [
+              "                                                              Hash Cond: (market_import_rows.run_id = market_import_runs.id)"
+            ],
+            [
+              "                                                              ->  Nested Loop  (cost=682.68..14819.61 rows=1335 width=134)"
+            ],
+            [
+              "                                                                    ->  Parallel Bitmap Heap Scan on price_observations price_observations_1  (cost=682.13..8955.76 rows=1335 width=130)"
+            ],
+            [
+              "                                                                          Recheck Cond: ((market_id)::text = 'mkt_448031be156907771dcf29cc0a635639804d59e202b7770b0108b2b9954de4dc'::text)"
+            ],
+            [
+              "                                                                          ->  Bitmap Index Scan on ix_price_market_commodity_date  (cost=0.00..681.57 rows=2269 width=0)"
+            ],
+            [
+              "                                                                                Index Cond: ((market_id)::text = 'mkt_448031be156907771dcf29cc0a635639804d59e202b7770b0108b2b9954de4dc'::text)"
+            ],
+            [
+              "                                                                    ->  Index Only Scan using ix_import_observation_run on market_import_rows  (cost=0.55..4.38 rows=1 width=69)"
+            ],
+            [
+              "                                                                          Index Cond: (observation_id = (price_observations_1.id)::text)"
+            ],
+            [
+              "                                                              ->  Hash  (cost=8.15..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                                    ->  Index Scan using uq_market_import_completed_bundle on market_import_runs  (cost=0.14..8.15 rows=1 width=12)"
+            ],
+            [
+              "                          ->  Index Scan using price_observations_pkey on price_observations  (cost=0.55..8.58 rows=1 width=138)"
+            ],
+            [
+              "                                Index Cond: ((id)::text = (anon_3.observation_id)::text)"
+            ],
+            [
+              "                                Filter: (lower(TRIM(BOTH FROM (standardized_record ->> 'state_original'::text))) = 'karnataka'::text)"
+            ],
+            [
+              "        ->  Seq Scan on commodities  (cost=0.00..36.86 rows=386 width=618)"
+            ]
+          ]
+        },
+        {
+          "name": "varieties_crop",
+          "elapsed_ms": 3839.49,
+          "returned": 4,
+          "has_more": false,
+          "select_count": 1,
+          "first_select_plan": [
+            [
+              "Limit  (cost=47163.56..47206.05 rows=1 width=168)"
+            ],
+            [
+              "  ->  Nested Loop  (cost=47163.56..47206.05 rows=1 width=168)"
+            ],
+            [
+              "        Join Filter: ((varieties.id)::text = (price_observations.variety_id)::text)"
+            ],
+            [
+              "        ->  GroupAggregate  (cost=47163.56..47163.58 rows=1 width=77)"
+            ],
+            [
+              "              Group Key: price_observations.variety_id"
+            ],
+            [
+              "              ->  Sort  (cost=47163.56..47163.57 rows=1 width=73)"
+            ],
+            [
+              "                    Sort Key: price_observations.variety_id"
+            ],
+            [
+              "                    ->  Nested Loop  (cost=47155.51..47163.55 rows=1 width=73)"
+            ],
+            [
+              "                          ->  HashAggregate  (cost=47154.96..47154.97 rows=1 width=65)"
+            ],
+            [
+              "                                Group Key: (anon_3.observation_id)::text"
+            ],
+            [
+              "                                ->  Subquery Scan on anon_3  (cost=42833.62..47154.96 rows=1 width=65)"
+            ],
+            [
+              "                                      Filter: (anon_3.\"position\" = 1)"
+            ],
+            [
+              "                                      ->  WindowAgg  (cost=42833.62..47154.22 rows=59 width=150)"
+            ],
+            [
+              "                                            Window: w1 AS (PARTITION BY price_observations_1.record_key ORDER BY market_import_runs.finished_at, market_import_runs.id ROWS UNBOUNDED PRECEDING)"
+            ],
+            [
+              "                                            Run Condition: (dense_rank() OVER w1 <= 1)"
+            ],
+            [
+              "                                            ->  Nested Loop  (cost=42833.62..47153.04 rows=59 width=142)"
+            ],
+            [
+              "                                                  Join Filter: ((price_observations_1.market_id)::text = (price_observations_2.market_id)::text)"
+            ],
+            [
+              "                                                  ->  Gather Merge  (cost=42833.07..42839.94 rows=59 width=211)"
+            ],
+            [
+              "                                                        Workers Planned: 2"
+            ],
+            [
+              "                                                        ->  Sort  (cost=41833.05..41833.11 rows=25 width=211)"
+            ],
+            [
+              "                                                              Sort Key: price_observations_1.record_key, market_import_runs.finished_at DESC, market_import_runs.id DESC"
+            ],
+            [
+              "                                                              ->  Hash Join  (cost=3835.43..41832.47 rows=25 width=211)"
+            ],
+            [
+              "                                                                    Hash Cond: (market_import_rows.run_id = market_import_runs.id)"
+            ],
+            [
+              "                                                                    ->  Nested Loop  (cost=3827.26..41815.71 rows=3170 width=203)"
+            ],
+            [
+              "                                                                          ->  Parallel Bitmap Heap Scan on price_observations price_observations_1  (cost=3826.71..29087.22 rows=3171 width=199)"
+            ],
+            [
+              "                                                                                Recheck Cond: ((commodity_id)::text = 'cmd_930de8363967cb3ceb2b1c97aeae84813fc9a284a52866d714eeaed0924c9c47'::text)"
+            ],
+            [
+              "                                                                                ->  Bitmap Index Scan on ix_price_market_commodity_date  (cost=0.00..3824.81 rows=7610 width=0)"
+            ],
+            [
+              "                                                                                      Index Cond: ((commodity_id)::text = 'cmd_930de8363967cb3ceb2b1c97aeae84813fc9a284a52866d714eeaed0924c9c47'::text)"
+            ],
+            [
+              "                                                                          ->  Index Only Scan using ix_import_observation_run on market_import_rows  (cost=0.55..4.00 rows=1 width=69)"
+            ],
+            [
+              "                                                                                Index Cond: (observation_id = (price_observations_1.id)::text)"
+            ],
+            [
+              "                                                                    ->  Hash  (cost=8.15..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                                          ->  Index Scan using uq_market_import_completed_bundle on market_import_runs  (cost=0.14..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                  ->  Materialize  (cost=0.55..3922.15 rows=443 width=69)"
+            ],
+            [
+              "                                                        ->  Unique  (cost=0.55..3919.93 rows=443 width=69)"
+            ],
+            [
+              "                                                              ->  Index Only Scan using ix_price_market_commodity_date on price_observations price_observations_2  (cost=0.55..3900.91 rows=7610 width=69)"
+            ],
+            [
+              "                                                                    Index Cond: (commodity_id = 'cmd_930de8363967cb3ceb2b1c97aeae84813fc9a284a52866d714eeaed0924c9c47'::text)"
+            ],
+            [
+              "                          ->  Index Scan using price_observations_pkey on price_observations  (cost=0.55..8.58 rows=1 width=138)"
+            ],
+            [
+              "                                Index Cond: ((id)::text = (anon_3.observation_id)::text)"
+            ],
+            [
+              "                                Filter: (lower(TRIM(BOTH FROM (standardized_record ->> 'state_original'::text))) = 'karnataka'::text)"
+            ],
+            [
+              "        ->  Seq Scan on varieties  (cost=0.00..31.09 rows=909 width=160)"
+            ]
+          ]
+        },
+        {
+          "name": "history_market_page_1",
+          "elapsed_ms": 4001.79,
+          "returned": 100,
+          "has_more": true,
+          "select_count": 2,
+          "first_select_plan": [
+            [
+              "Limit  (cost=15842.64..15842.64 rows=1 width=1638)"
+            ],
+            [
+              "  ->  Sort  (cost=15842.64..15842.64 rows=1 width=1638)"
+            ],
+            [
+              "        Sort Key: price_observations.price_date DESC NULLS LAST, price_observations.market_id, price_observations.id"
+            ],
+            [
+              "        ->  Nested Loop  (cost=15834.58..15842.63 rows=1 width=1638)"
+            ],
+            [
+              "              ->  HashAggregate  (cost=15834.03..15834.04 rows=1 width=65)"
+            ],
+            [
+              "                    Group Key: (anon_1.observation_id)::text"
+            ],
+            [
+              "                    ->  Subquery Scan on anon_1  (cost=15833.44..15834.03 rows=1 width=65)"
+            ],
+            [
+              "                          Filter: (anon_1.\"position\" = 1)"
+            ],
+            [
+              "                          ->  WindowAgg  (cost=15833.44..15833.82 rows=17 width=150)"
+            ],
+            [
+              "                                Window: w1 AS (PARTITION BY price_observations_1.record_key ORDER BY market_import_runs.finished_at, market_import_runs.id ROWS UNBOUNDED PRECEDING)"
+            ],
+            [
+              "                                Run Condition: (dense_rank() OVER w1 <= 1)"
+            ],
+            [
+              "                                ->  Sort  (cost=15833.44..15833.48 rows=17 width=142)"
+            ],
+            [
+              "                                      Sort Key: price_observations_1.record_key, market_import_runs.finished_at DESC, market_import_runs.id DESC"
+            ],
+            [
+              "                                      ->  Gather  (cost=1690.85..15833.09 rows=17 width=142)"
+            ],
+            [
+              "                                            Workers Planned: 1"
+            ],
+            [
+              "                                            ->  Hash Join  (cost=690.85..14831.39 rows=10 width=142)"
+            ],
+            [
+              "                                                  Hash Cond: (market_import_rows.run_id = market_import_runs.id)"
+            ],
+            [
+              "                                                  ->  Nested Loop  (cost=682.68..14819.61 rows=1335 width=134)"
+            ],
+            [
+              "                                                        ->  Parallel Bitmap Heap Scan on price_observations price_observations_1  (cost=682.13..8955.76 rows=1335 width=130)"
+            ],
+            [
+              "                                                              Recheck Cond: ((market_id)::text = 'mkt_448031be156907771dcf29cc0a635639804d59e202b7770b0108b2b9954de4dc'::text)"
+            ],
+            [
+              "                                                              ->  Bitmap Index Scan on ix_price_market_commodity_date  (cost=0.00..681.57 rows=2269 width=0)"
+            ],
+            [
+              "                                                                    Index Cond: ((market_id)::text = 'mkt_448031be156907771dcf29cc0a635639804d59e202b7770b0108b2b9954de4dc'::text)"
+            ],
+            [
+              "                                                        ->  Index Only Scan using ix_import_observation_run on market_import_rows  (cost=0.55..4.38 rows=1 width=69)"
+            ],
+            [
+              "                                                              Index Cond: (observation_id = (price_observations_1.id)::text)"
+            ],
+            [
+              "                                                  ->  Hash  (cost=8.15..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                        ->  Index Scan using uq_market_import_completed_bundle on market_import_runs  (cost=0.14..8.15 rows=1 width=12)"
+            ],
+            [
+              "              ->  Index Scan using price_observations_pkey on price_observations  (cost=0.55..8.58 rows=1 width=1638)"
+            ],
+            [
+              "                    Index Cond: ((id)::text = (anon_1.observation_id)::text)"
+            ],
+            [
+              "                    Filter: (lower(TRIM(BOTH FROM (standardized_record ->> 'state_original'::text))) = 'karnataka'::text)"
+            ]
+          ]
+        },
+        {
+          "name": "history_market_page_11",
+          "elapsed_ms": 3210.97,
+          "returned": 100,
+          "has_more": true,
+          "select_count": 2,
+          "first_select_plan": [
+            [
+              "Limit  (cost=15842.64..15842.65 rows=1 width=1638)"
+            ],
+            [
+              "  ->  Sort  (cost=15842.64..15842.64 rows=1 width=1638)"
+            ],
+            [
+              "        Sort Key: price_observations.price_date DESC NULLS LAST, price_observations.market_id, price_observations.id"
+            ],
+            [
+              "        ->  Nested Loop  (cost=15834.58..15842.63 rows=1 width=1638)"
+            ],
+            [
+              "              ->  HashAggregate  (cost=15834.03..15834.04 rows=1 width=65)"
+            ],
+            [
+              "                    Group Key: (anon_1.observation_id)::text"
+            ],
+            [
+              "                    ->  Subquery Scan on anon_1  (cost=15833.44..15834.03 rows=1 width=65)"
+            ],
+            [
+              "                          Filter: (anon_1.\"position\" = 1)"
+            ],
+            [
+              "                          ->  WindowAgg  (cost=15833.44..15833.82 rows=17 width=150)"
+            ],
+            [
+              "                                Window: w1 AS (PARTITION BY price_observations_1.record_key ORDER BY market_import_runs.finished_at, market_import_runs.id ROWS UNBOUNDED PRECEDING)"
+            ],
+            [
+              "                                Run Condition: (dense_rank() OVER w1 <= 1)"
+            ],
+            [
+              "                                ->  Sort  (cost=15833.44..15833.48 rows=17 width=142)"
+            ],
+            [
+              "                                      Sort Key: price_observations_1.record_key, market_import_runs.finished_at DESC, market_import_runs.id DESC"
+            ],
+            [
+              "                                      ->  Gather  (cost=1690.85..15833.09 rows=17 width=142)"
+            ],
+            [
+              "                                            Workers Planned: 1"
+            ],
+            [
+              "                                            ->  Hash Join  (cost=690.85..14831.39 rows=10 width=142)"
+            ],
+            [
+              "                                                  Hash Cond: (market_import_rows.run_id = market_import_runs.id)"
+            ],
+            [
+              "                                                  ->  Nested Loop  (cost=682.68..14819.61 rows=1335 width=134)"
+            ],
+            [
+              "                                                        ->  Parallel Bitmap Heap Scan on price_observations price_observations_1  (cost=682.13..8955.76 rows=1335 width=130)"
+            ],
+            [
+              "                                                              Recheck Cond: ((market_id)::text = 'mkt_448031be156907771dcf29cc0a635639804d59e202b7770b0108b2b9954de4dc'::text)"
+            ],
+            [
+              "                                                              ->  Bitmap Index Scan on ix_price_market_commodity_date  (cost=0.00..681.57 rows=2269 width=0)"
+            ],
+            [
+              "                                                                    Index Cond: ((market_id)::text = 'mkt_448031be156907771dcf29cc0a635639804d59e202b7770b0108b2b9954de4dc'::text)"
+            ],
+            [
+              "                                                        ->  Index Only Scan using ix_import_observation_run on market_import_rows  (cost=0.55..4.38 rows=1 width=69)"
+            ],
+            [
+              "                                                              Index Cond: (observation_id = (price_observations_1.id)::text)"
+            ],
+            [
+              "                                                  ->  Hash  (cost=8.15..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                        ->  Index Scan using uq_market_import_completed_bundle on market_import_runs  (cost=0.14..8.15 rows=1 width=12)"
+            ],
+            [
+              "              ->  Index Scan using price_observations_pkey on price_observations  (cost=0.55..8.58 rows=1 width=1638)"
+            ],
+            [
+              "                    Index Cond: ((id)::text = (anon_1.observation_id)::text)"
+            ],
+            [
+              "                    Filter: (lower(TRIM(BOTH FROM (standardized_record ->> 'state_original'::text))) = 'karnataka'::text)"
+            ]
+          ]
+        },
+        {
+          "name": "latest_market",
+          "elapsed_ms": 1017.68,
+          "returned": 20,
+          "has_more": false,
+          "select_count": 2,
+          "first_select_plan": [
+            [
+              "Limit  (cost=15859.52..15859.52 rows=1 width=1638)"
+            ],
+            [
+              "  ->  Sort  (cost=15859.52..15859.52 rows=1 width=1638)"
+            ],
+            [
+              "        Sort Key: price_observations.price_date DESC NULLS LAST, price_observations.market_id, price_observations.id"
+            ],
+            [
+              "        ->  Nested Loop  (cost=15851.48..15859.51 rows=1 width=1638)"
+            ],
+            [
+              "              ->  HashAggregate  (cost=15850.93..15850.94 rows=1 width=65)"
+            ],
+            [
+              "                    Group Key: (anon_1.id)::text"
+            ],
+            [
+              "                    ->  Subquery Scan on anon_1  (cost=15850.87..15850.93 rows=1 width=65)"
+            ],
+            [
+              "                          Filter: (anon_1.\"position\" = 1)"
+            ],
+            [
+              "                          ->  WindowAgg  (cost=15850.87..15850.91 rows=1 width=322)"
+            ],
+            [
+              "                                Window: w1 AS (PARTITION BY price_observations_1.source_id, price_observations_1.market_id, price_observations_1.commodity_id, price_observations_1.variety_id, price_observations_1.grade_key, price_observations_1.origin_key, (COALESCE(price_observations_1.price_unit, ((price_observations_1.standardized_record ->> 'price_unit_original'::text))::character varying)) ORDER BY price_observations_1.price_date ROWS UNBOUNDED PRECEDING)"
+            ],
+            [
+              "                                Run Condition: (dense_rank() OVER w1 <= 1)"
+            ],
+            [
+              "                                ->  Sort  (cost=15850.87..15850.88 rows=1 width=314)"
+            ],
+            [
+              "                                      Sort Key: price_observations_1.source_id, price_observations_1.market_id, price_observations_1.commodity_id, price_observations_1.variety_id, price_observations_1.grade_key, price_observations_1.origin_key, (COALESCE(price_observations_1.price_unit, ((price_observations_1.standardized_record ->> 'price_unit_original'::text))::character varying)), price_observations_1.price_date DESC NULLS LAST"
+            ],
+            [
+              "                                      ->  Nested Loop  (cost=15843.18..15850.86 rows=1 width=314)"
+            ],
+            [
+              "                                            ->  HashAggregate  (cost=15842.63..15842.64 rows=1 width=130)"
+            ],
+            [
+              "                                                  Group Key: (price_observations_2.id)::text"
+            ],
+            [
+              "                                                  ->  Nested Loop  (cost=15834.58..15842.63 rows=1 width=130)"
+            ],
+            [
+              "                                                        ->  HashAggregate  (cost=15834.03..15834.04 rows=1 width=65)"
+            ],
+            [
+              "                                                              Group Key: (anon_3.observation_id)::text"
+            ],
+            [
+              "                                                              ->  Subquery Scan on anon_3  (cost=15833.44..15834.03 rows=1 width=65)"
+            ],
+            [
+              "                                                                    Filter: (anon_3.\"position\" = 1)"
+            ],
+            [
+              "                                                                    ->  WindowAgg  (cost=15833.44..15833.82 rows=17 width=150)"
+            ],
+            [
+              "                                                                          Window: w1 AS (PARTITION BY price_observations_3.record_key ORDER BY market_import_runs.finished_at, market_import_runs.id ROWS UNBOUNDED PRECEDING)"
+            ],
+            [
+              "                                                                          Run Condition: (dense_rank() OVER w1 <= 1)"
+            ],
+            [
+              "                                                                          ->  Sort  (cost=15833.44..15833.48 rows=17 width=142)"
+            ],
+            [
+              "                                                                                Sort Key: price_observations_3.record_key, market_import_runs.finished_at DESC, market_import_runs.id DESC"
+            ],
+            [
+              "                                                                                ->  Gather  (cost=1690.85..15833.09 rows=17 width=142)"
+            ],
+            [
+              "                                                                                      Workers Planned: 1"
+            ],
+            [
+              "                                                                                      ->  Hash Join  (cost=690.85..14831.39 rows=10 width=142)"
+            ],
+            [
+              "                                                                                            Hash Cond: (market_import_rows.run_id = market_import_runs.id)"
+            ],
+            [
+              "                                                                                            ->  Nested Loop  (cost=682.68..14819.61 rows=1335 width=134)"
+            ],
+            [
+              "                                                                                                  ->  Parallel Bitmap Heap Scan on price_observations price_observations_3  (cost=682.13..8955.76 rows=1335 width=130)"
+            ],
+            [
+              "                                                                                                        Recheck Cond: ((market_id)::text = 'mkt_448031be156907771dcf29cc0a635639804d59e202b7770b0108b2b9954de4dc'::text)"
+            ],
+            [
+              "                                                                                                        ->  Bitmap Index Scan on ix_price_market_commodity_date  (cost=0.00..681.57 rows=2269 width=0)"
+            ],
+            [
+              "                                                                                                              Index Cond: ((market_id)::text = 'mkt_448031be156907771dcf29cc0a635639804d59e202b7770b0108b2b9954de4dc'::text)"
+            ],
+            [
+              "                                                                                                  ->  Index Only Scan using ix_import_observation_run on market_import_rows  (cost=0.55..4.38 rows=1 width=69)"
+            ],
+            [
+              "                                                                                                        Index Cond: (observation_id = (price_observations_3.id)::text)"
+            ],
+            [
+              "                                                                                            ->  Hash  (cost=8.15..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                                                                  ->  Index Scan using uq_market_import_completed_bundle on market_import_runs  (cost=0.14..8.15 rows=1 width=12)"
+            ],
+            [
+              "                                                        ->  Index Scan using price_observations_pkey on price_observations price_observations_2  (cost=0.55..8.58 rows=1 width=65)"
+            ],
+            [
+              "                                                              Index Cond: ((id)::text = (anon_3.observation_id)::text)"
+            ],
+            [
+              "                                                              Filter: (lower(TRIM(BOTH FROM (standardized_record ->> 'state_original'::text))) = 'karnataka'::text)"
+            ],
+            [
+              "                                            ->  Index Scan using price_observations_pkey on price_observations price_observations_1  (cost=0.55..8.22 rows=1 width=1467)"
+            ],
+            [
+              "                                                  Index Cond: ((id)::text = (price_observations_2.id)::text)"
+            ],
+            [
+              "              ->  Index Scan using price_observations_pkey on price_observations  (cost=0.55..8.57 rows=1 width=1638)"
+            ],
+            [
+              "                    Index Cond: ((id)::text = (anon_1.id)::text)"
+            ]
+          ]
+        }
+      ],
+      "server_version": "18.4",
+      "migration": "0004",
+      "indexes": [
+        {
+          "tablename": "alembic_version",
+          "indexname": "alembic_version_pkc",
+          "indexdef": "CREATE UNIQUE INDEX alembic_version_pkc ON public.alembic_version USING btree (version_num)"
+        },
+        {
+          "tablename": "audit_log",
+          "indexname": "audit_log_pkey",
+          "indexdef": "CREATE UNIQUE INDEX audit_log_pkey ON public.audit_log USING btree (id)"
+        },
+        {
+          "tablename": "commodities",
+          "indexname": "commodities_pkey",
+          "indexdef": "CREATE UNIQUE INDEX commodities_pkey ON public.commodities USING btree (id)"
+        },
+        {
+          "tablename": "commodities",
+          "indexname": "ix_commodities_source_id",
+          "indexdef": "CREATE INDEX ix_commodities_source_id ON public.commodities USING btree (source_id)"
+        },
+        {
+          "tablename": "consents",
+          "indexname": "consents_pkey",
+          "indexdef": "CREATE UNIQUE INDEX consents_pkey ON public.consents USING btree (id)"
+        },
+        {
+          "tablename": "farms",
+          "indexname": "farms_pkey",
+          "indexdef": "CREATE UNIQUE INDEX farms_pkey ON public.farms USING btree (id)"
+        },
+        {
+          "tablename": "farms",
+          "indexname": "ix_farms_owner_id",
+          "indexdef": "CREATE INDEX ix_farms_owner_id ON public.farms USING btree (owner_id)"
+        },
+        {
+          "tablename": "forecast_evaluations",
+          "indexname": "forecast_evaluations_pkey",
+          "indexdef": "CREATE UNIQUE INDEX forecast_evaluations_pkey ON public.forecast_evaluations USING btree (id)"
+        },
+        {
+          "tablename": "forecast_evaluations",
+          "indexname": "ix_forecast_evaluation_run_series",
+          "indexdef": "CREATE UNIQUE INDEX ix_forecast_evaluation_run_series ON public.forecast_evaluations USING btree (run_id, series_key)"
+        },
+        {
+          "tablename": "forecast_evaluations",
+          "indexname": "ix_forecast_evaluations_series_key",
+          "indexdef": "CREATE INDEX ix_forecast_evaluations_series_key ON public.forecast_evaluations USING btree (series_key)"
+        },
+        {
+          "tablename": "forecast_points",
+          "indexname": "forecast_points_pkey",
+          "indexdef": "CREATE UNIQUE INDEX forecast_points_pkey ON public.forecast_points USING btree (id)"
+        },
+        {
+          "tablename": "forecast_points",
+          "indexname": "ix_forecast_point_evaluation_horizon",
+          "indexdef": "CREATE UNIQUE INDEX ix_forecast_point_evaluation_horizon ON public.forecast_points USING btree (evaluation_id, horizon_months)"
+        },
+        {
+          "tablename": "forecast_runs",
+          "indexname": "forecast_runs_pkey",
+          "indexdef": "CREATE UNIQUE INDEX forecast_runs_pkey ON public.forecast_runs USING btree (id)"
+        },
+        {
+          "tablename": "harvests",
+          "indexname": "harvests_pkey",
+          "indexdef": "CREATE UNIQUE INDEX harvests_pkey ON public.harvests USING btree (id)"
+        },
+        {
+          "tablename": "harvests",
+          "indexname": "ix_harvests_farm_id",
+          "indexdef": "CREATE INDEX ix_harvests_farm_id ON public.harvests USING btree (farm_id)"
+        },
+        {
+          "tablename": "market_collection_runs",
+          "indexname": "ix_collection_provider_started",
+          "indexdef": "CREATE INDEX ix_collection_provider_started ON public.market_collection_runs USING btree (provider, started_at)"
+        },
+        {
+          "tablename": "market_collection_runs",
+          "indexname": "market_collection_runs_pkey",
+          "indexdef": "CREATE UNIQUE INDEX market_collection_runs_pkey ON public.market_collection_runs USING btree (id)"
+        },
+        {
+          "tablename": "market_collection_state",
+          "indexname": "market_collection_state_pkey",
+          "indexdef": "CREATE UNIQUE INDEX market_collection_state_pkey ON public.market_collection_state USING btree (provider)"
+        },
+        {
+          "tablename": "market_import_rows",
+          "indexname": "ix_import_observation_run",
+          "indexdef": "CREATE INDEX ix_import_observation_run ON public.market_import_rows USING btree (observation_id, run_id)"
+        },
+        {
+          "tablename": "market_import_rows",
+          "indexname": "market_import_rows_pkey",
+          "indexdef": "CREATE UNIQUE INDEX market_import_rows_pkey ON public.market_import_rows USING btree (run_id, source_id, source_record_number)"
+        },
+        {
+          "tablename": "market_import_rows",
+          "indexname": "uq_import_source_observation",
+          "indexdef": "CREATE UNIQUE INDEX uq_import_source_observation ON public.market_import_rows USING btree (run_id, source_observation_id)"
+        },
+        {
+          "tablename": "market_import_runs",
+          "indexname": "ix_market_import_bundle_status",
+          "indexdef": "CREATE INDEX ix_market_import_bundle_status ON public.market_import_runs USING btree (bundle_hash, status)"
+        },
+        {
+          "tablename": "market_import_runs",
+          "indexname": "market_import_runs_pkey",
+          "indexdef": "CREATE UNIQUE INDEX market_import_runs_pkey ON public.market_import_runs USING btree (id)"
+        },
+        {
+          "tablename": "market_import_runs",
+          "indexname": "uq_market_import_completed_bundle",
+          "indexdef": "CREATE UNIQUE INDEX uq_market_import_completed_bundle ON public.market_import_runs USING btree (bundle_hash) WHERE ((status)::text = 'completed'::text)"
+        },
+        {
+          "tablename": "markets",
+          "indexname": "ix_markets_source_id",
+          "indexdef": "CREATE INDEX ix_markets_source_id ON public.markets USING btree (source_id)"
+        },
+        {
+          "tablename": "markets",
+          "indexname": "markets_pkey",
+          "indexdef": "CREATE UNIQUE INDEX markets_pkey ON public.markets USING btree (id)"
+        },
+        {
+          "tablename": "otp_states",
+          "indexname": "otp_states_pkey",
+          "indexdef": "CREATE UNIQUE INDEX otp_states_pkey ON public.otp_states USING btree (phone_hash)"
+        },
+        {
+          "tablename": "price_observations",
+          "indexname": "ix_price_market_commodity_date",
+          "indexdef": "CREATE INDEX ix_price_market_commodity_date ON public.price_observations USING btree (market_id, commodity_id, price_date)"
+        },
+        {
+          "tablename": "price_observations",
+          "indexname": "ix_price_record_key",
+          "indexdef": "CREATE INDEX ix_price_record_key ON public.price_observations USING btree (record_key)"
+        },
+        {
+          "tablename": "price_observations",
+          "indexname": "price_observations_pkey",
+          "indexdef": "CREATE UNIQUE INDEX price_observations_pkey ON public.price_observations USING btree (id)"
+        },
+        {
+          "tablename": "price_observations",
+          "indexname": "uq_price_record_version",
+          "indexdef": "CREATE UNIQUE INDEX uq_price_record_version ON public.price_observations USING btree (record_key, version_hash)"
+        },
+        {
+          "tablename": "refresh_tokens",
+          "indexname": "refresh_tokens_pkey",
+          "indexdef": "CREATE UNIQUE INDEX refresh_tokens_pkey ON public.refresh_tokens USING btree (token_hash)"
+        },
+        {
+          "tablename": "residues",
+          "indexname": "ix_residues_harvest_id",
+          "indexdef": "CREATE INDEX ix_residues_harvest_id ON public.residues USING btree (harvest_id)"
+        },
+        {
+          "tablename": "residues",
+          "indexname": "residues_pkey",
+          "indexdef": "CREATE UNIQUE INDEX residues_pkey ON public.residues USING btree (id)"
+        },
+        {
+          "tablename": "roles",
+          "indexname": "roles_pkey",
+          "indexdef": "CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (name)"
+        },
+        {
+          "tablename": "users",
+          "indexname": "users_phone_hash_key",
+          "indexdef": "CREATE UNIQUE INDEX users_phone_hash_key ON public.users USING btree (phone_hash)"
+        },
+        {
+          "tablename": "users",
+          "indexname": "users_pkey",
+          "indexdef": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+        },
+        {
+          "tablename": "varieties",
+          "indexname": "ix_varieties_commodity_id",
+          "indexdef": "CREATE INDEX ix_varieties_commodity_id ON public.varieties USING btree (commodity_id)"
+        },
+        {
+          "tablename": "varieties",
+          "indexname": "uq_variety_commodity_name",
+          "indexdef": "CREATE UNIQUE INDEX uq_variety_commodity_name ON public.varieties USING btree (commodity_id, name_key)"
+        },
+        {
+          "tablename": "varieties",
+          "indexname": "varieties_pkey",
+          "indexdef": "CREATE UNIQUE INDEX varieties_pkey ON public.varieties USING btree (id)"
+        }
+      ],
+      "counts": {
+        "price_observations": 708964,
+        "market_import_rows": 708964,
+        "market_import_runs": 7,
+        "markets": 519,
+        "commodities": 386,
+        "varieties": 909,
+        "forecast_runs": 0,
+        "forecast_evaluations": 0,
+        "forecast_points": 0,
+        "farms": 2,
+        "harvests": 1
+      },
+      "planner_statistics": [
+        {
+          "relname": "market_import_rows",
+          "reltuples": 708861.0,
+          "relpages": 78707
+        },
+        {
+          "relname": "market_import_runs",
+          "reltuples": -1.0,
+          "relpages": 0
+        },
+        {
+          "relname": "markets",
+          "reltuples": 519.0,
+          "relpages": 48
+        },
+        {
+          "relname": "price_observations",
+          "reltuples": 708966.0,
+          "relpages": 177240
+        }
+      ]
+    }
+  }
+}

@@ -17,6 +17,9 @@ app.include_router(market_queries, prefix='/api/v1', tags=['Market data'])
 app.include_router(forecasts, prefix='/api/v1', tags=['Forecasts'])
 
 MESSAGES = {
+    'CURSOR_INVALID': ('This page link is invalid or expired. Reload the list.', 'ಈ ಪುಟದ ಲಿಂಕ್ ಅಮಾನ್ಯವಾಗಿದೆ. ಪಟ್ಟಿಯನ್ನು ಮತ್ತೆ ಲೋಡ್ ಮಾಡಿ.'),
+    'CURSOR_STALE': ('Market data changed. Reload reports to start again.', 'ಮಾರುಕಟ್ಟೆ ಮಾಹಿತಿ ಬದಲಾಗಿದೆ. ವರದಿಗಳನ್ನು ಮತ್ತೆ ಲೋಡ್ ಮಾಡಿ.'),
+    'PAGINATION_UNAVAILABLE': ('Market pagination is not initialized. Complete the database migrations.', 'ಮಾರುಕಟ್ಟೆ ಪುಟಗಳು ಸಿದ್ಧವಾಗಿಲ್ಲ. ಡೇಟಾಬೇಸ್ ವಲಸೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.'),
     'LOCATION_UNAVAILABLE': ('Address lookup is unavailable. Enter the district and village manually.', 'ವಿಳಾಸ ಹುಡುಕಾಟ ಲಭ್ಯವಿಲ್ಲ. ಜಿಲ್ಲೆ ಮತ್ತು ಗ್ರಾಮವನ್ನು ನಮೂದಿಸಿ.'),
     'VALIDATION_ERROR': ('Check the supplied values.', 'ನಮೂದಿಸಿದ ಮೌಲ್ಯಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.'),
     'VAL_MOBILE': ('Enter a valid mobile number.', 'ಸರಿಯಾದ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.'),

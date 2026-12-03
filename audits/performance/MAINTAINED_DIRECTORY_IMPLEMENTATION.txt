@@ -1,0 +1,102 @@
+MAINTAINED CURRENT OBSERVATIONS AND MARKET AVAILABILITY - STEP 2
+Implementation of the 3 December 2026 bottleneck investigation
+
+Implemented
+Migration 0005 creates three derived tables and backfills existing completed
+history. market_current_observations references every winning immutable price
+version and winning import run, retaining conflicting same-run ties.
+market_availability groups current versions by source, market, crop, variety,
+state and district, retaining MIN/MAX reporting dates and version counts.
+market_read_model_state tracks publication/rebuild generation and timestamps.
+
+Market, crop and variety directory requests now filter and aggregate the compact
+availability table. They do not join lineage, rank import history, inspect price
+JSON, or scan maintained observation rows on each request. This supersedes step
+1's per-request materialized history reconstruction after migration is deployed.
+Price-list retrieval and source verification retain their original paths.
+
+Publication
+Historical bundle imports and live-feed ingestion refresh affected record keys
+and market groups under their existing shared writer lock, before their success
+transaction commits. Completion timestamp and run ID determine winners; NULL
+ordering matches each backend's existing DESC semantics. A lower-ID run can win
+when it finishes later. All winning tied versions are preserved. Raw duplicate
+memberships remain intact; only derived winner IDs are unique.
+
+State/district labels are projected from winning versions. Neither is an early
+version-selection predicate. Groups that disappeared through correction are
+removed by rebuilding the affected market's coverage from maintained winners;
+min/max cannot remain stuck on an obsolete label. A missing key in a newer
+import is retained, and genuine reverts reference the retained original version.
+Skipped replays do not republish; failed/running attempts do not supply winners.
+
+Migration and recovery
+The migration performs one-time reconstruction from all successful history and
+never deletes or edits historical observations or original-row lineage. Runtime
+rebuild uses the same versioned backfill SQL under the shared import lock. Both
+derived tables are replaced in one transaction with DELETE, not TRUNCATE.
+Readers retain the previous committed generation while PostgreSQL rebuilds;
+imports serialize with the rebuild. Failure before commit rolls back replacement
+work. Rebuild is idempotent and repairs a missing operational state row.
+
+Tests
+Full backend suite: 127 passed, one existing Starlette deprecation warning.
+Tests cover differential current-ID/directory coverage against authoritative
+history, corrections/conflicts/duplicates/reverts, source/crop/district scopes,
+NULL dates and labels, completion ordering including lower-ID later completion,
+skipped replays, migration backfill, idempotent rebuild and failed refresh/rebuild
+rollback. A separate SQLite connection observes the old history/derived snapshot
+before import commit. Manual historical fixture repairs explicitly rebuild the
+derived projection; arbitrary SQL edits do not trigger automatic maintenance.
+
+Real PostgreSQL checks
+An isolated schema without a public search-path fallback exercised real migration
+DDL/FKs, backfill after existing synthetic history, conflicting winners, rebuild
+and injected import-publication failure. It was rolled back in full, including
+its separate Alembic version and synthetic records.
+
+Full-size measurement
+Session-local TEMP derived tables were populated from a repeatable-read snapshot
+of the configured 708,964-observation / 708,964-lineage archive. The populated
+projection contained 708,964 current versions and 9,763 availability groups.
+Building it took 138.5 seconds, excluding subsequent index creation. This is a
+one-time rebuild measurement, not a directory response or exact production
+migration timing. TEMP benchmark tables omit FKs; those constraints were checked
+separately in the real isolated-schema migration. No ANALYZE or permanent server
+setting changes were used to obtain these results.
+
+Actual implemented route calls over the populated TEMP projection:
+  First market page:             52.5 ms
+  First page repeat:             31.9 ms
+  Market page offset 400:        34.1 ms
+  Nearby all-source:             81.7 ms
+  Nearby all-source repeat:      74.2 ms
+  Snapshot source directory:     27.3 ms
+  New-source directory:          53.6 ms
+
+The directory EXPLAIN (ANALYZE, BUFFERS) completed in 19.623 ms and read 9,763
+availability rows plus 519 market metadata rows. No history table or WindowAgg
+appears in that plan. The earlier step-1 implementation took 44-46 seconds for
+first-page requests and about 45 seconds for nearby all-source retrieval.
+These benchmarks establish the reduced work, not a production/p95 speedup ratio:
+TEMP storage, uncontrolled caches, sequential execution, different sample times,
+and absent concurrent traffic limit direct latency comparisons. HTTP transport,
+response JSON encoding and browser rendering are excluded.
+
+Deployment status
+The configured application's migration and data were NOT upgraded by these
+checks. Its public tables remain the original archive; the benchmark TEMP tables
+and isolated verification schema were rolled back. The new application requires
+migration 0005 before directory requests can use it.
+
+See Backend/MARKET_READ_MODEL.txt for the controlled cutover:
+stop old writers, take the normal backup, run alembic upgrade head (includes
+backfill), inspect read-model status, then start the updated application/writers.
+The safe recovery command is python -m app.market_read_model rebuild. The source
+code, tests, migration and rebuild command are ready; no additional price import
+is required. Do not leave older writer builds running after migration.
+
+Machine-readable SQL plans, counts and timings:
+  audits/performance/maintained-directory-verification.json
+Reproduction script:
+  Backend/scripts/verify_market_read_model.py --full-scale

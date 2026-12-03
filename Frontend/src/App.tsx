@@ -21,6 +21,10 @@ export default function App() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [farms, setFarms] = useState<Farm[]>([]);
   const [harvests, setHarvests] = useState<Harvest[]>([]);
+  const [farmNext, setFarmNext] = useState<string | null>(null);
+  const [harvestNext, setHarvestNext] = useState<string | null>(null);
+  const [moreBusy, setMoreBusy] = useState(false);
+  const pagingRecords = useRef(false);
   const [reference, setReference] = useState<ReferenceData | null>(null);
   const [farmId, setFarmId] = useState('');
   const [addingFarm, setAddingFarm] = useState(false);
@@ -46,13 +50,50 @@ export default function App() {
   const publicView = !privateRoute || !signedIn;
   const selectedFarm = farms.find(farm => String(farm.id) === farmId);
 
-  async function refreshSavedRecords() {
+  async function refreshSavedRecords(preferredFarm?: Farm) {
     const request = ++recordsRequest.current;
-    const [farmRecords, harvestRecords] = await Promise.allSettled([api.farms(), api.harvests()]);
+    const [farmRecords, harvestRecords] = await Promise.allSettled([api.farmsPage(), api.harvestsPage()]);
     if (!hasSession() || request !== recordsRequest.current) return false;
-    if (farmRecords.status === 'fulfilled') setFarms(farmRecords.value);
-    if (harvestRecords.status === 'fulfilled') setHarvests(harvestRecords.value);
+    if (farmRecords.status === 'fulfilled') {
+      const items = farmRecords.value.items;
+      let selected = preferredFarm;
+      if (!selected && farmId && !items.some(f => String(f.id) === farmId)) {
+        try { selected = await api.farm(Number(farmId)); } catch { /* Selection may no longer be authorized. */ }
+      }
+      if (!hasSession() || request !== recordsRequest.current) return false;
+      setFarms(selected && !items.some(f => f.id === selected.id) ? [...items, selected] : items);
+      setFarmNext(farmRecords.value.next_cursor ?? null);
+      if (farmId && !selected && !items.some(f => String(f.id) === farmId)) setFarmId(String(items[0]?.id ?? ''));
+    }
+    if (harvestRecords.status === 'fulfilled') {
+      setHarvests([...harvestRecords.value.items].sort((a, b) => a.id - b.id));
+      setHarvestNext(harvestRecords.value.next_cursor ?? null);
+    }
     return farmRecords.status === 'fulfilled' && harvestRecords.status === 'fulfilled';
+  }
+
+  async function loadMoreRecords(kind: 'farms' | 'harvests') {
+    const cursor = kind === 'farms' ? farmNext : harvestNext;
+    if (!cursor || pagingRecords.current || loading) return;
+    const request = ++recordsRequest.current;
+    pagingRecords.current = true;
+    setMoreBusy(true); setError('');
+    try {
+      if (kind === 'farms') {
+        const page = await api.farmsPage(cursor);
+        if (hasSession() && request === recordsRequest.current) {
+          setFarms(previous => [...new Map([...previous, ...page.items].map(row => [row.id, row])).values()]);
+          setFarmNext(page.next_cursor ?? null);
+        }
+      } else {
+        const page = await api.harvestsPage(cursor);
+        if (hasSession() && request === recordsRequest.current) {
+          setHarvests(previous => [...new Map([...previous, ...page.items].map(row => [row.id, row])).values()].sort((a, b) => a.id - b.id));
+          setHarvestNext(page.next_cursor ?? null);
+        }
+      }
+    } catch (error) { if (request === recordsRequest.current) { setError(errorMessage(error)); setRecordsLoadFailed(true); } }
+    finally { pagingRecords.current = false; setMoreBusy(false); }
   }
 
   function chooseFarm(id: string) {
@@ -84,7 +125,7 @@ export default function App() {
 
   useEffect(() => {
     const request = ++recordsRequest.current;
-    if (!signedIn) { setProfile(null); setFarms([]); setHarvests([]); setReference(null); setFarmId(''); setAddingFarm(false); setDeleteHarvestId(null); setError(''); setRecordsLoadFailed(false); setNotice(''); return; }
+    if (!signedIn) { setProfile(null); setFarms([]); setHarvests([]); setFarmNext(null); setHarvestNext(null); setReference(null); setFarmId(''); setAddingFarm(false); setDeleteHarvestId(null); setError(''); setRecordsLoadFailed(false); setNotice(''); return; }
     let cancelled = false;
     setLoading(true);
     setError('');
@@ -95,10 +136,11 @@ export default function App() {
         if (cancelled) return;
         setProfile(me);
         setLanguage(me.language);
-        const [farmRecords, harvestRecords, options] = await Promise.all([api.farms(), api.harvests(), api.referenceData()]);
+        const [farmRecords, harvestRecords, options] = await Promise.all([api.farmsPage(), api.harvestsPage(), api.referenceData()]);
         if (!cancelled && request === recordsRequest.current) {
-          setFarms(farmRecords); setHarvests(harvestRecords); setReference(options);
-          setFarmId(previous => farmRecords.some(farm => String(farm.id) === previous) ? previous : addingFarm ? '' : String(farmRecords[0]?.id ?? ''));
+          setFarms(farmRecords.items); setHarvests([...harvestRecords.items].sort((a, b) => a.id - b.id)); setReference(options);
+          setFarmNext(farmRecords.next_cursor ?? null); setHarvestNext(harvestRecords.next_cursor ?? null);
+          setFarmId(previous => farmRecords.items.some(farm => String(farm.id) === previous) ? previous : addingFarm ? '' : String(farmRecords.items[0]?.id ?? ''));
           setCrop(previous => previous in options.crops ? previous : '');
         }
       } catch (error) { if (!cancelled) { setError(errorMessage(error)); setRecordsLoadFailed(true); } }
@@ -111,7 +153,7 @@ export default function App() {
   useEffect(() => {
     if (!signedIn || !reference || busy || (screen !== 'home' && screen !== 'harvests')) return;
     const refresh = () => {
-      if (document.visibilityState === 'visible') void refreshSavedRecords();
+      if (document.visibilityState === 'visible' && !pagingRecords.current) void refreshSavedRecords();
     };
     refresh();
     window.addEventListener('focus', refresh);
@@ -148,7 +190,7 @@ export default function App() {
       setFarmId(String(farm.id));
       setAddingFarm(false);
       setHarvests(previous => [...previous.filter(record => record.id !== harvest.id), harvest]);
-      const refreshed = await refreshSavedRecords();
+      const refreshed = await refreshSavedRecords(farm);
       setNotice(`Harvest #${harvest.id} saved.${harvest.warnings.includes('HIGH_QUANTITY_FOR_AREA') ? ' Warning: quantity is unusually high for the farm area.' : ''}${harvest.warnings.includes('QUANTITY_EXCEEDS_STORAGE') ? ' This harvest exceeds the farm’s storage capacity. Plan a sale or arrange extra storage for the excess.' : ''}${refreshed ? '' : ' Saved successfully, but the full records list could not be refreshed.'}`);
       setNewStorage(''); setStorageAcknowledged('');
       setHighWarning(false); setConfirmHigh(false); setQuantity('');
@@ -219,19 +261,21 @@ export default function App() {
       <a className="skip-link" href="#main" onClick={event => { event.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
       <header className="app-header"><a className="brand" href="#home"><span className="brand-symbol"><DashboardIcon name="leaf" /></span>AgriValue<span className="brand-divider" /></a><span className="header-context">Your harvest planning</span><a className="header-account" href="#profile" aria-label="View your account" aria-current={screen === 'profile' ? 'page' : undefined}><span className="account-avatar">{profile?.name?.slice(0, 1).toUpperCase() || <DashboardIcon name="profile" />}</span><span className="account-name">{profile?.name || 'My account'}</span></a><button className="button" onClick={() => setConfirmSignOut(true)} disabled={busy} aria-expanded={confirmSignOut} aria-controls="signout-options"><DashboardIcon name="logout" /><span>Sign out</span></button></header>
       <div className="app-layout">
-        <aside className="dashboard-sidebar"><p className="sidebar-label">WORKSPACE</p><nav className="navigation" aria-label="Main navigation">{(['home', 'harvests', 'markets', 'profile'] as const).map(destination => <a key={destination} href={`#${destination}`} aria-current={activeDestination === destination ? 'page' : undefined}><DashboardIcon name={destination} /><span>{destination[0].toUpperCase() + destination.slice(1)}</span>{destination === 'harvests' && harvests.length > 0 && <span className="nav-count">{harvests.length}</span>}</a>)}</nav><div className="sidebar-note"><DashboardIcon name="leaf" /><strong>Every harvest matters.</strong><p>Make room for a better plan.</p></div><a className="sidebar-profile" href="#profile"><span className="account-avatar"><DashboardIcon name="profile" /></span><span><strong>{profile?.name || 'Your account'}</strong><small>Profile & preferences</small></span></a></aside>
+        <aside className="dashboard-sidebar"><p className="sidebar-label">WORKSPACE</p><nav className="navigation" aria-label="Main navigation">{(['home', 'harvests', 'markets', 'profile'] as const).map(destination => <a key={destination} href={`#${destination}`} aria-current={activeDestination === destination ? 'page' : undefined}><DashboardIcon name={destination} /><span>{destination[0].toUpperCase() + destination.slice(1)}</span>{destination === 'harvests' && harvests.length > 0 && <span className="nav-count">{harvests.length}{harvestNext ? '+' : ''}</span>}</a>)}</nav><div className="sidebar-note"><DashboardIcon name="leaf" /><strong>Every harvest matters.</strong><p>Make room for a better plan.</p></div><a className="sidebar-profile" href="#profile"><span className="account-avatar"><DashboardIcon name="profile" /></span><span><strong>{profile?.name || 'Your account'}</strong><small>Profile & preferences</small></span></a></aside>
         <main ref={mainRef} id="main" tabIndex={-1}>
           {confirmSignOut && <section id="signout-options" className="card" aria-labelledby="signout-title"><h2 id="signout-title">Do you want to sign out?</h2><p>You can close this page and return without signing out if you chose to stay signed in. Signing out will require an OTP next time.</p><div className="session-actions"><button type="button" className="button primary" onClick={() => setConfirmSignOut(false)}>Keep using AgriValue</button><button type="button" className="button" onClick={logout} disabled={busy}>Sign out</button></div></section>}
           {loading && <p role="status">Loading your records...</p>}
           {error && (screen !== 'add-harvest' || recordsLoadFailed) && <div className="status" role="alert"><p>{error}</p>{recordsLoadFailed && <button type="button" className="button" onClick={() => setReload(value => value + 1)} disabled={busy || loading}>Retry loading records</button>}</div>}
           {notice && screen !== 'add-harvest' && <p className="status" role="status">{notice}</p>}
-          <section className="screen" hidden={screen !== 'home'}><DashboardHome profile={profile} harvests={harvests} loading={loading} /></section>
+          <section className="screen" hidden={screen !== 'home'}><DashboardHome profile={profile} harvests={harvests} loading={loading} hasMore={Boolean(harvestNext)} /></section>
           <section className="screen" hidden={screen !== 'harvests'}><header className="dashboard-page-heading"><div><p className="eyebrow">YOUR CROP RECORDS</p><h1>Harvest records</h1><p>Your saved crop, quantity and sale details.</p></div><a className="button primary" href="#add-harvest"><DashboardIcon name="plus" />Add harvest</a></header>
             {!loading && !harvests.length && <article className="dashboard-panel dashboard-empty"><span className="empty-crop"><DashboardIcon name="harvests" /></span><h2>No saved harvests yet</h2><p>Your crop records will appear here once you add a harvest.</p></article>}
             <div className="panel-grid harvest-record-grid">{[...harvests].sort((a, b) => b.id - a.id).map(harvest => <article className="card" key={harvest.id}><h2>{harvest.crop} / Harvest #{harvest.id}</h2><p>{harvest.variety} / {harvest.grade}</p><p>{harvest.quantity_qtl} quintals</p><p>Farm: {farms.find(farm => farm.id === harvest.farm_id)?.village ?? harvest.farm_id}</p><p>Harvested: {harvest.harvest_date}<br />Latest sale: {harvest.latest_sale_date}</p>
               {harvest.warnings.includes('QUANTITY_EXCEEDS_STORAGE') && <p className="storage-warning">This harvest exceeds the recorded farm storage capacity. Plan a sale or extra storage for the excess.</p>}
               {deleteHarvestId === harvest.id ? <div role="group" aria-label={`Delete ${harvest.crop} harvest #${harvest.id}?`}><p>Delete this harvest and any straw records linked to it? This cannot be undone.</p><div className="session-actions"><button type="button" className="button" disabled={busy} onClick={() => setDeleteHarvestId(null)}>Keep harvest</button><button type="button" className="button danger" disabled={busy} aria-busy={busy} onClick={() => void deleteHarvest(harvest.id)}>{busy ? 'Deleting...' : 'Yes, delete'}</button></div></div> : <button type="button" className="button danger" disabled={busy || loading} aria-label={`Delete ${harvest.crop} harvest #${harvest.id}`} onClick={() => setDeleteHarvestId(harvest.id)}>Delete harvest</button>}
             </article>)}</div>
+          <p className="field-help">{harvests.length} harvest records loaded{harvestNext ? '; more records are available.' : '.'}</p>
+            {harvestNext && <button className="button" disabled={moreBusy || loading || busy} onClick={() => void loadMoreRecords('harvests')}>{moreBusy ? 'Loading records...' : 'Load older harvests'}</button>}
           </section>
           <section className="screen harvest-entry" hidden={screen !== 'add-harvest'}>
             <a className="back-link" href="#harvests">Back to harvests</a>
@@ -244,6 +288,7 @@ export default function App() {
                 <section className="card harvest-card" aria-labelledby="farm-section-title"><div className="harvest-card-heading"><span className="section-number">01</span><div><h2 id="farm-section-title">Where was it grown?</h2><p>Location details are included with this harvest.</p></div></div>
                   {farms.length > 1 && !addingFarm && <><label htmlFor="farm">Harvest location</label><select id="farm" value={farmId} onChange={event => chooseFarm(event.target.value)}>{farms.map(farm => <option key={farm.id} value={farm.id}>{farm.village}, {farm.district} / {farm.area_acres} acres</option>)}</select></>}
                   {selectedFarm && <><p><strong>{selectedFarm.village}, {selectedFarm.district}</strong><br />{selectedFarm.area_acres} acres<br />Storage capacity: {formatQtl(Number(selectedFarm.storage_capacity_qtl))} quintals</p><button type="button" className="button" onClick={() => chooseFarm('')}>Enter a different location</button></>}
+                  {farmNext && <button type="button" className="button" disabled={moreBusy || loading} onClick={() => void loadMoreRecords('farms')}>{moreBusy ? 'Loading locations...' : 'Load more farm locations'}</button>}
                   {!farmId && farms.length > 0 && <button type="button" className="button" onClick={() => chooseFarm(String(farms[0].id))}>Use previous location</button>}
                   {!farmId && <>
                     <FarmLocation districts={reference?.pilot_districts ?? []} allowManualDistrict={reference?.allow_manual_district} />

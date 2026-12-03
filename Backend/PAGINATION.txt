@@ -1,0 +1,124 @@
+PAGINATION CONTRACT - STEP 5
+
+Price/history/comparison API compatibility
+Existing /api/v1/market-data/prices/latest, /history and /compare offset requests
+keep their existing envelope and ordering. limit defaults to 100, maximum 500;
+offset remains supported. These independent offset requests are live reads and
+can shift when imports commit. Clients needing a consistent walk use cursors.
+
+Start with the same filters plus pagination=cursor and offset=0:
+  /api/v1/market-data/prices/latest?market_id=...&pagination=cursor&limit=100
+Continue with the returned next_cursor and the SAME route, filters and limit:
+  /api/v1/market-data/prices/latest?market_id=...&cursor=...&limit=100
+Keep pagination=cursor if convenient; supplying a cursor also selects cursor mode.
+Do not combine a cursor with a nonzero offset.
+
+Cursor responses add pagination="cursor", next_cursor, page_cursor and snapshot.
+Treat cursor strings and snapshot metadata as opaque. next_cursor is null exactly
+when has_more is false. page_cursor replays the current page, including the first
+page, without starting a new walk. Clients implement Previous with a stack of
+page_cursor values and Next with next_cursor. No reverse SQL traversal is needed.
+
+Stable price ordering and continuation
+The complete order is reporting date DESC NULLS LAST, market ID ASC, observation
+ID ASC. The observation ID breaks ties between conflicting winning versions.
+Continuation uses that full tuple, with a separate NULL-date branch, not OFFSET.
+Latest-series selection happens BEFORE continuation filtering; an older reporting
+day cannot become the latest merely because a newer day was on an earlier page.
+
+Cursor price/history queries use maintained winning observation IDs to avoid
+reconstructing import appearances per page. Price values and source verification
+still read retained observations and original lineage. Latest/comparison series
+selection may still rank reporting days over matching current records; cursors
+do not guarantee that every broad series query has constant execution cost.
+No additional indexes or performance guarantee are introduced by this step.
+
+Import/rebuild boundary
+Each walk is bound to the maintained generation and publication timestamp.
+Any newly completed import (even if it reuses versions) or successful rebuild
+invalidates old cursors. Failed, running and skipped attempts do not advance the
+maintained generation. A stale continuation OR first-page replay returns HTTP 409
+with code CURSOR_STALE. Discard page tokens and start without a cursor. No attempt
+is made to retain a database MVCC snapshot/transaction across HTTP requests.
+
+Generation is checked before and after candidate retrieval/source serialization,
+and again after comparison metadata is computed. If an import commits during
+assembly, the response is rejected rather than mixing generations. A commit
+after the final check may leave a valid older response in flight; the next
+request detects its stale cursor. Tokens also retain the original as_of time,
+so reporting age/freshness does not change halfway through an unchanged walk.
+Source verification is still performed on each response; it is never cached in
+or trusted from the cursor.
+
+Eligibility and has_more
+As before, has_more describes RAW candidates before comparison eligibility
+filtering. Excluded comparison rows remain in excluded. A page with zero eligible
+items can still have has_more=true and a usable next_cursor. That cursor advances
+past the last raw candidate, not the last eligible item, preventing repeated or
+stuck pages. reporting_dates_differ remains an assessment of all selected series,
+not merely eligible rows on the current page.
+
+Protected record lists
+GET /farms, /harvests, /harvests/{id}/residues and /me/consents now have bounded
+limit/offset support (default 100, maximum 500). The default JSON body remains an
+array for existing consumers; it is no longer an unbounded dump. Read X-Has-More,
+X-Next-Offset and Link rel=next to continue. This is an intentional bound for
+large legacy lists; clients that previously assumed all rows in one response
+must follow those headers or opt into the cursor envelope.
+
+pagination=cursor (or a cursor token) returns items, limit, offset=0, has_more,
+next_cursor and pagination. Farms, residues and consents use ID ASC. Harvest
+cursor pages use ID DESC (newest records first); legacy harvest arrays retain
+ID ASC. Clients must not mix modes within a walk.
+
+Record cursors bind the route/parent, authenticated user, current role, limit,
+direction, last ID and the initially visible maximum-ID fence. Higher IDs created
+later are excluded until restart. Deleted records may disappear and updated
+values/storage warnings are live. IDs allocated before the first request but
+committed later may enter an unvisited range; this is an ID-fenced live walk,
+not a guaranteed historical MVCC snapshot. Grants can reveal records in an
+unvisited range; revocations/expiry can remove them.
+
+Every request rechecks the current user and authorized query scope. A token never
+grants access: advisor consent revocation removes farms/harvests from subsequent
+pages, and residue parents are reauthorized before each page. Consent lists
+remain owner-scoped. Tokens cannot be reused by another user, role, route, parent
+or page size. Harvest warnings use current farm capacity, fetched once per page.
+
+Token handling
+Tokens are HMAC signed with a purpose-separated use of the configured JWT secret.
+They expire one hour after issuance; continuations receive new one-hour tokens.
+Token contents are not encrypted, so no personal details or authorization grants
+are embedded. CURSOR_INVALID (400) covers tampering, expiry, scope mismatch and
+incompatible offset parameters. Reload with a new walk. Generation/snapshot
+metadata requires the maintained tables initialized by migrations 0005/0006.
+
+Frontend
+Markets has Next reports/Previous reports, a page indicator, request-race guards,
+disabled navigation during loading and a reload action on invalid/stale cursors.
+Changing the selected market or directory/location filters clears the price walk.
+Previous uses page_cursor even for page one, so it cannot silently cross imports.
+
+The application uses bounded farm/harvest envelopes. Harvests offers Load older
+harvests, farm selection offers Load more farm locations, and overview counts
+show a plus suffix while more records exist. Only requested pages are loaded;
+API adapters for residues and consents also expose page envelopes. Ordinary
+refresh/focus/save/delete starts a new record walk; a selected farm outside the
+first page is reauthorized by detail lookup rather than silently trusted from
+an old list. A newly saved authorized farm can remain selected. Page failures
+retain a retry path, and loading more does not trigger the auto-refresh reset.
+
+Validation
+Backend tests cover cursor/offset equivalence, reporting-date and observation-ID
+ties, multiple NULL-date boundaries, source verification, first-page replay,
+freshness as_of, empty eligible comparison pages, import races/invalidation,
+failed/skipped attempts, tampering/expiry/scope errors, bounded legacy arrays,
+ID fences, deletion, live storage warnings, advisor revocation and parent access.
+PostgreSQL private-schema replay walks 153 records (three NULL dates) over 22
+pages without duplicates, matches authoritative legacy order, verifies sources,
+and rejects a continuation after a completed import. It confirms the cursor
+history SELECT has neither OFFSET nor the import-appearance ranking window.
+The entire synthetic schema and migration version are rolled back.
+
+No new migration/schema/index is required beyond the pending maintained-data
+migrations. No application database migration was applied by this step.

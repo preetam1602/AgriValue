@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-03T12:52:21.286367+00:00",
+  "status": "passed",
+  "rows": 153,
+  "pages": 22,
+  "null_date_rows": 3,
+  "duplicate_ids": 0,
+  "matches_legacy_order": true,
+  "source_verification": true,
+  "first_page_replay_stable": true,
+  "cursor_history_has_no_offset_or_import_window": true,
+  "completed_import_invalidates": true,
+  "cleanup": "Private schema, synthetic history and migration version rolled back; no public writes"
+}

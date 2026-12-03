@@ -16,11 +16,11 @@ export function DashboardIcon({ name }: { name: IconName }) {
   return <svg className="dashboard-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
-export function DashboardHome({ profile, harvests, loading }: { profile: Profile | null; harvests: Harvest[]; loading: boolean }) {
+export function DashboardHome({ profile, harvests, loading, hasMore = false }: { profile: Profile | null; harvests: Harvest[]; loading: boolean; hasMore?: boolean }) {
   return <>
     <header className="dashboard-page-heading"><div><p className="eyebrow">YOUR FARM, AT A GLANCE</p><h1>{profile?.name ? `Welcome back, ${profile.name}` : 'Welcome to your farm dashboard'}</h1><p>A little planning. More possibilities for every harvest.</p></div><a className="button primary" href="#add-harvest"><DashboardIcon name="plus" />Add harvest</a></header>
     <div className="dashboard-stats" aria-label="Farm overview">
-      <article className="dashboard-stat"><span className="stat-icon orange"><DashboardIcon name="harvests" /></span><div><p>Harvest records</p><strong>{loading ? '—' : harvests.length}</strong><span>Everything you have recorded</span></div><a href="#harvests" aria-label="View harvest records"><DashboardIcon name="arrow" /></a></article>
+      <article className="dashboard-stat"><span className="stat-icon orange"><DashboardIcon name="harvests" /></span><div><p>Harvest records</p><strong>{loading ? '—' : `${harvests.length}${hasMore ? '+' : ''}`}</strong><span>{hasMore ? 'More records are available in Harvests' : 'Everything you have recorded'}</span></div><a href="#harvests" aria-label="View harvest records"><DashboardIcon name="arrow" /></a></article>
     </div>
     <div className="dashboard-home-grid">
       <section className="dashboard-panel"><header className="dashboard-panel-heading"><div><h2>Your harvests</h2><p>Keep your crop details in one place.</p></div><a href="#harvests">View all <DashboardIcon name="arrow" /></a></header>

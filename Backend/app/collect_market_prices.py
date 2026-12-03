@@ -189,6 +189,10 @@ def ingest(factory, path, digest, collection_id, run_id, token, stats, collected
         log.collected_at = collected_at
         state.last_successful_run_id, state.lease_token, state.lease_expires_at = collection_id, None, None
         state.retry_not_before = None
+        if run.status == 'completed':
+            from .market_read_model import refresh_completed_run
+            db.flush()
+            refresh_completed_run(db.connection(), run_id)
         return dict(collection_run_id=collection_id, import_run_id=run_id, status=log.status)
 
 
@@ -243,6 +247,10 @@ def collect_once(factory=SessionLocal, config=None, client=None, sleep=None, mon
         code = exc.code if isinstance(exc, CollectionError) else 'collection_validation_or_storage_failed'
         with factory.begin() as db:
             log, run = db.get(MarketCollectionRun, collection_id), db.get(MarketImportRun, run_id)
+            # Preserve an outcome committed before an acknowledgement error.
+            # Downgrading it would invalidate already-published current winners.
+            if run.status in {'completed', 'skipped'} and log.status == run.status:
+                return dict(collection_run_id=collection_id, import_run_id=run_id, status=log.status)
             log.status, log.finished_at, log.error_code = 'failed', utcnow(), code
             run.status, run.finished_at, run.error_type, run.error_message = 'failed', utcnow(), type(exc).__name__, code
             state = db.get(MarketCollectionState, PROVIDER)
